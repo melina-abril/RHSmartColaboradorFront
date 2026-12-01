@@ -1,0 +1,13 @@
+@if (currentUser.isAuthenticated()) {
+  <button type="button" class="skip-link" [attr.aria-current]="activeSection() === 'contenido' ? 'location' : null" (click)="scrollTo('contenido')">Ir al contenido</button>
+  <app-header />
+  <div class="app-shell">
+    <app-side-nav />
+    <main id="contenido" class="app-content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+  <app-footer />
+} @else {
+  <router-outlet />
+}
