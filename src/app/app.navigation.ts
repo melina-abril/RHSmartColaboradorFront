@@ -2,10 +2,11 @@ import { AppRole, NavigationItem } from './core/layout/navigation.model';
 
 export const APP_TITLE = 'Colaborador';
 
-// Los módulos de este portal no declaran restricciones de rol en el contrato disponible.
+// Los códigos de roles se incorporan únicamente cuando estén disponibles en el contrato de seguridad.
 export const APP_ROLES: readonly AppRole[] = [];
 
 export const APP_NAVIGATION: readonly NavigationItem[] = [
+  { path: 'home', label: 'Inicio del colaborador' },
   { path: 'requests', label: 'Creación y seguimiento de solicitudes' },
   { path: 'overtime', label: 'Carga y seguimiento de horas extras' },
   { path: 'calendar', label: 'Calendario personal de ausencias y feriados' },
@@ -16,7 +17,4 @@ export const APP_NAVIGATION: readonly NavigationItem[] = [
 ];
 
 export const APP_FOOTER_PATHS: readonly string[] = [];
-export const APP_NAV_GROUPS: readonly { label: string; paths: readonly string[] }[] = [
-  { label: 'Mis solicitudes', paths: ['requests', 'overtime'] },
-  { label: 'Mi perfil', paths: ['profile', 'technical-profile', 'benefits'] },
-];
+export const APP_NAV_GROUPS: readonly { label: string; paths: readonly string[] }[] = [];
