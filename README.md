@@ -1,6 +1,6 @@
 # Colaborador
 
-Portal del colaborador de RH smart, desarrollado con Angular 22 y Firebase Auth.
+Portal del colaborador de RH smart, desarrollado con Angular 22.
 
 ## Inicio
 
@@ -9,20 +9,23 @@ npm install
 npm start
 ```
 
-`npm start` utiliza datos de demostración y no requiere backend ni Firebase. Ingresa con cualquier correo electrónico y la contraseña **Demo1234!**.
+Abre la URL que indica Angular. En modo demostración, ingresa cualquier correo electrónico y la contraseña `Demo1234!`. Los servicios de datos usan mocks.
 
-Para conectarte a los emuladores del repositorio del backend, inicia allí `npm start` y luego `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` a la función `api` mediante `proxy.conf.json`, con el emulador de Functions en `127.0.0.1:5002`. Usa el usuario de demostración que crea el seed del backend y la contraseña **Demo1234!**.
+## Conexión con el backend
 
-Para un proyecto Firebase real, completa `environment.firebase` con la configuración web de la aplicación obtenida en la consola de Firebase, configura la URL de la API en `apiBaseUrl` y desactiva `useMock`. No incluyas credenciales privadas en el frontend. `npm run build` genera la aplicación de producción; la configuración fija actual no reemplaza `environment.ts` durante ese build, por lo que antes de desplegar hay que configurar allí `useMock: false` y el destino de la API.
+En el repositorio del backend, inicia los emuladores con `npm start` y carga sus datos de prueba con `npm run seed:emulator`. Después, en este repositorio, ejecuta `npm run start:backend`. La configuración fija usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante el proxy al emulador de Functions en `127.0.0.1:5002`. El portal consume los servicios `/api/portal/*` con el ID token de Firebase Auth; el acceso a la sesión utiliza `/api/auth/me`.
 
-## Módulos
+Para conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura la URL base de la API para ese entorno. La configuración web no debe sustituirse por credenciales administrativas. Ejecuta `npm run build` para compilar.
 
-- Creación y seguimiento de solicitudes (`/requests`)
-- Carga y seguimiento de horas extras (`/overtime`)
-- Calendario personal de ausencias y feriados (`/calendar`)
-- Lectura de comunicados (`/communications`)
-- Datos y contrato (`/profile`)
-- Perfil técnico (`/technical-profile`)
-- Beneficios y saldos (`/benefits`)
+## Secciones
 
-La pantalla de inicio de sesión utiliza la ruta `/login` provista por la estructura de sesión. Las llamadas del portal se dirigen a los servicios `/api/portal/*` del backend; la sesión y el token de Firebase los gestiona la infraestructura compartida del frontend.
+- Inicio del colaborador (`/home`).
+- Creación y seguimiento de solicitudes (`/requests`).
+- Carga y seguimiento de horas extras (`/overtime`).
+- Calendario personal de ausencias y feriados (`/calendar`).
+- Lectura de comunicados (`/communications`).
+- Datos y contrato (`/profile`).
+- Perfil técnico (`/technical-profile`).
+- Beneficios y saldos (`/benefits`).
+
+La pantalla de inicio de sesión está disponible en `/login` y la gestiona la sesión común de la aplicación.

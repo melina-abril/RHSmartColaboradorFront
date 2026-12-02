@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "layer": "frontend",
   "kind": "features",
-  "generatedAt": "2026-12-02T21:54:20.870Z",
+  "generatedAt": "2026-12-02T21:58:17.748Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -20,6 +20,21 @@
   ],
   "environment": [],
   "modules": [
+    {
+      "moduleName": "portal-home",
+      "title": "Inicio del colaborador",
+      "featureKeys": [
+        "0f280802-a8b3-45a1-bc21-59e1a6d10054"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/home",
+          "name": "getHomeSummary",
+          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+        }
+      ]
+    },
     {
       "moduleName": "portal-requests",
       "title": "Creación y seguimiento de solicitudes",
@@ -208,6 +223,13 @@
     "useMock": true,
     "consumedEndpoints": [
       {
+        "moduleName": "portal-home",
+        "method": "GET",
+        "path": "/api/portal/home",
+        "name": "getHomeSummary",
+        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+      },
+      {
         "moduleName": "portal-requests",
         "method": "GET",
         "path": "/api/portal/requests",
@@ -339,8 +361,8 @@
     "Backend: el front arma cada llamada con apiBaseUrl /api (src/environments/environment.backend.ts), /api (src/environments/environment.ts) + el path del servicio.",
     "Backend: en desarrollo el front redirige /api → http://127.0.0.1:5002: el backend tiene que levantar ahí.",
     "Backend: el front levanta en el puerto 4200: ese origen va en la configuración de CORS del backend.",
-    "Backend: el front consume 18 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
+    "Backend: el front consume 19 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
     "useMock está en true: el front todavía responde con datos mock."
   ],
-  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22 y Firebase Auth.\n\n## Inicio\n\n```sh\nnpm install\nnpm start\n```\n\n`npm start` utiliza datos de demostración y no requiere backend ni Firebase. Ingresa con cualquier correo electrónico y la contraseña **Demo1234!**.\n\nPara conectarte a los emuladores del repositorio del backend, inicia allí `npm start` y luego `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` a la función `api` mediante `proxy.conf.json`, con el emulador de Functions en `127.0.0.1:5002`. Usa el usuario de demostración que crea el seed del backend y la contraseña **Demo1234!**.\n\nPara un proyecto Firebase real, completa `environment.firebase` con la configuración web de la aplicación obtenida en la consola de Firebase, configura la URL de la API en `apiBaseUrl` y desactiva `useMock`. No incluyas credenciales privadas en el frontend. `npm run build` genera la aplicación de producción; la configuración fija actual no reemplaza `environment.ts` durante ese build, por lo que antes de desplegar hay que configurar allí `useMock: false` y el destino de la API.\n\n## Módulos\n\n- Creación y seguimiento de solicitudes (`/requests`)\n- Carga y seguimiento de horas extras (`/overtime`)\n- Calendario personal de ausencias y feriados (`/calendar`)\n- Lectura de comunicados (`/communications`)\n- Datos y contrato (`/profile`)\n- Perfil técnico (`/technical-profile`)\n- Beneficios y saldos (`/benefits`)\n\nLa pantalla de inicio de sesión utiliza la ruta `/login` provista por la estructura de sesión. Las llamadas del portal se dirigen a los servicios `/api/portal/*` del backend; la sesión y el token de Firebase los gestiona la infraestructura compartida del frontend.\n"
+  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Inicio\n\n```sh\nnpm install\nnpm start\n```\n\nAbre la URL que indica Angular. En modo demostración, ingresa cualquier correo electrónico y la contraseña `Demo1234!`. Los servicios de datos usan mocks.\n\n## Conexión con el backend\n\nEn el repositorio del backend, inicia los emuladores con `npm start` y carga sus datos de prueba con `npm run seed:emulator`. Después, en este repositorio, ejecuta `npm run start:backend`. La configuración fija usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante el proxy al emulador de Functions en `127.0.0.1:5002`. El portal consume los servicios `/api/portal/*` con el ID token de Firebase Auth; el acceso a la sesión utiliza `/api/auth/me`.\n\nPara conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura la URL base de la API para ese entorno. La configuración web no debe sustituirse por credenciales administrativas. Ejecuta `npm run build` para compilar.\n\n## Secciones\n\n- Inicio del colaborador (`/home`).\n- Creación y seguimiento de solicitudes (`/requests`).\n- Carga y seguimiento de horas extras (`/overtime`).\n- Calendario personal de ausencias y feriados (`/calendar`).\n- Lectura de comunicados (`/communications`).\n- Datos y contrato (`/profile`).\n- Perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n\nLa pantalla de inicio de sesión está disponible en `/login` y la gestiona la sesión común de la aplicación.\n"
 }
