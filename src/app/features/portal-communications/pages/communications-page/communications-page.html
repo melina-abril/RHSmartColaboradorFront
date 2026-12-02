@@ -1,0 +1,97 @@
+<section class="communications" aria-labelledby="communications-title">
+  <header class="communications__heading">
+    <p class="communications__eyebrow">COMUNICADOS Y NOTIFICACIONES</p>
+    <h2 id="communications-title">Lectura de comunicados</h2>
+    <p>Consulta las novedades publicadas por Recursos Humanos.</p>
+  </header>
+
+  @let listState = communicationsState();
+  @switch (listState.status) {
+    @case ('loading') {
+      <app-loading-state message="Cargando comunicados…" />
+    }
+    @case ('error') {
+      <app-error-alert message="No pudimos cargar los comunicados. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="retry()" />
+    }
+    @case ('empty') {
+      <app-empty-state message="No hay comunicados publicados" />
+    }
+    @case ('ready') {
+      @if (id()) {
+        @let selected = selectedState();
+        @switch (selected.status) {
+          @case ('loading') {
+            <app-loading-state message="Cargando el comunicado…" />
+          }
+          @case ('error') {
+            <app-error-alert [message]="selectedError(selected.message)" [retryLabel]="unavailable() ? '' : 'Reintentar'" (retry)="retry()" />
+          }
+          @case ('ready') {
+            @if (selected.data; as publication) {
+              @if (publication.id !== listState.data[0].id) {
+                <article class="card communications__featured" aria-labelledby="selected-title">
+                  <div class="communications__featured-top">
+                    <span class="communications__badge">Comunicado seleccionado</span>
+                    <span>Publicado el {{ publication.publishedAt | date: 'd MMMM y' }}</span>
+                  </div>
+                  <div class="communications__featured-heading">
+                    <span class="communications__icon" aria-hidden="true">✉</span>
+                    <div>
+                      <h3 id="selected-title">{{ publication.title }}</h3>
+                      <span>{{ publication.sender }} · Para {{ publication.recipients }}</span>
+                    </div>
+                  </div>
+                  <p class="communications__text">{{ publication.text }}</p>
+                </article>
+              }
+            }
+          }
+        }
+      }
+
+      <article class="card communications__featured" aria-labelledby="latest-title">
+        <div class="communications__featured-top">
+          <span class="communications__badge"><span class="communications__dot" aria-hidden="true"></span>Más reciente</span>
+          <span>Publicado el {{ listState.data[0].publishedAt | date: 'd MMMM y' }}</span>
+        </div>
+        <div class="communications__featured-heading">
+          <span class="communications__icon" aria-hidden="true">✉</span>
+          <div>
+            <h3 id="latest-title">{{ listState.data[0].title }}</h3>
+            <span>{{ listState.data[0].sender }} · Para {{ listState.data[0].recipients }}</span>
+          </div>
+        </div>
+        <p class="communications__text">{{ listState.data[0].text }}</p>
+      </article>
+
+      <section class="communications__previous" aria-labelledby="previous-title">
+        <div class="communications__section-heading">
+          <h2 id="previous-title">Publicaciones anteriores</h2>
+          <span>{{ listState.data.length - 1 }} {{ listState.data.length - 1 === 1 ? 'comunicado' : 'comunicados' }}</span>
+        </div>
+        @if (listState.data.length > 1) {
+          <div class="communications__list">
+            @for (publication of listState.data.slice(1); track publication.id) {
+              <article class="communications__entry">
+                <div class="communications__row">
+                  <span class="communications__document-icon" aria-hidden="true">▤</span>
+                  <div class="communications__entry-info">
+                    <h3>{{ publication.title }}</h3>
+                    <span>{{ publication.sender }} · {{ publication.publishedAt | date: 'd MMMM y' }}</span>
+                  </div>
+                  <button type="button" class="communications__toggle" [attr.aria-expanded]="expandedId() === publication.id" [attr.aria-controls]="'publication-' + publication.id" (click)="toggle(publication.id)">
+                    {{ expandedId() === publication.id ? 'Ocultar comunicado' : 'Leer comunicado' }}
+                    <span aria-hidden="true">⌄</span>
+                  </button>
+                </div>
+                @if (expandedId() === publication.id) {
+                  <p class="communications__entry-text" [id]="'publication-' + publication.id">{{ publication.text }}</p>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
+    }
+  }
+</section>

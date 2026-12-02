@@ -1,7 +1,23 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'profile' },
+  { path: '', pathMatch: 'full', redirectTo: 'requests' },
+  {
+    path: 'requests',
+    loadChildren: () => import('./features/portal-requests/portal-requests.routes').then((m) => m.PORTAL_REQUESTS_ROUTES),
+  },
+  {
+    path: 'overtime',
+    loadChildren: () => import('./features/portal-overtime/portal-overtime.routes').then((m) => m.PORTAL_OVERTIME_ROUTES),
+  },
+  {
+    path: 'calendar',
+    loadChildren: () => import('./features/portal-calendar/portal-calendar.routes').then((m) => m.PORTAL_CALENDAR_ROUTES),
+  },
+  {
+    path: 'communications',
+    loadChildren: () => import('./features/portal-communications/portal-communications.routes').then((m) => m.PORTAL_COMMUNICATIONS_ROUTES),
+  },
   {
     path: 'profile',
     loadChildren: () => import('./features/portal-profile/portal-profile.routes').then((m) => m.PORTAL_PROFILE_ROUTES),

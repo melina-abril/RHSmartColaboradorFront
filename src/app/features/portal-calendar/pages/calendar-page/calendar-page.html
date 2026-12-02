@@ -1,0 +1,83 @@
+<div class="calendar-page">
+  <header class="calendar-page__intro">
+    <span class="calendar-page__eyebrow">CALENDARIO</span>
+    <h1>Mis ausencias y feriados</h1>
+    <p>Consulta tus ausencias aprobadas y los feriados que te corresponden.</p>
+  </header>
+
+  <section class="card calendar-page__calendar" [attr.aria-label]="'Calendario de ' + monthLabel()">
+    <div class="calendar-page__toolbar">
+      <div>
+        <h2>{{ monthLabel() }}</h2>
+        @let currentState = calendarState();
+        @if (currentState.status === 'ready') {
+          <span>Calendario personal de {{ currentState.data.employeeName }}</span>
+        }
+      </div>
+      <div class="calendar-page__controls">
+        <button type="button" aria-label="Mes anterior" (click)="changeMonth(-1)">‹</button>
+        <button type="button" aria-label="Mes siguiente" (click)="changeMonth(1)">›</button>
+      </div>
+    </div>
+
+    <div class="calendar-page__legend" aria-label="Tipos de eventos">
+      <span><i class="calendar-page__dot calendar-page__dot--absence" aria-hidden="true"></i>Ausencia aprobada</span>
+      <span><i class="calendar-page__dot calendar-page__dot--holiday" aria-hidden="true"></i>Feriado aplicable</span>
+    </div>
+
+    @let state = calendarState();
+    @switch (state.status) {
+      @case ('loading') {
+        <app-loading-state message="Cargando tu calendario…" />
+      }
+      @case ('error') {
+        <app-error-alert message="No pudimos cargar tu calendario. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="reload()" />
+      }
+      @case ('ready') {
+        <div class="calendar-page__grid" role="grid" [attr.aria-label]="monthLabel()">
+          @for (weekday of weekdays; track weekday) {
+            <div class="calendar-page__weekday" role="columnheader">{{ weekday }}</div>
+          }
+          @for (day of days(); track day.date) {
+            <div class="calendar-page__day" role="gridcell" [class.calendar-page__day--outside]="!day.inMonth" [class.calendar-page__day--absence]="day.events.length > 0 && day.events[0].type === 'ABSENCE'" [class.calendar-page__day--holiday]="day.events.length > 0 && day.events[0].type === 'HOLIDAY'" [attr.aria-label]="day.date">
+              <span>{{ day.day }}</span>
+              @for (event of day.events; track event.id) {
+                <span class="calendar-page__event" [class.calendar-page__event--holiday]="event.type === 'HOLIDAY'" [title]="event.name">{{ event.name }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  </section>
+
+  @if (calendarState(); as listState) {
+    @if (listState.status === 'ready') {
+      <section class="card calendar-page__list" aria-label="Fechas registradas">
+        <div class="calendar-page__list-heading">
+          <h2>Fechas registradas</h2>
+          <span>{{ listState.data.events.length }} eventos en {{ monthLabel() }}</span>
+        </div>
+        @if (listState.data.events.length === 0) {
+          <p class="calendar-page__empty">No hay fechas registradas en este mes</p>
+        } @else {
+          @for (event of listState.data.events; track event.id) {
+            <article class="calendar-page__list-item">
+              <i class="calendar-page__dot" [class.calendar-page__dot--absence]="event.type === 'ABSENCE'" [class.calendar-page__dot--holiday]="event.type === 'HOLIDAY'" aria-hidden="true"></i>
+              <div class="calendar-page__event-details">
+                <strong>{{ event.name }}</strong>
+                <span>{{ eventPeriod(event) }}: {{ event.startDate | date:'dd/MM/yyyy':'UTC' }}@if (event.endDate !== event.startDate) { – {{ event.endDate | date:'dd/MM/yyyy':'UTC' }} } · @if (event.type === 'HOLIDAY') { Feriado aplicable } @else { @if (event.days != null) { {{ event.days }} días · } Aprobada }</span>
+              </div>
+              @if (event.type === 'ABSENCE' && event.requestId; as requestId) {
+                <a class="calendar-page__request" [routerLink]="['/requests', requestId]">Ver solicitud #{{ event.requestNumber || requestId }} ↗</a>
+              } @else if (event.type === 'HOLIDAY') {
+                <span class="badge status-yellow">Feriado</span>
+              }
+            </article>
+          }
+        }
+      </section>
+    }
+  }
+  <p class="calendar-page__note">Solo se muestran tus ausencias aprobadas y los feriados aplicables a tu empresa.</p>
+</div>
