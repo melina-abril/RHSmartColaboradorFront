@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "layer": "frontend",
-  "kind": "structure",
-  "generatedAt": "2026-12-02T15:28:40.996Z",
+  "kind": "features",
+  "generatedAt": "2026-12-02T21:45:58.276Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -19,7 +19,83 @@
     }
   ],
   "environment": [],
-  "modules": [],
+  "modules": [
+    {
+      "moduleName": "portal-profile",
+      "title": "Datos y contrato",
+      "featureKeys": [
+        "0acb4ea7-733d-4594-94aa-21876cfb6bb4"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/profile",
+          "name": "getMyProfile",
+          "description": "Devuelve los datos personales, laborales y los metadatos disponibles del contrato del legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/profile/contract/:documentId",
+          "name": "openMyContract",
+          "description": "Entrega para visualización el contrato activo si pertenece al legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/profile/contract/:documentId/download",
+          "name": "downloadMyContract",
+          "description": "Entrega una copia descargable del contrato activo si pertenece al legajo autenticado."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-technical-profile",
+      "title": "Perfil técnico",
+      "featureKeys": [
+        "a47a7644-9b7a-4b06-89ca-f5d2d3731f9c"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile",
+          "name": "listMyTraining",
+          "description": "Devuelve los registros de formación del legajo autenticado, sus documentos y la paginación."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/technical-profile",
+          "name": "createMyTraining",
+          "description": "Valida y guarda de forma completa una formación y su único documento de respaldo en el legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile/:id/document",
+          "name": "openMyTrainingDocument",
+          "description": "Entrega para visualización el documento asociado a una formación del legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile/:id/document/download",
+          "name": "downloadMyTrainingDocument",
+          "description": "Entrega una copia descargable del documento asociado a una formación del legajo autenticado."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-benefits",
+      "title": "Beneficios y saldos",
+      "featureKeys": [
+        "d8bd4092-721e-4a34-be18-91b08d9224eb"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/benefits",
+          "name": "getMyBenefits",
+          "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
+        }
+      ]
+    }
+  ],
   "shared": [],
   "frontend": {
     "apiBaseUrls": [
@@ -42,6 +118,62 @@
     "useMock": true,
     "consumedEndpoints": [
       {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile",
+        "name": "getMyProfile",
+        "description": "Devuelve los datos personales, laborales y los metadatos disponibles del contrato del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile/contract/:documentId",
+        "name": "openMyContract",
+        "description": "Entrega para visualización el contrato activo si pertenece al legajo autenticado."
+      },
+      {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile/contract/:documentId/download",
+        "name": "downloadMyContract",
+        "description": "Entrega una copia descargable del contrato activo si pertenece al legajo autenticado."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile",
+        "name": "listMyTraining",
+        "description": "Devuelve los registros de formación del legajo autenticado, sus documentos y la paginación."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "POST",
+        "path": "/api/portal/technical-profile",
+        "name": "createMyTraining",
+        "description": "Valida y guarda de forma completa una formación y su único documento de respaldo en el legajo autenticado."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile/:id/document",
+        "name": "openMyTrainingDocument",
+        "description": "Entrega para visualización el documento asociado a una formación del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile/:id/document/download",
+        "name": "downloadMyTrainingDocument",
+        "description": "Entrega una copia descargable del documento asociado a una formación del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-benefits",
+        "method": "GET",
+        "path": "/api/portal/benefits",
+        "name": "getMyBenefits",
+        "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
+      },
+      {
         "moduleName": "",
         "method": "GET",
         "path": "/api/auth/me",
@@ -54,8 +186,8 @@
     "Backend: el front arma cada llamada con apiBaseUrl /api (src/environments/environment.backend.ts), /api (src/environments/environment.ts) + el path del servicio.",
     "Backend: en desarrollo el front redirige /api → http://127.0.0.1:5002: el backend tiene que levantar ahí.",
     "Backend: el front levanta en el puerto 4200: ese origen va en la configuración de CORS del backend.",
-    "Backend: el front consume 1 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
+    "Backend: el front consume 9 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
     "useMock está en true: el front todavía responde con datos mock."
   ],
-  "readme": "# Colaborador\n\nEstructura inicial del portal en Angular 22. Todavía no se incorporaron módulos funcionales.\n\n## Desarrollo\n\n```sh\nnpm install\nnpm start\n```\n\nAbre la URL que muestre Angular (habitualmente `http://localhost:4200`). Este modo usa datos simulados y no requiere Firebase ni el backend. Para iniciar sesión, ingresa cualquier correo válido y la contraseña `Demo1234!`.\n\nPara conectar con los emuladores, inicia primero el backend en su repositorio con `npm start` y `npm run seed:emulator`. Luego, en este repositorio, ejecuta `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend debe tener habilitado un usuario de ejemplo para que el inicio de sesión funcione. Los servicios y pantallas del portal se incorporarán en pasos posteriores.\n\nPara usar un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase, configura la URL de la API correspondiente y desactiva `useMock`. No incluyas credenciales privadas en el frontend. La compilación se ejecuta con `npm run build`.\n\n## Módulos\n\nNinguno todavía: esta generación contiene únicamente el arranque, el inicio de sesión y una página provisional.\n"
+  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, construido con Angular y Firebase Auth.\n\n## Inicio rápido\n\n```sh\nnpm install\nnpm start\n```\n\n`npm start` usa datos de demostración y no necesita backend ni Firebase. Para entrar, usa cualquier correo con la contraseña **Demo1234!**.\n\n## Conexión con el backend\n\nCon los emuladores del repositorio backend en funcionamiento (`npm start` y `npm run seed:emulator` en ese repositorio), ejecuta aquí:\n\n```sh\nnpm run start:backend\n```\n\nEsta configuración usa el emulador de Firebase Auth en `http://127.0.0.1:9099` y envía las solicitudes `/api` a Firebase Functions mediante `proxy.conf.json` (`http://127.0.0.1:5002`). El inicio de sesión usa Firebase Auth; el cliente adjunta su ID token a las solicitudes de la API. Las pantallas consultan exclusivamente los servicios del portal para el colaborador autenticado.\n\nPara conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura `apiBaseUrl` y `authEmulatorUrl` para ese entorno. No incluyas credenciales privadas en el frontend.\n\n## Módulos\n\n- Datos personales y laborales y consulta del contrato (`/profile`).\n- Formación y documentación del perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n\nLa ruta `/login` y la sesión son comunes a los módulos. Para compilar, ejecuta `npm run build`.\n"
 }
