@@ -1,0 +1,309 @@
+// Las variables de marca se incorporan al tema mediante el bloque brand-style administrado por el sistema.
+:root {
+  --font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --color-primary: var(--primary);
+  --color-on-primary: var(--surface);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--soft-background);
+  --color-border: var(--border);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-focus: var(--accent);
+  --color-info: var(--accent);
+  --color-info-surface: var(--soft-background);
+  --color-success: var(--success);
+  --color-success-surface: var(--soft-background);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--soft-background);
+  --color-danger: var(--error);
+  --color-danger-surface: var(--soft-background);
+  --radius: var(--radius-sm);
+  --space-xs: 0.375rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+}
+
+/* brand-style:start — CSS de la guía de estilos, copiado tal cual al generar (no editar a mano) */
+/* brand-palette:start — managed by the form, do not edit by hand */
+:root {
+  --primary: #4B1F7E;
+  --accent: #7C3CC2;
+  --background: #F8F7FB;
+  --surface: #FFFFFF;
+  --soft-background: #F3EFF8;
+  --active-item: #EDE4F6;
+  --border: #E5DFEA;
+  --text-primary: #25212B;
+  --text-secondary: #6B6574;
+  --success: #268258;
+  --warning: #B26A17;
+  --error: #C03B52;
+}
+/* brand-palette:end */
+
+
+/*
+  TECHFORB RH — Sistema de Recursos Humanos
+  Estilo: moderno, elegante, minimalista y profesional.
+
+  Identidad visual:
+  - Violeta profundo como color principal.
+  - Acentos violetas y degradados sutiles.
+  - Fondos claros y tarjetas blancas.
+  - Bordes suaves, sombras delicadas y espacios amplios.
+  - Diseño administrativo premium, no una landing comercial.
+
+  Prioridades:
+  - Interfaz intuitiva, clara y consistente.
+  - Excelente legibilidad de tablas y formularios.
+  - Navegación lateral oscura y contenido luminoso.
+  - Color violeta reservado para acciones y elementos clave.
+  - Evitar saturación de colores y sombras intensas.
+*/
+
+:root {
+  --brand-main: #4B1F7E;
+  --brand-accent: #7C3CC2;
+  --brand-light: #EDE4F6;
+  --brand-gradient: linear-gradient(
+    135deg,
+    #4B1F7E 0%,
+    #7C3CC2 100%
+  );
+
+  --page-bg: #F8F7FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFF8;
+  --border: #E5DFEA;
+
+  --text-primary: #25212B;
+  --text-secondary: #6B6574;
+
+  --success: #268258;
+  --warning: #B26A17;
+  --error: #C03B52;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-card: 0 3px 16px rgba(43, 24, 66, 0.045);
+  --shadow-hover: 0 8px 24px rgba(43, 24, 66, 0.09);
+}
+
+/* Tipografía y estructura general */
+
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  color: var(--text-primary);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+
+/* Menú lateral */
+
+.sidebar,
+.app-sidebar {
+  background: var(--brand-main);
+  color: #FFFFFF;
+}
+
+.sidebar a,
+.app-sidebar a {
+  color: #F1E9FA;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease;
+}
+
+.sidebar a:hover,
+.app-sidebar a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.sidebar a.active,
+.app-sidebar a.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Tarjetas y paneles */
+
+.card,
+.dashboard-card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-card {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Botones */
+
+.btn-primary {
+  background: var(--brand-main);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #602B9A;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface-soft);
+  color: var(--brand-main);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Formularios */
+
+input,
+select,
+textarea {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 10px 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(124, 60, 194, 0.22);
+  outline-offset: 1px;
+  border-color: var(--brand-accent);
+}
+
+label {
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+/* Tablas administrativas */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+thead {
+  background: #F8F6FB;
+}
+
+th {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+
+th, td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: #FAF8FD;
+}
+
+/* Etiquetas de estado */
+
+.badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-green {
+  background: #E6F5EC;
+  color: #207349;
+}
+
+.status-yellow {
+  background: #FFF3DD;
+  color: #956012;
+}
+
+.status-red {
+  background: #FCE8EC;
+  color: #B32F48;
+}
+
+/* Pestañas */
+
+.tab.active,
+.tabs .active {
+  color: var(--brand-main);
+  border-bottom: 2px solid var(--brand-accent);
+  font-weight: 600;
+}
+
+/* Pantalla de inicio de sesión */
+
+.login-page {
+  background: linear-gradient(
+    135deg,
+    #F8F7FB 0%,
+    #EEE5F7 100%
+  );
+}
+
+.login-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(43, 24, 66, 0.12);
+}
+
+/* Accesibilidad y movimientos */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* brand-style:end */

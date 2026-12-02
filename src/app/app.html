@@ -1,0 +1,20 @@
+@if (currentUser.isAuthenticated()) {
+  <button type="button" class="skip-link" [attr.aria-current]="activeSection() === 'contenido' ? 'location' : null" (click)="scrollTo('contenido')">Ir al contenido</button>
+  <app-header />
+  <div class="app-shell">
+    <app-side-nav />
+    <main id="contenido" class="app-content" tabindex="-1">
+      <header class="app-content__heading">
+        <span class="app-content__eyebrow">PORTAL DEL COLABORADOR</span>
+        <h1>{{ sectionTitle() }}</h1>
+      </header>
+      <router-outlet />
+    </main>
+  </div>
+  <footer class="app-footer">
+    <span>{{ title }} · Soporte: <a href="mailto:soporte@techforb.com">soporte@techforb.com</a></span>
+    <span>Versión 1.0.0</span>
+  </footer>
+} @else {
+  <router-outlet />
+}
