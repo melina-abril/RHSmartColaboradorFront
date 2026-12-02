@@ -1,20 +1,32 @@
 # Colaborador
 
-Estructura inicial del portal en Angular 22. Todavía no se incorporaron módulos funcionales.
+Portal del colaborador de RH smart, construido con Angular y Firebase Auth.
 
-## Desarrollo
+## Inicio rápido
 
 ```sh
 npm install
 npm start
 ```
 
-Abre la URL que muestre Angular (habitualmente `http://localhost:4200`). Este modo usa datos simulados y no requiere Firebase ni el backend. Para iniciar sesión, ingresa cualquier correo válido y la contraseña `Demo1234!`.
+`npm start` usa datos de demostración y no necesita backend ni Firebase. Para entrar, usa cualquier correo con la contraseña **Demo1234!**.
 
-Para conectar con los emuladores, inicia primero el backend en su repositorio con `npm start` y `npm run seed:emulator`. Luego, en este repositorio, ejecuta `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend debe tener habilitado un usuario de ejemplo para que el inicio de sesión funcione. Los servicios y pantallas del portal se incorporarán en pasos posteriores.
+## Conexión con el backend
 
-Para usar un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase, configura la URL de la API correspondiente y desactiva `useMock`. No incluyas credenciales privadas en el frontend. La compilación se ejecuta con `npm run build`.
+Con los emuladores del repositorio backend en funcionamiento (`npm start` y `npm run seed:emulator` en ese repositorio), ejecuta aquí:
+
+```sh
+npm run start:backend
+```
+
+Esta configuración usa el emulador de Firebase Auth en `http://127.0.0.1:9099` y envía las solicitudes `/api` a Firebase Functions mediante `proxy.conf.json` (`http://127.0.0.1:5002`). El inicio de sesión usa Firebase Auth; el cliente adjunta su ID token a las solicitudes de la API. Las pantallas consultan exclusivamente los servicios del portal para el colaborador autenticado.
+
+Para conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura `apiBaseUrl` y `authEmulatorUrl` para ese entorno. No incluyas credenciales privadas en el frontend.
 
 ## Módulos
 
-Ninguno todavía: esta generación contiene únicamente el arranque, el inicio de sesión y una página provisional.
+- Datos personales y laborales y consulta del contrato (`/profile`).
+- Formación y documentación del perfil técnico (`/technical-profile`).
+- Beneficios y saldos (`/benefits`).
+
+La ruta `/login` y la sesión son comunes a los módulos. Para compilar, ejecuta `npm run build`.

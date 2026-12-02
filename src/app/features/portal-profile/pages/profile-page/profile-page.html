@@ -1,0 +1,95 @@
+<div class="profile-page">
+  <header class="profile-page__intro">
+    <span class="profile-page__eyebrow">MI PERFIL</span>
+    <h2>Datos y contrato</h2>
+    <p>Consulta la información de tu legajo y el contrato incorporado por RH.</p>
+  </header>
+
+  @let state = profileState();
+  @switch (state.status) {
+    @case ('loading') {
+      <app-loading-state message="Cargando tus datos…" />
+    }
+    @case ('error') {
+      <app-error-alert message="No pudimos cargar tus datos. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="retry()" />
+    }
+    @case ('empty') {
+      <app-empty-state message="No hay datos disponibles para tu legajo." />
+    }
+    @case ('ready') {
+      @let profile = state.data;
+      <section class="card profile-page__identity" aria-label="Identificación del colaborador">
+        <span class="profile-page__avatar" aria-hidden="true">{{ initials(profile.personal.fullName) }}</span>
+        <div class="profile-page__identity-text">
+          <strong>{{ profile.personal.fullName || 'No informado' }}</strong>
+          <span>Legajo {{ profile.employment.employeeNumber }} · {{ profile.employment.position || 'No informado' }}</span>
+        </div>
+        @if (profile.employment.status) {
+          <span class="badge status-green profile-page__status">{{ profile.employment.status }}</span>
+        }
+      </section>
+
+      <div class="profile-page__columns">
+        <section class="card profile-page__panel" aria-labelledby="personal-title">
+          <div class="profile-page__panel-heading"><h3 id="personal-title">Datos personales</h3></div>
+          <dl class="profile-page__fields">
+            <div><dt>Nombre y apellido</dt><dd>{{ profile.personal.fullName || 'No informado' }}</dd></div>
+            <div><dt>Documento</dt><dd>{{ profile.personal.documentType && profile.personal.documentNumber ? profile.personal.documentType + ' ' + profile.personal.documentNumber : 'No informado' }}</dd></div>
+            <div><dt>Fecha de nacimiento</dt><dd>{{ profile.personal.birthDate ? (profile.personal.birthDate | date: 'dd/MM/yyyy') : 'No informado' }}</dd></div>
+            <div><dt>Correo electrónico</dt><dd>{{ profile.personal.email || 'No informado' }}</dd></div>
+            <div><dt>Teléfono</dt><dd>{{ profile.personal.phone || 'No informado' }}</dd></div>
+            <div><dt>Domicilio</dt><dd>{{ profile.personal.address || 'No informado' }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="card profile-page__panel" aria-labelledby="employment-title">
+          <div class="profile-page__panel-heading"><h3 id="employment-title">Datos laborales</h3></div>
+          <dl class="profile-page__fields">
+            <div><dt>Empresa</dt><dd>{{ profile.employment.company }}</dd></div>
+            <div><dt>Legajo</dt><dd>{{ profile.employment.employeeNumber }}</dd></div>
+            <div><dt>Puesto</dt><dd>{{ profile.employment.position || 'No informado' }}</dd></div>
+            <div><dt>Área</dt><dd>{{ profile.employment.department || 'No informado' }}</dd></div>
+            <div><dt>Fecha de ingreso</dt><dd>{{ profile.employment.startDate ? (profile.employment.startDate | date: 'dd/MM/yyyy') : 'No informado' }}</dd></div>
+            <div><dt>Modalidad</dt><dd>{{ profile.employment.modality || 'No informado' }}</dd></div>
+            <div><dt>Cliente asignado</dt><dd>{{ profile.employment.client || 'Sin cliente asignado' }}</dd></div>
+            <div><dt>Proyecto asignado</dt><dd>{{ profile.employment.project || 'Sin proyecto asignado' }}</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="card profile-page__panel" aria-labelledby="contract-title">
+        <div class="profile-page__panel-heading"><h3 id="contract-title">Contrato laboral</h3></div>
+        @if (profile.contract; as contract) {
+          <div class="profile-page__contract">
+            <span class="profile-page__file-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6" /></svg>
+            </span>
+            <div class="profile-page__file-details">
+              <strong>{{ contract.fileName }}</strong>
+              <span>
+                @if (contract.mimeType) { {{ contract.mimeType }} }
+                @if (contract.sizeBytes !== null) { · {{ contract.sizeBytes / 1024 | number: '1.0-0' }} KB }
+                @if (contract.uploadedAt) { · Incorporado por RH el {{ contract.uploadedAt | date: 'dd/MM/yyyy' }} }
+              </span>
+            </div>
+            <div class="profile-page__actions">
+              <button type="button" class="button button--secondary" [disabled]="opening()" (click)="openContract(contract)" aria-label="Abrir contrato laboral">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" /><circle cx="12" cy="12" r="2.5" /></svg>
+                {{ opening() ? 'Abriendo…' : 'Abrir' }}
+              </button>
+              <button type="button" class="button" [disabled]="downloading()" (click)="downloadContract(contract)" aria-label="Descargar contrato laboral">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" /></svg>
+                {{ downloading() ? 'Descargando…' : 'Descargar' }}
+              </button>
+            </div>
+          </div>
+          @if (documentError()) {
+            <div class="profile-page__document-error"><app-error-alert [message]="documentError()" /></div>
+          }
+        } @else {
+          <p class="profile-page__no-contract">No hay un contrato disponible en tu legajo</p>
+        }
+      </section>
+    }
+  }
+</div>

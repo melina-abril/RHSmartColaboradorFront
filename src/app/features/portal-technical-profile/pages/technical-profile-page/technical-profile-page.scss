@@ -1,0 +1,183 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.technical-profile__intro {
+  display: grid;
+  gap: 5px;
+}
+
+.technical-profile__eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.technical-profile__intro h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.technical-profile__intro p,
+.technical-profile__form-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.technical-profile__records {
+  padding: 0;
+  overflow: hidden;
+}
+
+.technical-profile__records-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--soft-background);
+}
+
+.technical-profile__records-header h2,
+.technical-profile__form-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.technical-profile__records-header p {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.technical-profile__ledger {
+  flex-shrink: 0;
+  background: var(--active-item);
+  color: var(--primary);
+}
+
+.technical-profile__table {
+  font-size: 13px;
+}
+
+.technical-profile__table th {
+  font-size: 12px;
+}
+
+.technical-profile__table td strong,
+.technical-profile__table td small {
+  display: block;
+}
+
+.technical-profile__table td small {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.technical-profile__date {
+  white-space: nowrap;
+}
+
+.technical-profile__document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.technical-profile__file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.technical-profile__file-link:hover {
+  text-decoration: underline;
+}
+
+.technical-profile__file-link:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.technical-profile__form-card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.technical-profile__form-card > div:first-child p {
+  margin-top: 4px;
+}
+
+.technical-profile__form-card form {
+  display: grid;
+  gap: 16px;
+}
+
+.technical-profile__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.technical-profile__fields input,
+.technical-profile__fields select {
+  width: 100%;
+  min-height: 42px;
+}
+
+.technical-profile__upload-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  background: var(--background);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.technical-profile__hint {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.technical-profile__success {
+  color: var(--success) !important;
+  font-weight: 600;
+}
+
+.technical-profile__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.technical-profile__actions span {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.technical-profile__actions button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .technical-profile__fields {
+    grid-template-columns: 1fr;
+  }
+}
