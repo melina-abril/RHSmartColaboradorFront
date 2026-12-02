@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "layer": "frontend",
   "kind": "features",
-  "generatedAt": "2026-12-02T21:45:58.276Z",
+  "generatedAt": "2026-12-02T21:54:20.870Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -20,6 +20,96 @@
   ],
   "environment": [],
   "modules": [
+    {
+      "moduleName": "portal-requests",
+      "title": "Creación y seguimiento de solicitudes",
+      "featureKeys": [
+        "ae913019-2e79-4721-8ffc-daabaa87d506"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/requests",
+          "name": "listMyRequests",
+          "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/requests/:id",
+          "name": "getMyRequest",
+          "description": "Devuelve el detalle y la resolución de una solicitud propia, o 404 si no está disponible."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/requests/form-access",
+          "name": "createRequestFormAccess",
+          "description": "Obtiene, sin enviar un body ni crear una solicitud, un enlace autorizado al formulario existente de RH."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-overtime",
+      "title": "Carga y seguimiento de horas extras",
+      "featureKeys": [
+        "1c75c359-d50d-408b-b2a6-1e9d37f53d43"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/overtime",
+          "name": "listMyOvertime",
+          "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/overtime",
+          "name": "createMyOvertime",
+          "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/portal/overtime/:id/real-hours",
+          "name": "completeMyPlannedOvertime",
+          "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-calendar",
+      "title": "Calendario personal de ausencias y feriados",
+      "featureKeys": [
+        "ee6838c8-1031-4403-9128-02f8cc901791"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/calendar",
+          "name": "getMyCalendar",
+          "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-communications",
+      "title": "Lectura de comunicados",
+      "featureKeys": [
+        "8ba384a5-2c23-4813-9837-54c122b9d93a"
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/communications",
+          "name": "listMyCommunications",
+          "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/communications/:id",
+          "name": "getMyCommunication",
+          "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
+        }
+      ]
+    },
     {
       "moduleName": "portal-profile",
       "title": "Datos y contrato",
@@ -118,6 +208,69 @@
     "useMock": true,
     "consumedEndpoints": [
       {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests",
+        "name": "listMyRequests",
+        "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests/:id",
+        "name": "getMyRequest",
+        "description": "Devuelve el detalle y la resolución de una solicitud propia, o 404 si no está disponible."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "POST",
+        "path": "/api/portal/requests/form-access",
+        "name": "createRequestFormAccess",
+        "description": "Obtiene, sin enviar un body ni crear una solicitud, un enlace autorizado al formulario existente de RH."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "GET",
+        "path": "/api/portal/overtime",
+        "name": "listMyOvertime",
+        "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "POST",
+        "path": "/api/portal/overtime",
+        "name": "createMyOvertime",
+        "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "PATCH",
+        "path": "/api/portal/overtime/:id/real-hours",
+        "name": "completeMyPlannedOvertime",
+        "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
+      },
+      {
+        "moduleName": "portal-calendar",
+        "method": "GET",
+        "path": "/api/portal/calendar",
+        "name": "getMyCalendar",
+        "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
+      },
+      {
+        "moduleName": "portal-communications",
+        "method": "GET",
+        "path": "/api/portal/communications",
+        "name": "listMyCommunications",
+        "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
+      },
+      {
+        "moduleName": "portal-communications",
+        "method": "GET",
+        "path": "/api/portal/communications/:id",
+        "name": "getMyCommunication",
+        "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
+      },
+      {
         "moduleName": "portal-profile",
         "method": "GET",
         "path": "/api/portal/profile",
@@ -186,8 +339,8 @@
     "Backend: el front arma cada llamada con apiBaseUrl /api (src/environments/environment.backend.ts), /api (src/environments/environment.ts) + el path del servicio.",
     "Backend: en desarrollo el front redirige /api → http://127.0.0.1:5002: el backend tiene que levantar ahí.",
     "Backend: el front levanta en el puerto 4200: ese origen va en la configuración de CORS del backend.",
-    "Backend: el front consume 9 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
+    "Backend: el front consume 18 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
     "useMock está en true: el front todavía responde con datos mock."
   ],
-  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, construido con Angular y Firebase Auth.\n\n## Inicio rápido\n\n```sh\nnpm install\nnpm start\n```\n\n`npm start` usa datos de demostración y no necesita backend ni Firebase. Para entrar, usa cualquier correo con la contraseña **Demo1234!**.\n\n## Conexión con el backend\n\nCon los emuladores del repositorio backend en funcionamiento (`npm start` y `npm run seed:emulator` en ese repositorio), ejecuta aquí:\n\n```sh\nnpm run start:backend\n```\n\nEsta configuración usa el emulador de Firebase Auth en `http://127.0.0.1:9099` y envía las solicitudes `/api` a Firebase Functions mediante `proxy.conf.json` (`http://127.0.0.1:5002`). El inicio de sesión usa Firebase Auth; el cliente adjunta su ID token a las solicitudes de la API. Las pantallas consultan exclusivamente los servicios del portal para el colaborador autenticado.\n\nPara conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura `apiBaseUrl` y `authEmulatorUrl` para ese entorno. No incluyas credenciales privadas en el frontend.\n\n## Módulos\n\n- Datos personales y laborales y consulta del contrato (`/profile`).\n- Formación y documentación del perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n\nLa ruta `/login` y la sesión son comunes a los módulos. Para compilar, ejecuta `npm run build`.\n"
+  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22 y Firebase Auth.\n\n## Inicio\n\n```sh\nnpm install\nnpm start\n```\n\n`npm start` utiliza datos de demostración y no requiere backend ni Firebase. Ingresa con cualquier correo electrónico y la contraseña **Demo1234!**.\n\nPara conectarte a los emuladores del repositorio del backend, inicia allí `npm start` y luego `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` a la función `api` mediante `proxy.conf.json`, con el emulador de Functions en `127.0.0.1:5002`. Usa el usuario de demostración que crea el seed del backend y la contraseña **Demo1234!**.\n\nPara un proyecto Firebase real, completa `environment.firebase` con la configuración web de la aplicación obtenida en la consola de Firebase, configura la URL de la API en `apiBaseUrl` y desactiva `useMock`. No incluyas credenciales privadas en el frontend. `npm run build` genera la aplicación de producción; la configuración fija actual no reemplaza `environment.ts` durante ese build, por lo que antes de desplegar hay que configurar allí `useMock: false` y el destino de la API.\n\n## Módulos\n\n- Creación y seguimiento de solicitudes (`/requests`)\n- Carga y seguimiento de horas extras (`/overtime`)\n- Calendario personal de ausencias y feriados (`/calendar`)\n- Lectura de comunicados (`/communications`)\n- Datos y contrato (`/profile`)\n- Perfil técnico (`/technical-profile`)\n- Beneficios y saldos (`/benefits`)\n\nLa pantalla de inicio de sesión utiliza la ruta `/login` provista por la estructura de sesión. Las llamadas del portal se dirigen a los servicios `/api/portal/*` del backend; la sesión y el token de Firebase los gestiona la infraestructura compartida del frontend.\n"
 }

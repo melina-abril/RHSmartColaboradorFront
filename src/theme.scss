@@ -1,3 +1,5 @@
+// El CSS de marca se incorpora sin modificaciones en el bloque brand-style del tema.
+// Estas equivalencias conservan los nombres que utiliza el scaffolding fijo.
 :root {
   --font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
   --color-primary: var(--primary);
@@ -5,9 +7,9 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-muted: var(--soft-background);
+  --color-border: var(--border);
   --color-text: var(--text-primary);
   --color-text-muted: var(--text-secondary);
-  --color-border: var(--border);
   --color-focus: var(--accent);
   --color-info: var(--accent);
   --color-info-surface: var(--active-item);
@@ -17,11 +19,11 @@
   --color-warning-surface: var(--soft-background);
   --color-danger: var(--error);
   --color-danger-surface: var(--soft-background);
+  --radius: var(--radius-sm);
   --space-xs: 0.375rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
-  --radius: var(--radius-sm);
 }
 
 /* brand-style:start — CSS de la guía de estilos, copiado tal cual al generar (no editar a mano) */
