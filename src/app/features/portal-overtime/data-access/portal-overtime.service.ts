@@ -1,19 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { apiUrl } from '../../../core/http/api-url';
-import {
-  PortalOvertimeItemDto,
-  PortalOvertimeListDto,
-  PortalOvertimeRequest,
-  PortalRealHoursRequest,
-} from '../models/portal-overtime.models';
-import {
-  completeMyPlannedOvertimeMock,
-  createMyOvertimeMock,
-  listMyOvertimeMock,
-} from './portal-overtime.mock';
+import { PortalOvertimeItemDto, PortalOvertimeListDto, PortalOvertimeRequest, PortalRealHoursRequest } from '../models/portal-overtime.models';
+import { completeMyPlannedOvertimeMock, createMyOvertimeMock, listMyOvertimeMock } from './portal-overtime.mock';
 
 @Injectable({ providedIn: 'root' })
 export class PortalOvertimeService {
@@ -21,7 +12,7 @@ export class PortalOvertimeService {
 
   listMyOvertime(cursor: string | null = null): Observable<PortalOvertimeListDto> {
     if (environment.useMock) return listMyOvertimeMock(cursor);
-    const params = cursor === null ? new HttpParams() : new HttpParams().set('cursor', cursor);
+    const params = cursor === null ? undefined : new HttpParams().set('cursor', cursor);
     return this.http.get<PortalOvertimeListDto>(apiUrl('/portal/overtime'), { params });
   }
 
@@ -32,9 +23,6 @@ export class PortalOvertimeService {
 
   completeMyPlannedOvertime(id: string, request: PortalRealHoursRequest): Observable<PortalOvertimeItemDto> {
     if (environment.useMock) return completeMyPlannedOvertimeMock(id, request);
-    return this.http.patch<PortalOvertimeItemDto>(
-      apiUrl(`/portal/overtime/${encodeURIComponent(id)}/real-hours`),
-      request,
-    );
+    return this.http.patch<PortalOvertimeItemDto>(apiUrl(`/portal/overtime/${encodeURIComponent(id)}/real-hours`), request);
   }
 }

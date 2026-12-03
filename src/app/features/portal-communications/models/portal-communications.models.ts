@@ -1,3 +1,4 @@
+/** GET /api/portal/communications/:id. */
 export interface PortalCommunicationDto {
   id: string;
   title: string;
@@ -7,8 +8,8 @@ export interface PortalCommunicationDto {
   text: string;
 }
 
-/** Respuesta de la consulta paginada de comunicados. */
-export interface PortalCommunicationsPage {
+/** Respuesta paginada del listado de comunicados. */
+export interface CommunicationsPageDto {
   items: PortalCommunicationDto[];
   nextCursor: string | null;
 }

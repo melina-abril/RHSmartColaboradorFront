@@ -1,22 +1,42 @@
 # Colaborador
 
-Portal del colaborador de RH smart, desarrollado con Angular 22.
+Portal del colaborador de RH smart, desarrollado en Angular 22.
 
-## Inicio
+## Desarrollo con datos de demostración
 
-Requiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. Este modo usa datos de demostración y no necesita backend ni Firebase: ingresa con cualquier correo electrónico y la contraseña `Demo1234!`.
+```sh
+npm install
+npm start
+```
 
-Para usar la API, inicia los emuladores en el repositorio del backend (`npm start` y `npm run seed:emulator` allí) y luego ejecuta `npm run start:backend` en este repositorio. El login utiliza Firebase Auth; el proxy envía `/api` a la función `api` del emulador en `127.0.0.1:5002`. Las pantallas consumen los endpoints del portal bajo `/api/portal`. El emulador de Firestore del otro repositorio escucha en `127.0.0.1:8085` con el proyecto `demo-rrhh`; el frontend no se conecta directamente a Firestore. Antes de usar un usuario real del emulador, comprueba que la carga de prueba de Firebase Auth esté operativa en el repositorio del backend.
+Abre la dirección que indique Angular. `npm start` usa datos de demostración y no necesita Firebase ni el backend. Para iniciar sesión, usa cualquier correo electrónico y la contraseña `Demo1234!`.
 
-`npm run build` compila para producción **sin mocks**. Antes de publicar, completa `firebase` en `src/environments/environment.prod.ts` con la configuración web de tu proyecto Firebase y configura el servidor para dirigir `/api` al backend. No agregues credenciales de servicio al frontend.
+## Desarrollo con el backend
 
-## Secciones
+En el repositorio del backend, inicia sus emuladores con `npm start` y, cuando la integración de sus datos de prueba esté disponible, ejecuta `npm run seed:emulator`. La configuración fija del frontend espera Firebase Auth en `http://127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` a Firebase Functions en el puerto 5002. El contexto de la base de datos sitúa el emulador de Firestore en el puerto 8085. Después, en este repositorio, ejecuta:
 
-- Inicio del colaborador (`/home`)
-- Consulta de datos y contrato (`/profile`)
-- Actualización del perfil técnico (`/technical-profile`)
-- Consulta de beneficios y saldos (`/benefits`)
-- Creación y seguimiento de solicitudes (`/requests`)
-- Carga y seguimiento de horas extras (`/overtime`)
-- Calendario personal de ausencias y feriados (`/calendar`)
-- Lectura de comunicados (`/communications`)
+```sh
+npm run start:backend
+```
+
+La integración usa Firebase Auth y el ID token del usuario para llamar a los servicios del backend bajo `/api/portal`. Necesitas una cuenta habilitada en el proyecto de los emuladores: el inicio de sesión de demostración de `npm start` no crea esa cuenta. La documentación de la base advierte que su carga actual requiere completar la integración del seed con Firebase Auth antes de poder usar la cuenta de ejemplo contra los emuladores.
+
+## Producción
+
+```sh
+npm run build
+```
+
+El build de producción **no usa mocks**. Antes de publicar, completa la configuración web `firebase` en `src/environments/environment.prod.ts` con los valores de la consola de Firebase y configura el alojamiento para que `/api` llegue al backend autorizado. No incluyas credenciales de servicio en el frontend.
+
+## Módulos
+
+- Inicio del colaborador (`home`).
+- Habilitación y acceso: pantalla de inicio de sesión en `/login`, integrada con la sesión existente.
+- Carga y seguimiento de horas extras (`overtime`).
+- Calendario personal de ausencias y feriados (`calendar`).
+- Lectura de comunicados (`communications`).
+- Consulta de datos y contrato (`profile`).
+- Actualización del perfil técnico (`technical-profile`).
+- Consulta de beneficios y saldos (`benefits`).
+- Creación y seguimiento de solicitudes (`requests`).

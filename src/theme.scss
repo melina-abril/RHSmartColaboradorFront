@@ -1,5 +1,5 @@
-// La paleta y las clases de marca se incorporan al tema mediante el bloque brand-style gestionado por el sistema.
-// Estos alias son los nombres que consumen los estilos globales fijos de la arquitectura.
+// La paleta y las clases de marca se incorporan al tema mediante el bloque brand-style
+// administrado por el sistema. Estos alias conservan los nombres que usan los estilos fijos.
 :root {
   --font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
   --color-primary: var(--primary);
@@ -19,7 +19,7 @@
   --color-warning-surface: var(--soft-background);
   --color-danger: var(--error);
   --color-danger-surface: var(--soft-background);
-  --radius: var(--radius-md);
+  --radius: var(--radius-sm);
   --space-xs: 0.375rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;

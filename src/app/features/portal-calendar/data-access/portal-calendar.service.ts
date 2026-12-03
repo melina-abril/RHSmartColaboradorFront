@@ -3,17 +3,21 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { apiUrl } from '../../../core/http/api-url';
-import { CalendarDto, CalendarPeriod } from '../models/portal-calendar.models';
+import { CurrentUser } from '../../../core/session/current-user';
+import { CalendarDto } from '../models/portal-calendar.models';
 import { getMyCalendarMock } from './portal-calendar.mock';
 
 @Injectable({ providedIn: 'root' })
 export class PortalCalendarService {
   private readonly http = inject(HttpClient);
+  private readonly currentUser = inject(CurrentUser);
 
-  /** GET /api/portal/calendar?year=…&month=…; la sesión determina el legajo y la empresa. */
-  getMyCalendar(period: CalendarPeriod): Observable<CalendarDto> {
-    if (environment.useMock) return getMyCalendarMock(period);
-    const params = new HttpParams().set('year', period.year).set('month', period.month);
+  /** GET /api/portal/calendar?year=&month=; el backend obtiene el legajo de la sesión. */
+  getMyCalendar(year: number, month: number): Observable<CalendarDto> {
+    if (environment.useMock) {
+      return getMyCalendarMock(year, month, this.currentUser.user()?.name ?? 'Colaborador de prueba');
+    }
+    const params = new HttpParams().set('year', year).set('month', month);
     return this.http.get<CalendarDto>(apiUrl('/portal/calendar'), { params });
   }
 }

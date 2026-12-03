@@ -1,4 +1,3 @@
-/** Mismos campos que CalendarDto y sus eventos en el backend. */
 export interface CalendarAbsenceDto {
   kind: 'ABSENCE';
   id: string;
@@ -24,9 +23,4 @@ export interface CalendarDto {
   year: number;
   month: number;
   events: CalendarEventDto[];
-}
-
-export interface CalendarPeriod {
-  year: number;
-  month: number;
 }
