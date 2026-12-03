@@ -1,97 +1,83 @@
-<section class="communications" aria-labelledby="communications-title">
-  <header class="communications__heading">
+<section class="communications" aria-label="Lectura de comunicados">
+  <div class="communications__intro">
     <p class="communications__eyebrow">COMUNICADOS Y NOTIFICACIONES</p>
-    <h2 id="communications-title">Lectura de comunicados</h2>
+    <h2>Lectura de comunicados</h2>
     <p>Consulta las novedades publicadas por Recursos Humanos.</p>
-  </header>
+  </div>
 
   @let listState = communicationsState();
+  @let detailState = selectedState();
   @switch (listState.status) {
     @case ('loading') {
       <app-loading-state message="Cargando comunicados…" />
     }
     @case ('error') {
-      <app-error-alert message="No pudimos cargar los comunicados. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="retry()" />
+      <app-error-alert message="No pudimos cargar los comunicados. Intenta nuevamente más tarde" retryLabel="Reintentar" (retry)="retry()" />
     }
     @case ('empty') {
       <app-empty-state message="No hay comunicados publicados" />
     }
     @case ('ready') {
-      @if (id()) {
-        @let selected = selectedState();
-        @switch (selected.status) {
-          @case ('loading') {
-            <app-loading-state message="Cargando el comunicado…" />
+      @if (id() && detailState.status === 'error') {
+        <app-error-alert [message]="detailState.message === 'El comunicado no está disponible' ? detailState.message : 'No pudimos cargar los comunicados. Intenta nuevamente más tarde'" retryLabel="Reintentar" (retry)="retry()" />
+        <a class="communications__back" routerLink="/communications">Volver a comunicados</a>
+      } @else {
+        @if (id() && detailState.status === 'loading') {
+          <app-loading-state message="Cargando comunicado…" />
+        } @else {
+          @let items = publications();
+          @if (items[0]; as recent) {
+            <article class="card communications__recent" aria-labelledby="recent-title">
+              <div class="communications__recent-top">
+                <span class="badge communications__recent-badge"><span class="communications__dot" aria-hidden="true"></span>Más reciente</span>
+                <time [attr.datetime]="recent.publishedAt">Publicado el {{ recent.publishedAt | date: 'd MMMM y' }}</time>
+              </div>
+              <div class="communications__recent-heading">
+                <span class="communications__icon communications__icon--large" aria-hidden="true">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 0 0 2 2h2l1 4h3l-1-4h2l7 3V5l-7 3H6a2 2 0 0 0-2 2zM20 9a3 3 0 0 1 0 6"/></svg>
+                </span>
+                <div>
+                  <h3 id="recent-title">{{ recent.title }}</h3>
+                  <p>{{ recent.sender }} · Para {{ recent.recipients }}</p>
+                </div>
+              </div>
+              <div class="communications__body">{{ recent.text }}</div>
+            </article>
           }
-          @case ('error') {
-            <app-error-alert [message]="selectedError(selected.message)" [retryLabel]="unavailable() ? '' : 'Reintentar'" (retry)="retry()" />
-          }
-          @case ('ready') {
-            @if (selected.data; as publication) {
-              @if (publication.id !== listState.data[0].id) {
-                <article class="card communications__featured" aria-labelledby="selected-title">
-                  <div class="communications__featured-top">
-                    <span class="communications__badge">Comunicado seleccionado</span>
-                    <span>Publicado el {{ publication.publishedAt | date: 'd MMMM y' }}</span>
-                  </div>
-                  <div class="communications__featured-heading">
-                    <span class="communications__icon" aria-hidden="true">✉</span>
-                    <div>
-                      <h3 id="selected-title">{{ publication.title }}</h3>
-                      <span>{{ publication.sender }} · Para {{ publication.recipients }}</span>
-                    </div>
-                  </div>
-                  <p class="communications__text">{{ publication.text }}</p>
-                </article>
-              }
+
+          <section class="communications__previous" aria-labelledby="previous-title">
+            <div class="communications__section-heading">
+              <h3 id="previous-title">Publicaciones anteriores</h3>
+              <span>{{ items.length - 1 }} comunicados</span>
+            </div>
+            @if (items.length > 1) {
+              <div class="card communications__list">
+                @for (item of items.slice(1); track item.id) {
+                  <article class="communications__item">
+                    <button type="button" class="communications__row" [attr.aria-expanded]="id() === item.id" [attr.aria-controls]="'communication-' + item.id" (click)="toggle(item.id)">
+                      <span class="communications__icon" aria-hidden="true">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h8"/></svg>
+                      </span>
+                      <span class="communications__row-info"><strong>{{ item.title }}</strong><small>{{ item.sender }} · {{ item.publishedAt | date: 'd MMMM y' }}</small></span>
+                      <span class="communications__read">{{ id() === item.id ? 'Ocultar comunicado' : 'Leer comunicado' }}</span>
+                      <svg class="communications__chevron" [class.communications__chevron--open]="id() === item.id" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    @if (id() === item.id && detailState.status === 'ready') {
+                      <div [id]="'communication-' + item.id" class="communications__item-body">{{ detailState.data.text }}</div>
+                    }
+                  </article>
+                }
+              </div>
             }
-          }
+            @if (moreError(); as message) {
+              <app-error-alert [message]="message" retryLabel="Reintentar" (retry)="loadMore()" />
+            }
+            @if (remainingCursor()) {
+              <button type="button" class="button button--secondary communications__more" [disabled]="loadingMore()" (click)="loadMore()">{{ loadingMore() ? 'Cargando…' : 'Ver más comunicados' }}</button>
+            }
+          </section>
         }
       }
-
-      <article class="card communications__featured" aria-labelledby="latest-title">
-        <div class="communications__featured-top">
-          <span class="communications__badge"><span class="communications__dot" aria-hidden="true"></span>Más reciente</span>
-          <span>Publicado el {{ listState.data[0].publishedAt | date: 'd MMMM y' }}</span>
-        </div>
-        <div class="communications__featured-heading">
-          <span class="communications__icon" aria-hidden="true">✉</span>
-          <div>
-            <h3 id="latest-title">{{ listState.data[0].title }}</h3>
-            <span>{{ listState.data[0].sender }} · Para {{ listState.data[0].recipients }}</span>
-          </div>
-        </div>
-        <p class="communications__text">{{ listState.data[0].text }}</p>
-      </article>
-
-      <section class="communications__previous" aria-labelledby="previous-title">
-        <div class="communications__section-heading">
-          <h2 id="previous-title">Publicaciones anteriores</h2>
-          <span>{{ listState.data.length - 1 }} {{ listState.data.length - 1 === 1 ? 'comunicado' : 'comunicados' }}</span>
-        </div>
-        @if (listState.data.length > 1) {
-          <div class="communications__list">
-            @for (publication of listState.data.slice(1); track publication.id) {
-              <article class="communications__entry">
-                <div class="communications__row">
-                  <span class="communications__document-icon" aria-hidden="true">▤</span>
-                  <div class="communications__entry-info">
-                    <h3>{{ publication.title }}</h3>
-                    <span>{{ publication.sender }} · {{ publication.publishedAt | date: 'd MMMM y' }}</span>
-                  </div>
-                  <button type="button" class="communications__toggle" [attr.aria-expanded]="expandedId() === publication.id" [attr.aria-controls]="'publication-' + publication.id" (click)="toggle(publication.id)">
-                    {{ expandedId() === publication.id ? 'Ocultar comunicado' : 'Leer comunicado' }}
-                    <span aria-hidden="true">⌄</span>
-                  </button>
-                </div>
-                @if (expandedId() === publication.id) {
-                  <p class="communications__entry-text" [id]="'publication-' + publication.id">{{ publication.text }}</p>
-                }
-              </article>
-            }
-          </div>
-        }
-      </section>
     }
   }
 </section>

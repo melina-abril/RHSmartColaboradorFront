@@ -1,26 +1,40 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { apiUrl } from '../../../core/http/api-url';
-import { CompleteOvertimeRequest, CreateOvertimeRequest, OvertimeList, OvertimeRecord } from '../models/portal-overtime.models';
-import { completeMyPlannedOvertimeMock, createMyOvertimeMock, listMyOvertimeMock } from './portal-overtime.mock';
+import {
+  PortalOvertimeItemDto,
+  PortalOvertimeListDto,
+  PortalOvertimeRequest,
+  PortalRealHoursRequest,
+} from '../models/portal-overtime.models';
+import {
+  completeMyPlannedOvertimeMock,
+  createMyOvertimeMock,
+  listMyOvertimeMock,
+} from './portal-overtime.mock';
 
 @Injectable({ providedIn: 'root' })
 export class PortalOvertimeService {
   private readonly http = inject(HttpClient);
 
-  listMyOvertime(): Observable<OvertimeList> {
-    return environment.useMock ? listMyOvertimeMock() : this.http.get<OvertimeList>(apiUrl('/portal/overtime'));
+  listMyOvertime(cursor: string | null = null): Observable<PortalOvertimeListDto> {
+    if (environment.useMock) return listMyOvertimeMock(cursor);
+    const params = cursor === null ? new HttpParams() : new HttpParams().set('cursor', cursor);
+    return this.http.get<PortalOvertimeListDto>(apiUrl('/portal/overtime'), { params });
   }
 
-  createMyOvertime(request: CreateOvertimeRequest): Observable<OvertimeRecord> {
-    return environment.useMock ? createMyOvertimeMock(request) : this.http.post<OvertimeRecord>(apiUrl('/portal/overtime'), request);
+  createMyOvertime(request: PortalOvertimeRequest): Observable<PortalOvertimeItemDto> {
+    if (environment.useMock) return createMyOvertimeMock(request);
+    return this.http.post<PortalOvertimeItemDto>(apiUrl('/portal/overtime'), request);
   }
 
-  completeMyPlannedOvertime(id: string, request: CompleteOvertimeRequest): Observable<OvertimeRecord> {
-    return environment.useMock
-      ? completeMyPlannedOvertimeMock(id, request)
-      : this.http.patch<OvertimeRecord>(apiUrl(`/portal/overtime/${encodeURIComponent(id)}/real-hours`), request);
+  completeMyPlannedOvertime(id: string, request: PortalRealHoursRequest): Observable<PortalOvertimeItemDto> {
+    if (environment.useMock) return completeMyPlannedOvertimeMock(id, request);
+    return this.http.patch<PortalOvertimeItemDto>(
+      apiUrl(`/portal/overtime/${encodeURIComponent(id)}/real-hours`),
+      request,
+    );
   }
 }

@@ -6,7 +6,9 @@ import { errorMessage } from '../http/api-error';
 import { CurrentUser, DEMO_PASSWORD } from './current-user';
 
 function safeReturnUrl(value: string | undefined): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\')) return '/';
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\') || value.startsWith('/login')) {
+    return '/home';
+  }
   return value;
 }
 
@@ -16,75 +18,138 @@ function safeReturnUrl(value: string | undefined): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="login-page">
+      <section class="login-intro" aria-label="Portal del colaborador">
+        <span class="login-intro__brand">RH smart</span>
+        <h1>Tu información laboral, en un solo lugar</h1>
+        <p>Consulta tus beneficios, solicitudes y novedades de Recursos Humanos.</p>
+      </section>
       <section class="login-card" aria-labelledby="login-title">
-        <div class="login-brand">
-          <span class="login-brand__mark" aria-hidden="true">RH</span>
-          <p class="login-brand__name">RH smart</p>
-          <p>Portal del colaborador</p>
-          <h1 id="login-title">Tu información laboral, en un solo lugar</h1>
-          <p>Consulta tu perfil, beneficios y solicitudes de forma segura.</p>
-        </div>
-        <div class="login-form-panel">
-          <h2>Iniciar sesión</h2>
-          <p>Ingresa con tu correo y contraseña.</p>
-          @if (error()) {
-            <div class="login-error" role="alert">{{ error() }}</div>
-          }
-          <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-            <div class="form-field">
-              <label for="login-email">Correo electrónico</label>
-              <input id="login-email" type="email" autocomplete="username" formControlName="email" [attr.aria-invalid]="showError('email')" [attr.aria-describedby]="showError('email') ? 'login-email-error' : null" />
-              @if (showError('email')) {
-                <span id="login-email-error" class="form-field__error">Ingresa un correo válido.</span>
-              }
-            </div>
-            <div class="form-field">
-              <label for="login-password">Contraseña</label>
-              <input id="login-password" type="password" autocomplete="current-password" formControlName="password" [attr.aria-invalid]="showError('password')" [attr.aria-describedby]="showError('password') ? 'login-password-error' : null" />
-              @if (showError('password')) {
-                <span id="login-password-error" class="form-field__error">Ingresa tu contraseña.</span>
-              }
-            </div>
-            <button class="button login-submit" type="submit" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Ingresar' }}</button>
-          </form>
-          @if (useMock) {
-            <p class="login-demo">Modo demostración: usa cualquier correo y la contraseña <strong>{{ demoPassword }}</strong>.</p>
-          }
-        </div>
+        <span class="login-card__eyebrow">PORTAL DEL COLABORADOR</span>
+        <h2 id="login-title">Iniciar sesión</h2>
+        <p>Ingresa con el correo y la contraseña de tu cuenta.</p>
+        @if (error()) { <p class="login-card__error" role="alert">{{ error() }}</p> }
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form-field">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" type="email" formControlName="email" autocomplete="username" [attr.aria-invalid]="showError('email')" aria-describedby="login-email-error" />
+            @if (showError('email')) { <span id="login-email-error" class="form-field__error">Ingresa un correo válido.</span> }
+          </div>
+          <div class="form-field">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" type="password" formControlName="password" autocomplete="current-password" [attr.aria-invalid]="showError('password')" aria-describedby="login-password-error" />
+            @if (showError('password')) { <span id="login-password-error" class="form-field__error">Ingresa tu contraseña.</span> }
+          </div>
+          <button class="btn-primary login-card__submit" type="submit" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Ingresar' }}</button>
+        </form>
+        @if (useMock) { <p class="login-card__demo">Modo demostración: puedes usar cualquier correo y la contraseña <strong>{{ demoPassword }}</strong>.</p> }
       </section>
     </main>
   `,
   styles: `
-    :host { display: block; min-height: 100dvh; }
-    .login-page { display: grid; min-height: 100dvh; place-items: center; padding: var(--space-lg); background: var(--background); }
-    .login-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(900px, 100%); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
-    .login-brand { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 4rem); background: var(--brand-gradient); color: var(--surface); }
-    .login-brand h1 { margin: 2rem 0 0.5rem; color: var(--surface); font-size: clamp(1.6rem, 3vw, 2.2rem); }
-    .login-brand p { margin: 0 0 0.5rem; }
-    .login-brand__mark { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid currentColor; border-radius: var(--radius-md); font-weight: 700; }
-    .login-brand__name { margin-top: 1.5rem !important; font-size: 1.4rem; font-weight: 700; }
-    .login-form-panel { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 4rem); }
-    .login-form-panel h2 { margin: 0; }
-    .login-form-panel > p { color: var(--text-secondary); }
-    form { display: grid; gap: var(--space-lg); margin-top: var(--space-md); }
-    .login-submit { width: 100%; min-height: 44px; }
-    .login-error { padding: var(--space-md); border-radius: var(--radius-sm); background: var(--soft-background); color: var(--error); }
-    .login-demo { margin-top: var(--space-lg); font-size: 0.875rem; }
-    @media (max-width: 680px) { .login-card { grid-template-columns: 1fr; } .login-brand { padding: var(--space-lg); } .login-brand h1 { margin-top: var(--space-md); } }
+    :host {
+      display: block;
+      flex: 1 1 auto;
+    }
+    .login-page {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
+      min-height: 100dvh;
+      background: var(--background);
+    }
+    .login-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 6vw, 6rem);
+      background: var(--brand-gradient);
+      color: var(--surface);
+    }
+    .login-intro__brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .login-intro h1 {
+      max-width: 34rem;
+      margin: 3rem 0 1rem;
+      color: inherit;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+    }
+    .login-intro p {
+      max-width: 32rem;
+      font-size: 1.1rem;
+    }
+    .login-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 5vw, 4rem);
+      background: var(--surface);
+    }
+    .login-card__eyebrow {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .login-card h2 {
+      margin: 0.75rem 0 0;
+    }
+    .login-card p {
+      color: var(--text-secondary);
+    }
+    .login-card form {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .login-card input {
+      width: 100%;
+    }
+    .login-card__submit {
+      margin-top: 0.5rem;
+    }
+    .login-card__error {
+      padding: 0.75rem;
+      border: 1px solid var(--error);
+      border-radius: var(--radius-sm);
+      color: var(--error) !important;
+      background: var(--soft-background);
+    }
+    .login-card__demo {
+      margin-top: 2rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--soft-background);
+    }
+    @media (max-width: 760px) {
+      .login-page {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .login-intro {
+        padding: 2rem;
+      }
+      .login-intro h1 {
+        margin-top: 1.5rem;
+      }
+      .login-card {
+        padding: 2rem;
+      }
+    }
   `,
 })
 export class LoginPage {
   readonly returnUrl = input<string>();
-  protected readonly form = inject(NonNullableFormBuilder).group({
+  protected readonly currentUser = inject(CurrentUser);
+  private readonly router = inject(Router);
+  private readonly formBuilder = inject(NonNullableFormBuilder);
+  protected readonly useMock = environment.useMock;
+  protected readonly demoPassword = DEMO_PASSWORD;
+  protected readonly loading = signal(false);
+  protected readonly error = signal('');
+  protected readonly form = this.formBuilder.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
-  protected readonly error = signal('');
-  protected readonly loading = signal(false);
-  protected readonly useMock = environment.useMock;
-  protected readonly demoPassword = DEMO_PASSWORD;
-  private readonly currentUser = inject(CurrentUser);
-  private readonly router = inject(Router);
 
   protected showError(field: 'email' | 'password'): boolean {
     const control = this.form.controls[field];

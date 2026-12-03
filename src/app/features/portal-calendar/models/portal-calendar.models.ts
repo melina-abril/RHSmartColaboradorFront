@@ -1,32 +1,32 @@
-export type CalendarEventType = 'ABSENCE' | 'HOLIDAY';
-
-export interface CalendarEvent {
+/** Mismos campos que CalendarDto y sus eventos en el backend. */
+export interface CalendarAbsenceDto {
+  kind: 'ABSENCE';
   id: string;
   name: string;
-  type: CalendarEventType;
   startDate: string;
   endDate: string;
-  status?: 'APPROVED';
-  days?: number;
-  requestId?: string;
-  requestNumber?: string;
+  days: number;
+  status: 'APPROVED';
+  requestId: string;
 }
 
-export interface CalendarResponse {
+export interface CalendarHolidayDto {
+  kind: 'HOLIDAY';
+  id: string;
+  name: string;
+  date: string;
+}
+
+export type CalendarEventDto = CalendarAbsenceDto | CalendarHolidayDto;
+
+export interface CalendarDto {
+  employeeName: string;
   year: number;
   month: number;
-  employeeName: string;
-  events: CalendarEvent[];
+  events: CalendarEventDto[];
 }
 
 export interface CalendarPeriod {
   year: number;
   month: number;
-}
-
-export interface CalendarDay {
-  date: string;
-  day: number;
-  inMonth: boolean;
-  events: CalendarEvent[];
 }
