@@ -5,79 +5,99 @@ import { switchMap } from 'rxjs';
 import { EmptyState } from '../../../../shared/components/empty-state';
 import { ErrorAlert } from '../../../../shared/components/error-alert';
 import { LoadingState } from '../../../../shared/components/loading-state';
+import { StatusBadge, BadgeTone } from '../../../../shared/components/status-badge';
 import { LoadState } from '../../../../shared/models/load-state';
 import { toLoadState } from '../../../../shared/utils/to-load-state';
 import { PortalProfileService } from '../../data-access/portal-profile.service';
-import { ContractDocument, PortalProfile } from '../../models/portal-profile.models';
+import { PortalProfileDto } from '../../models/portal-profile.models';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [DatePipe, DecimalPipe, LoadingState, EmptyState, ErrorAlert],
+  imports: [DatePipe, DecimalPipe, EmptyState, ErrorAlert, LoadingState, StatusBadge],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfilePage {
-  private readonly service = inject(PortalProfileService);
+  private readonly profileService = inject(PortalProfileService);
   private readonly reloadCount = signal(0);
   private readonly request = computed(() => this.reloadCount());
 
   protected readonly profileState = toSignal(
-    toObservable(this.request).pipe(switchMap(() => toLoadState(this.service.getMyProfile()))),
-    { initialValue: { status: 'loading' } as LoadState<PortalProfile> },
+    toObservable(this.request).pipe(switchMap(() => toLoadState(this.profileService.getMyProfile()))),
+    { initialValue: { status: 'loading' } as LoadState<PortalProfileDto> },
   );
-  protected readonly opening = signal(false);
-  protected readonly downloading = signal(false);
-  protected readonly documentError = signal('');
+  protected readonly fileBusy = signal(false);
+  protected readonly fileError = signal('');
 
-  protected retry(): void {
-    this.documentError.set('');
+  protected reload(): void {
+    this.fileError.set('');
     this.reloadCount.update((count) => count + 1);
   }
 
-  protected initials(name: string | null): string {
-    if (!name) return '—';
-    return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join('');
+  protected initials(profile: PortalProfileDto): string {
+    return `${profile.firstName.charAt(0)}${profile.lastName.charAt(0)}`.toUpperCase();
   }
 
-  protected openContract(contract: ContractDocument): void {
-    if (this.opening()) return;
-    this.documentError.set('');
-    this.opening.set(true);
-    this.service.openMyContract(contract.documentId).subscribe({
-      next: (file) => {
-        this.opening.set(false);
-        const url = URL.createObjectURL(file);
-        const opened = window.open(url, '_blank');
-        if (!opened) this.documentError.set('No pudimos abrir el contrato. Intenta nuevamente más tarde.');
-        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  protected statusLabel(status: string): string {
+    if (status === 'ACTIVE') return 'Activo';
+    if (status === 'INACTIVE') return 'Inactivo';
+    return status;
+  }
+
+  protected statusTone(status: string): BadgeTone {
+    return status === 'ACTIVE' ? 'success' : 'neutral';
+  }
+
+  protected openContract(documentId: string): void {
+    if (this.fileBusy()) return;
+    this.fileError.set('');
+    const preview = window.open('', '_blank');
+    if (!preview) {
+      this.fileError.set('No pudimos abrir el contrato. Intenta nuevamente más tarde.');
+      return;
+    }
+    preview.opener = null;
+    this.fileBusy.set(true);
+    this.profileService.openMyContract(documentId).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
+        if (preview.closed) {
+          URL.revokeObjectURL(url);
+          this.fileError.set('No pudimos abrir el contrato. Intenta nuevamente más tarde.');
+        } else {
+          preview.location.href = url;
+          window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+        this.fileBusy.set(false);
       },
       error: () => {
-        this.opening.set(false);
-        this.documentError.set('No pudimos abrir el contrato. Intenta nuevamente más tarde.');
+        preview.close();
+        this.fileBusy.set(false);
+        this.fileError.set('No pudimos abrir el contrato. Intenta nuevamente más tarde.');
       },
     });
   }
 
-  protected downloadContract(contract: ContractDocument): void {
-    if (this.downloading()) return;
-    this.documentError.set('');
-    this.downloading.set(true);
-    this.service.downloadMyContract(contract.documentId).subscribe({
-      next: (file) => {
-        this.downloading.set(false);
-        const url = URL.createObjectURL(file);
+  protected downloadContract(documentId: string, fileName: string): void {
+    if (this.fileBusy()) return;
+    this.fileError.set('');
+    this.fileBusy.set(true);
+    this.profileService.downloadMyContract(documentId).subscribe({
+      next: (blob) => {
+        const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = contract.fileName;
+        link.download = fileName;
         document.body.append(link);
         link.click();
         link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+        this.fileBusy.set(false);
       },
       error: () => {
-        this.downloading.set(false);
-        this.documentError.set('No pudimos descargar el contrato. Intenta nuevamente más tarde.');
+        this.fileBusy.set(false);
+        this.fileError.set('No pudimos descargar el contrato. Intenta nuevamente más tarde.');
       },
     });
   }

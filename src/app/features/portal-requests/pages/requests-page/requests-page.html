@@ -1,87 +1,91 @@
-<div class="requests-page">
-  <header class="requests-page__header">
-    <div>
-      <p class="requests-page__eyebrow">MIS SOLICITUDES</p>
-      <h2>Solicitudes</h2>
-      <p class="requests-page__description">Consulta tus gestiones pendientes y el historial de resoluciones.</p>
-    </div>
-    <button class="btn-primary requests-page__create" type="button" aria-label="Crear solicitud en el formulario de RH" [disabled]="openingForm()" (click)="openForm()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-      {{ openingForm() ? 'Abriendo formulario…' : 'Crear solicitud' }}
-    </button>
-  </header>
-
-  @if (formError(); as message) { <app-error-alert [message]="message" /> }
-  @if (detailError(); as message) { <app-error-alert [message]="message" /> }
-
-  @let state = requestsState();
-  @switch (state.status) {
-    @case ('loading') { <app-loading-state message="Cargando tus solicitudes…" /> }
-    @case ('error') {
-      <app-error-alert message="No pudimos cargar tus solicitudes. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="reload()" />
-    }
-    @case ('ready') {
-      @let pendingItems = pending(state.data);
-      @let resolvedItems = resolved(state.data);
-      <section class="requests-page__panel card" aria-labelledby="pending-title">
-        <div class="requests-page__panel-heading">
-          <div class="requests-page__heading-group">
-            <h2 id="pending-title">Pendientes</h2>
-            <span class="badge status-yellow">{{ pendingItems.length }} solicitudes</span>
-          </div>
-          <span class="requests-page__hint">En revisión por Recursos Humanos</span>
-        </div>
-        @if (pendingItems.length === 0) {
-          <app-empty-state message="No tienes solicitudes pendientes" />
-        } @else {
-          <div class="table-wrapper">
-            <table class="data-table requests-page__table">
-              <caption class="visually-hidden">Solicitudes pendientes</caption>
-              <thead><tr><th scope="col">Solicitud</th><th scope="col">Presentada</th><th scope="col">Fecha solicitada</th><th scope="col">Estado</th><th scope="col">Detalle</th></tr></thead>
-              <tbody>
-                @for (request of pendingItems; track request.id) {
-                  <tr>
-                    <td><strong>{{ request.type }}</strong><small>Solicitud #{{ request.number }}</small></td>
-                    <td>{{ request.submittedAt | date: 'dd/MM/yyyy' }}</td>
-                    <td>{{ request.startDate | date: 'dd/MM/yyyy' }}@if (request.endDate !== request.startDate) { al {{ request.endDate | date: 'dd/MM/yyyy' }} }</td>
-                    <td><app-status-badge [label]="statusInfo[request.status].label" [tone]="statusInfo[request.status].tone" /></td>
-                    <td><button class="requests-page__detail" type="button" [disabled]="openingId() !== null" [attr.aria-label]="'Ver solicitud ' + request.number" (click)="openRequest(request.id)">{{ openingId() === request.id ? 'Abriendo…' : 'Ver solicitud' }}</button></td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
-      </section>
-
-      <section class="requests-page__panel card" aria-labelledby="history-title">
-        <div class="requests-page__panel-heading">
-          <h2 id="history-title">Historial</h2>
-          <span class="requests-page__hint">{{ resolvedItems.length }} solicitudes resueltas</span>
-        </div>
-        @if (resolvedItems.length === 0) {
-          <app-empty-state message="No tienes solicitudes resueltas" />
-        } @else {
-          <div class="table-wrapper">
-            <table class="data-table requests-page__table">
-              <caption class="visually-hidden">Historial de solicitudes resueltas</caption>
-              <thead><tr><th scope="col">Solicitud</th><th scope="col">Presentada</th><th scope="col">Fecha solicitada</th><th scope="col">Estado</th><th scope="col">Resolución</th></tr></thead>
-              <tbody>
-                @for (request of resolvedItems; track request.id) {
-                  <tr>
-                    <td><strong>{{ request.type }}</strong><small>#{{ request.number }}</small></td>
-                    <td>{{ request.submittedAt | date: 'dd/MM/yyyy' }}</td>
-                    <td>{{ request.startDate | date: 'dd/MM/yyyy' }}@if (request.endDate !== request.startDate) { al {{ request.endDate | date: 'dd/MM/yyyy' }} }</td>
-                    <td><app-status-badge [label]="statusInfo[request.status].label" [tone]="statusInfo[request.status].tone" /></td>
-                    <td><strong class="requests-page__resolution">{{ statusInfo[request.status].label }}@if (request.resolvedAt) { el {{ request.resolvedAt | date: 'dd/MM/yyyy' }} }</strong><button class="requests-page__detail" type="button" [disabled]="openingId() !== null" [attr.aria-label]="'Ver resolución ' + request.number" (click)="openRequest(request.id)">{{ openingId() === request.id ? 'Abriendo…' : 'Ver resolución' }}</button></td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        }
-      </section>
-    }
-    @case ('empty') { <app-empty-state message="No tienes solicitudes pendientes ni resueltas" /> }
-  }
+<div class="requests-heading">
+  <div>
+    <p class="requests-heading__eyebrow">MIS SOLICITUDES</p>
+    <h2>Solicitudes</h2>
+    <p class="requests-heading__description">Consulta tus gestiones pendientes y el historial de resoluciones.</p>
+  </div>
+  <button class="button btn-primary requests-heading__create" type="button" aria-label="Crear solicitud en el formulario de RH" [disabled]="openingForm()" (click)="createRequest()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+    {{ openingForm() ? 'Abriendo…' : 'Crear solicitud' }}
+  </button>
 </div>
+
+@if (formError()) {
+  <app-error-alert message="No pudimos abrir el formulario de RH. Intenta nuevamente más tarde" />
+}
+@if (detailError(); as message) {
+  <app-error-alert [message]="message" />
+}
+
+@let requestState = requestsState();
+@switch (requestState.status) {
+  @case ('loading') {
+    <app-loading-state message="Cargando tus solicitudes…" />
+  }
+  @case ('error') {
+    <app-error-alert message="No pudimos cargar tus solicitudes. Intenta nuevamente más tarde" retryLabel="Reintentar" (retry)="reload()" />
+  }
+  @default {
+    <section class="requests-section card" aria-labelledby="pending-title">
+      <div class="requests-section__header">
+        <div class="requests-section__title">
+          <h2 id="pending-title">Pendientes</h2>
+          <span class="badge status-badge status-badge--warning">{{ pending().length }} solicitudes</span>
+        </div>
+        <span class="requests-section__hint">En revisión por Recursos Humanos</span>
+      </div>
+      @if (pending().length === 0) {
+        <app-empty-state message="No tienes solicitudes pendientes" />
+      } @else {
+        <div class="table-wrapper">
+          <table class="data-table requests-section__table">
+            <caption class="visually-hidden">Solicitudes pendientes</caption>
+            <thead><tr><th scope="col">Solicitud</th><th scope="col">Presentada</th><th scope="col">Fecha solicitada</th><th scope="col">Estado</th><th scope="col">Detalle</th></tr></thead>
+            <tbody>
+              @for (request of pending(); track request.id) {
+                <tr>
+                  <td><strong>{{ request.type }}</strong><small>Solicitud #{{ request.id }}</small></td>
+                  <td>{{ request.submittedAt | date: 'dd MMM yyyy' }}</td>
+                  <td>{{ request.startDate | date: 'dd MMM yyyy' }}@if (request.endDate !== request.startDate) { al {{ request.endDate | date: 'dd MMM yyyy' }} }</td>
+                  <td><app-status-badge [label]="statusInfo[request.status].label" [tone]="statusInfo[request.status].tone" /></td>
+                  <td><button class="requests-section__detail" type="button" [disabled]="openingId() !== null" [attr.aria-label]="'Ver solicitud ' + request.id" (click)="openDetail(request.id)">Ver solicitud</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="requests-section card" aria-labelledby="history-title">
+      <div class="requests-section__header">
+        <h2 id="history-title">Historial</h2>
+        <span class="requests-section__hint">{{ history().length }} solicitudes resueltas</span>
+      </div>
+      @if (history().length === 0) {
+        <app-empty-state message="No tienes solicitudes resueltas" />
+      } @else {
+        <div class="table-wrapper">
+          <table class="data-table requests-section__table">
+            <caption class="visually-hidden">Historial de solicitudes resueltas</caption>
+            <thead><tr><th scope="col">Solicitud</th><th scope="col">Presentada</th><th scope="col">Fecha solicitada</th><th scope="col">Estado</th><th scope="col">Resolución</th></tr></thead>
+            <tbody>
+              @for (request of history(); track request.id) {
+                <tr>
+                  <td><strong>{{ request.type }}</strong><small>#{{ request.id }}</small></td>
+                  <td>{{ request.submittedAt | date: 'dd MMM yyyy' }}</td>
+                  <td>{{ request.startDate | date: 'dd MMM yyyy' }}@if (request.endDate !== request.startDate) { al {{ request.endDate | date: 'dd MMM yyyy' }} }</td>
+                  <td><app-status-badge [label]="statusInfo[request.status].label" [tone]="statusInfo[request.status].tone" /></td>
+                  <td>
+                    <strong class="requests-section__resolution">{{ statusInfo[request.status].label }}@if (request.reviewedAt) { el {{ request.reviewedAt | date: 'dd MMM yyyy' }} }</strong>
+                    <button class="requests-section__detail" type="button" [disabled]="openingId() !== null" [attr.aria-label]="'Ver resolución ' + request.id" (click)="openDetail(request.id)">Ver resolución</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+}

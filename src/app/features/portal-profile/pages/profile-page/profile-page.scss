@@ -1,10 +1,13 @@
 .profile-page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
+  color: var(--text-primary);
 }
 
 .profile-page__intro {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 5px;
 }
 
@@ -17,6 +20,7 @@
 .profile-page__intro h2 {
   margin: 0;
   font-size: 26px;
+  font-weight: 650;
   letter-spacing: -0.025em;
 }
 
@@ -31,6 +35,7 @@
   align-items: center;
   gap: 16px;
   padding: 20px 24px;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
@@ -48,13 +53,15 @@
 }
 
 .profile-page__identity-text {
-  display: grid;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .profile-page__identity-text strong {
   font-size: 17px;
+  font-weight: 650;
   letter-spacing: -0.025em;
 }
 
@@ -75,21 +82,24 @@
 
 .profile-page__panel {
   min-width: 0;
-  padding: 0;
   overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
-.profile-page__panel-heading {
+.profile-page__panel-header {
   padding: 16px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--soft-background);
 }
 
-.profile-page__panel-heading h3 {
+.profile-page__panel-header h3 {
   margin: 0;
   color: var(--primary);
   font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
 }
 
 .profile-page__fields {
@@ -118,7 +128,7 @@
   padding: 20px;
 }
 
-.profile-page__file-icon {
+.profile-page__document-icon {
   display: grid;
   flex: 0 0 48px;
   place-items: center;
@@ -129,17 +139,20 @@
   color: var(--accent);
 }
 
-.profile-page__file-details {
-  display: grid;
-  flex: 1;
+.profile-page__document-details {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
   min-width: 0;
 }
 
-.profile-page__file-details strong {
+.profile-page__document-details strong {
   overflow-wrap: anywhere;
+  font-weight: 600;
 }
 
-.profile-page__file-details span {
+.profile-page__document-details span {
   color: var(--text-secondary);
   font-size: 12px;
 }
@@ -150,20 +163,12 @@
   gap: 8px;
 }
 
-.profile-page__actions .button {
-  min-height: 40px;
-  gap: 7px;
-  font-weight: 600;
-}
-
-.profile-page__no-contract {
-  margin: 0;
-  padding: 20px;
-  color: var(--text-secondary);
-}
-
-.profile-page__document-error {
+.profile-page__file-error {
   padding: 0 20px 20px;
+}
+
+.profile-page__missing {
+  padding: 20px;
 }
 
 @media (max-width: 900px) {
@@ -180,10 +185,6 @@
 
   .profile-page__fields {
     grid-template-columns: 1fr;
-  }
-
-  .profile-page__status {
-    margin-left: 0;
   }
 
   .profile-page__actions {

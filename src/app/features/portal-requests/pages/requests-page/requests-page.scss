@@ -1,9 +1,9 @@
-.requests-page {
+:host {
   display: grid;
   gap: 24px;
 }
 
-.requests-page__header {
+.requests-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -11,97 +11,99 @@
   gap: 24px;
 }
 
-.requests-page__eyebrow {
+.requests-heading__eyebrow {
   margin: 0 0 5px;
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
 }
 
-.requests-page__header h2 {
+.requests-heading h2 {
   margin: 0;
   font-size: 26px;
 }
 
-.requests-page__description {
+.requests-heading__description {
   margin: 5px 0 0;
   color: var(--text-secondary);
   font-size: 13px;
 }
 
-.requests-page__create {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
+.requests-heading__create {
   flex-shrink: 0;
+  min-height: 44px;
 }
 
-.requests-page__create:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-
-.requests-page__panel {
-  padding: 0;
+.requests-section {
   overflow: hidden;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
-.requests-page__panel-heading {
+.requests-section__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   padding: 18px 20px;
   border-bottom: 1px solid var(--border);
   background: var(--soft-background);
 }
 
-.requests-page__heading-group {
+.requests-section__title {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-.requests-page__panel-heading h2 {
+.requests-section__header h2 {
   margin: 0;
   color: var(--primary);
   font-size: 20px;
 }
 
-.requests-page__hint {
+.requests-section__hint {
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.requests-page__table {
-  min-width: 720px;
+.requests-section__table {
+  min-width: 680px;
   table-layout: fixed;
 }
 
-.requests-page__table th {
+.requests-section__table thead {
   background: var(--background);
 }
 
-.requests-page__table td strong,
-.requests-page__table td small {
+.requests-section__table th {
+  font-size: 12px;
+}
+
+.requests-section__table td {
+  font-size: 13px;
+}
+
+.requests-section__table td strong,
+.requests-section__table td small {
   display: block;
 }
 
-.requests-page__table td small {
+.requests-section__table td small {
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.requests-page__resolution {
+.requests-section__resolution {
   font-size: 12px;
 }
 
-.requests-page__detail {
-  padding: 0;
+.requests-section__detail {
   border: 0;
+  padding: 0;
   background: transparent;
   color: var(--accent);
   font-size: 12px;
@@ -110,11 +112,11 @@
   cursor: pointer;
 }
 
-.requests-page__detail:hover {
+.requests-section__detail:hover {
   text-decoration: underline;
 }
 
-.requests-page__detail:disabled {
+.requests-section__detail:disabled {
   opacity: 0.6;
   cursor: wait;
 }
