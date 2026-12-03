@@ -4,101 +4,121 @@
     <app-loading-state message="Cargando tu resumen…" />
   }
   @case ('error') {
-    <app-error-alert message="No pudimos cargar tu resumen. Intenta nuevamente más tarde" retryLabel="Reintentar" (retry)="retry()" />
+    <app-error-alert message="No pudimos cargar tu resumen. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="reload()" />
   }
   @case ('empty') {
-    <p role="status">No hay información disponible para tu resumen.</p>
+    <app-empty-state message="No hay un resumen disponible." />
   }
   @case ('ready') {
     @let summary = summaryState.data;
-    <div class="home">
-      <section class="home__intro" aria-labelledby="home-greeting">
+    <div class="home-page">
+      <section class="home-page__intro" aria-label="Resumen personal">
         <div>
-          <p class="home__eyebrow">PORTAL DEL COLABORADOR</p>
-          <h2 id="home-greeting">Buenos días, {{ summary.employeeName }}</h2>
-          <p class="home__muted">Este es tu resumen al {{ summary.asOf | date: 'd MMMM yyyy' }}.</p>
+          <p class="home-page__eyebrow">PORTAL DEL COLABORADOR</p>
+          <h2>Buenos días, {{ firstName(summary.employeeName) }}</h2>
+          <p class="home-page__date">Este es tu resumen al {{ summary.asOf | date: 'd de MMMM de yyyy' }}.</p>
         </div>
-        <a class="btn-primary home__action" routerLink="/requests" aria-label="Crear solicitud: abrir la sección de solicitudes de RH">
-          <span aria-hidden="true">＋</span> Crear solicitud
+        <a class="btn-primary home-page__create" routerLink="/requests" aria-label="Crear solicitud: ir a las solicitudes de RH">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Crear solicitud
         </a>
       </section>
 
-      <section class="home__expiry" aria-label="Vencimiento de vacaciones">
-        <span class="home__expiry-icon" aria-hidden="true">▣</span>
-        <div class="home__expiry-text">
+      <section class="home-page__expiry" aria-label="Vencimiento de vacaciones">
+        <span class="home-page__expiry-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18M8 15h4" /></svg>
+        </span>
+        <div class="home-page__expiry-copy">
           @if (summary.vacationExpiry; as expiry) {
-            <strong>Tienes {{ expiry.days }} días de vacaciones que vencen en {{ expiry.month }} de {{ expiry.year }}</strong>
-            <span class="home__muted">Están incluidos en tus días disponibles.</span>
+            <strong>Tienes {{ expiry.days }} días de vacaciones que vencen en {{ expiry.month }}</strong>
+            <small>Están incluidos en tus días disponibles.</small>
           } @else {
             <strong>No hay vacaciones próximas a vencer</strong>
           }
         </div>
         @if (summary.vacationExpiry) {
-          <span class="badge status-badge home__expiry-badge">Próximo vencimiento</span>
+          <span class="badge status-yellow home-page__expiry-badge">Próximo vencimiento</span>
         }
       </section>
 
-      <section class="home__balances" aria-labelledby="home-balances-title">
-        <div class="home__section-heading">
-          <h2 id="home-balances-title">Tus días disponibles</h2>
-          <span class="home__muted">Según los movimientos registrados por RH</span>
+      <section class="home-page__balances" aria-labelledby="balances-title">
+        <div class="home-page__section-heading">
+          <h2 id="balances-title">Tus días disponibles</h2>
+          <span>Según los movimientos registrados por RH</span>
         </div>
-        <div class="home__balance-grid">
-          @for (category of categories; track category.category) {
-            <article class="card dashboard-card home__balance">
-              <div class="home__balance-heading">
-                <h3>{{ category.label }}</h3>
-                @if (balanceFor(summary.balances, category.category); as balance) {
-                  <span>{{ balance.assigned }} asignados</span>
+        <div class="home-page__balance-grid">
+          @for (balance of summary.balances; track balance.category) {
+            <article class="card dashboard-card home-page__balance">
+              <div class="home-page__balance-heading">
+                <h3>{{ balance.label }}</h3>
+                <span>{{ balance.granted === null ? 'Saldo no disponible' : balance.granted + ' asignados' }}</span>
+              </div>
+              @if (balance.available === null) {
+                <strong class="home-page__unavailable">Saldo no disponible</strong>
+              } @else {
+                <div class="home-page__available"><strong>{{ balance.available }}</strong><span>días disponibles</span></div>
+              }
+              <div class="home-page__balance-bottom">
+                @if (balance.granted !== null && balance.used !== null && balance.available !== null) {
+                  <div class="home-page__progress" role="progressbar" [attr.aria-label]="balance.label + ': días utilizados'" [attr.aria-valuenow]="balance.used" aria-valuemin="0" [attr.aria-valuemax]="balance.granted">
+                    <span [style.width.%]="usedPercentage(balance)"></span>
+                  </div>
+                  <div class="home-page__balance-numbers"><span>{{ balance.used }} utilizados</span><span>{{ balance.available }} disponibles</span></div>
+                } @else {
+                  <span class="home-page__muted">Saldo no disponible</span>
                 }
               </div>
-              @if (balanceFor(summary.balances, category.category); as balance) {
-                <div class="home__available"><strong>{{ balance.available }}</strong><span>días disponibles</span></div>
-                <div class="home__progress" role="meter" [attr.aria-label]="category.label + ': días utilizados'" [attr.aria-valuemin]="0" [attr.aria-valuemax]="balance.assigned" [attr.aria-valuenow]="balance.used">
-                  <span [style.width.%]="usedPercentage(balance)"></span>
-                </div>
-                <div class="home__balance-foot"><span>{{ balance.used }} utilizados</span><span>{{ balance.available }} disponibles</span></div>
-              } @else {
-                <p class="home__muted">Saldo no disponible</p>
-              }
             </article>
+          } @empty {
+            <app-empty-state message="No hay saldos disponibles." />
           }
         </div>
       </section>
 
-      <section class="home__activity" aria-label="Actividad y accesos">
-        <article class="card dashboard-card home__activity-card">
-          <div class="home__card-heading"><h3>Tus beneficios</h3><span class="home__card-icon" aria-hidden="true">◇</span></div>
+      <section class="home-page__activity" aria-label="Actividad y accesos">
+        <article class="card dashboard-card home-page__activity-card">
+          <div class="home-page__card-heading">
+            <h3>Tus beneficios</h3>
+            <span class="home-page__card-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2" /><path d="M12 8v13M3 12h18M12 8H8a2.5 2.5 0 1 1 2.5-2.5L12 8Zm0 0h4a2.5 2.5 0 1 0-2.5-2.5L12 8Z" /></svg></span>
+          </div>
           <p>Consulta todos los beneficios y saldos correspondientes a tu empresa.</p>
-          <a class="home__link" routerLink="/benefits">Ver todos los beneficios →</a>
+          <a class="home-page__link" routerLink="/benefits">Ver todos los beneficios →</a>
         </article>
 
-        <article class="card dashboard-card home__activity-card">
+        <article class="card dashboard-card home-page__activity-card">
           <h3>Última solicitud</h3>
           @if (summary.latestRequest; as request) {
-            <div class="home__request"><strong>{{ request.type }} · {{ request.startDate | date: 'd' }} al {{ request.endDate | date: 'd MMMM' }}</strong><span class="badge status-badge home__request-badge">{{ request.status }}</span></div>
-            <p>Enviada el {{ request.submittedAt | date: 'd MMMM yyyy' }}</p>
-            <a class="home__link" [routerLink]="['/requests', request.id]">Ver solicitud →</a>
+            <div class="home-page__request"><strong>{{ request.type }} · {{ request.startDate | date: 'd MMM' }} al {{ request.endDate | date: 'd MMM yyyy' }}</strong><app-status-badge [label]="requestStatus[request.status].label" [tone]="requestStatus[request.status].tone" /></div>
+            <p>Enviada el {{ request.submittedAt | date: 'd de MMMM de yyyy' }}</p>
+            <a class="home-page__link" [routerLink]="['/requests', request.id]">Ver solicitud →</a>
           } @else {
             <p>No hay solicitudes</p>
           }
         </article>
 
-        <article class="card dashboard-card home__activity-card home__calendar">
-          @if (summary.upcomingCalendarEvent; as event) {
-            <div class="home__date" aria-hidden="true"><span>{{ event.date | date: 'MMM' }}</span><strong>{{ event.date | date: 'd' }}</strong></div>
-            <div><h3>Próxima fecha del calendario</h3><strong>{{ event.name }}</strong><p>{{ event.type }} · {{ event.date | date: 'd MMMM yyyy' }}</p><a class="home__link" routerLink="/calendar">Ver calendario →</a></div>
+        <article class="card dashboard-card home-page__activity-card home-page__calendar">
+          @if (summary.nextCalendarEvent; as event) {
+            <div class="home-page__calendar-date" aria-hidden="true"><span>{{ event.date | date: 'MMM' }}</span><strong>{{ event.date | date: 'd' }}</strong></div>
+            <div class="home-page__calendar-copy">
+              <h3>Próxima fecha del calendario</h3>
+              <span>{{ event.name }}</span>
+              <p>{{ eventKind[event.kind] }} · {{ event.date | date: 'd de MMMM de yyyy' }}</p>
+              <a class="home-page__link" routerLink="/calendar">Ver calendario →</a>
+            </div>
           } @else {
-            <div><h3>Próxima fecha del calendario</h3><p>No hay próximas fechas</p><a class="home__link" routerLink="/calendar">Ver calendario →</a></div>
+            <div class="home-page__calendar-copy"><h3>Próxima fecha del calendario</h3><p>No hay próximas fechas</p></div>
           }
         </article>
 
-        <article class="card dashboard-card home__activity-card">
-          <div class="home__card-heading"><h3>Último comunicado</h3>@if (summary.latestCommunication; as communication) { <span>{{ communication.publishedAt | date: 'd MMM yyyy' }}</span> }</div>
+        <article class="card dashboard-card home-page__activity-card">
+          <div class="home-page__card-heading">
+            <h3>Último comunicado</h3>
+            @if (summary.latestCommunication; as communication) { <time [attr.datetime]="communication.date">{{ communication.date | date: 'd MMM yyyy' }}</time> }
+          </div>
           @if (summary.latestCommunication; as communication) {
-            <strong>{{ communication.title }}</strong>
-            <p>{{ communication.summary }}</p>
-            <a class="home__link" [routerLink]="['/communications', communication.id]">Leer comunicado →</a>
+            <strong class="home-page__communication-title">{{ communication.title }}</strong>
+            <p>{{ communication.presentation }}</p>
+            <a class="home-page__link" [routerLink]="['/communications', communication.id]">Leer comunicado →</a>
           } @else {
             <p>No hay comunicados</p>
           }

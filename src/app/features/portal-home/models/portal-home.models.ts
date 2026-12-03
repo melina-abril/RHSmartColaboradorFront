@@ -1,52 +1,60 @@
-export type BalanceCategory = 'VACATION' | 'STUDY' | 'MOVING';
+import { BadgeTone } from '../../../shared/components/status-badge';
 
-export interface HomeBalance {
-  category: BalanceCategory;
-  assigned: number;
-  used: number;
-  available: number;
+export type HomeBalanceCategory = 'VACATION' | 'STUDY' | 'MOVING';
+
+export interface HomeBalanceDto {
+  category: HomeBalanceCategory;
+  label: string;
+  granted: number | null;
+  used: number | null;
+  available: number | null;
 }
 
-export interface VacationExpiry {
+export interface HomeVacationExpiryDto {
   days: number;
+  expiresOn: string;
   month: string;
-  year: number;
 }
 
-export interface LatestRequest {
+export interface HomeRequestDto {
   id: string;
   type: string;
   startDate: string;
   endDate: string;
   submittedAt: string;
-  status: string;
+  status: 'PENDING' | 'APPROVED' | 'REJECTED';
 }
 
-export interface UpcomingCalendarEvent {
+export interface HomeCalendarEventDto {
   date: string;
   name: string;
-  type: string;
+  kind: 'ABSENCE' | 'HOLIDAY';
 }
 
-export interface LatestCommunication {
+export interface HomeCommunicationDto {
   id: string;
-  publishedAt: string;
+  date: string;
   title: string;
-  summary: string;
+  presentation: string;
 }
 
-export interface HomeSummary {
+export interface HomeSummaryDto {
   employeeName: string;
   asOf: string;
-  balances: HomeBalance[];
-  vacationExpiry: VacationExpiry | null;
-  latestRequest: LatestRequest | null;
-  upcomingCalendarEvent: UpcomingCalendarEvent | null;
-  latestCommunication: LatestCommunication | null;
+  balances: HomeBalanceDto[];
+  vacationExpiry: HomeVacationExpiryDto | null;
+  latestRequest: HomeRequestDto | null;
+  nextCalendarEvent: HomeCalendarEventDto | null;
+  latestCommunication: HomeCommunicationDto | null;
 }
 
-export const BALANCE_CATEGORIES: readonly { category: BalanceCategory; label: string }[] = [
-  { category: 'VACATION', label: 'Vacaciones' },
-  { category: 'STUDY', label: 'Estudio' },
-  { category: 'MOVING', label: 'Mudanza' },
-];
+export const HOME_REQUEST_STATUS: Record<HomeRequestDto['status'], { label: string; tone: BadgeTone }> = {
+  PENDING: { label: 'Pendiente', tone: 'warning' },
+  APPROVED: { label: 'Aprobada', tone: 'success' },
+  REJECTED: { label: 'Rechazada', tone: 'danger' },
+};
+
+export const HOME_EVENT_KIND: Record<HomeCalendarEventDto['kind'], string> = {
+  ABSENCE: 'Ausencia aprobada',
+  HOLIDAY: 'Feriado',
+};
