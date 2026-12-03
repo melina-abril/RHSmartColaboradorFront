@@ -1,14 +1,14 @@
 import { BadgeTone } from '../../../shared/components/status-badge';
 
 export type PortalOvertimeStatus = 'PLANNED' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED';
-export type PortalOvertimeEntryType = 'PLANNED' | 'WORKED';
+export type OvertimeEntryType = 'PLANNED' | 'WORKED';
 
 export interface PortalOvertimeItemDto {
   id: string;
   workDate: string;
   startTime: string | null;
   endTime: string | null;
-  entryType: PortalOvertimeEntryType;
+  entryType: OvertimeEntryType;
   durationHours: number;
   status: PortalOvertimeStatus;
   availableHours: number;
@@ -25,7 +25,7 @@ export interface PortalOvertimeListDto {
 }
 
 export interface PortalOvertimeRequest {
-  entryType: PortalOvertimeEntryType;
+  entryType: OvertimeEntryType;
   workDate: string;
   startTime: string;
   endTime: string;
@@ -43,4 +43,9 @@ export const OVERTIME_STATUS: Record<PortalOvertimeStatus, { label: string; tone
   PENDING_REVIEW: { label: 'Pendiente de revisión', tone: 'warning' },
   APPROVED: { label: 'Aprobadas', tone: 'success' },
   REJECTED: { label: 'Rechazadas', tone: 'danger' },
+};
+
+export const OVERTIME_ENTRY_TYPE: Record<OvertimeEntryType, string> = {
+  PLANNED: 'Prevista',
+  WORKED: 'Trabajada',
 };

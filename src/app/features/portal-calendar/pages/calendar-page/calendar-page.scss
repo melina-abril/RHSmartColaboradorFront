@@ -1,16 +1,18 @@
 :host {
-  display: block;
-}
-
-.calendar-page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
-  min-width: 0;
 }
 
-.calendar-page__intro {
-  display: grid;
-  gap: 5px;
+.calendar-page__heading h1 {
+  margin: 5px 0 0;
+  font-size: 26px;
+}
+
+.calendar-page__heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 .calendar-page__eyebrow {
@@ -19,41 +21,17 @@
   font-weight: 600;
 }
 
-.calendar-page__intro h2 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-}
-
-.calendar-page__intro p,
-.calendar-page__note {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.calendar-page__note {
-  font-size: 12px;
-}
-
-.calendar-panel,
-.registered {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-}
-
-.calendar-panel {
-  display: grid;
+.calendar-page__calendar {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
   min-width: 0;
   padding: 24px;
+  box-shadow: var(--shadow-card);
 }
 
-.calendar-panel__heading,
-.registered__heading {
+.calendar-page__toolbar,
+.calendar-page__registered-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -61,29 +39,30 @@
   gap: 16px;
 }
 
-.calendar-panel__heading h2 {
+.calendar-page__toolbar h2,
+.calendar-page__registered-heading h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -0.025em;
-  text-transform: capitalize;
 }
 
-.calendar-panel__heading span,
-.registered__heading span {
+.calendar-page__toolbar h2::first-letter,
+.calendar-page__registered-heading span::first-letter {
+  text-transform: uppercase;
+}
+
+.calendar-page__toolbar span,
+.calendar-page__registered-heading span {
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.calendar-panel__controls {
+.calendar-page__controls {
   display: flex;
   gap: 8px;
 }
 
-.calendar-panel__controls button {
+.calendar-page__controls button {
   width: 36px;
   height: 36px;
-  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -93,48 +72,47 @@
   cursor: pointer;
 }
 
-.calendar-panel__controls button:disabled {
-  opacity: 0.5;
+.calendar-page__controls button:disabled {
+  opacity: .5;
   cursor: not-allowed;
 }
 
-.calendar-panel__legend {
+.calendar-page__legend,
+.calendar-page__legend span {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
-.calendar-panel__legend > span {
-  display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
-.event-dot {
-  display: inline-block;
+.calendar-page__legend {
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.calendar-page__dot {
   width: 9px;
   height: 9px;
   flex: none;
   border-radius: 50%;
 }
 
-.event-dot--absence {
+.calendar-page__dot--absence {
   background: var(--accent);
 }
 
-.event-dot--holiday {
+.calendar-page__dot--holiday {
   background: var(--warning);
 }
 
-.calendar-panel__grid {
+.calendar-page__grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
 }
 
-.calendar-panel__weekday {
+.calendar-page__weekday {
   padding: 6px;
   color: var(--text-secondary);
   font-size: 11px;
@@ -142,7 +120,7 @@
   text-align: center;
 }
 
-.calendar-panel__day {
+.calendar-page__day {
   min-width: 0;
   min-height: 66px;
   padding: 6px;
@@ -152,30 +130,26 @@
   font-size: 12px;
 }
 
-.calendar-panel__day strong {
-  font-weight: 600;
-}
-
-.calendar-panel__day--outside {
+.calendar-page__day--outside {
   background: var(--background);
   color: var(--text-secondary);
 }
 
-.calendar-panel__day--absence {
+.calendar-page__day--absence {
+  background: var(--soft-background);
   border-color: var(--active-item);
+}
+
+.calendar-page__day--holiday {
   background: var(--soft-background);
 }
 
-.calendar-panel__day--holiday {
-  background: var(--soft-background);
-}
-
-.calendar-panel__event {
+.calendar-page__event {
   display: block;
   overflow: hidden;
   margin-top: 5px;
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--active-item);
   color: var(--primary);
   font-size: 10px;
@@ -183,34 +157,31 @@
   white-space: nowrap;
 }
 
-.calendar-panel__event--holiday {
+.calendar-page__event--holiday {
   background: var(--soft-background);
   color: var(--warning);
 }
 
-.registered {
+.calendar-page__registered {
   padding: 20px 24px;
+  box-shadow: var(--shadow-card);
 }
 
-.registered__heading {
-  align-items: baseline;
+.calendar-page__registered-heading {
   padding-bottom: 12px;
 }
 
-.registered__heading h2 {
-  margin: 0;
+.calendar-page__registered-heading h2 {
   font-size: 16px;
-  font-weight: 650;
-  letter-spacing: -0.025em;
 }
 
-.registered__list {
+.calendar-page__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.registered__event {
+.calendar-page__row {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -218,70 +189,59 @@
   border-top: 1px solid var(--border);
 }
 
-.registered__details {
+.calendar-page__details {
   display: grid;
   min-width: 0;
-  gap: 2px;
+  flex: 1;
 }
 
-.registered__details strong {
+.calendar-page__details strong {
   font-weight: 600;
 }
 
-.registered__details > span {
+.calendar-page__details span {
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.registered__link,
-.registered__badge {
+.calendar-page__request {
   flex: none;
-  margin-left: auto;
+  color: var(--accent);
   font-size: 12px;
   font-weight: 600;
-}
-
-.registered__link {
-  color: var(--accent);
   text-decoration: none;
 }
 
-.registered__link:hover {
+.calendar-page__request:hover {
   text-decoration: underline;
 }
 
-.registered__badge {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--soft-background);
-  color: var(--warning);
+.calendar-page__note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
 }
 
-@media (max-width: 600px) {
-  .calendar-panel,
-  .registered {
+@media (max-width: 700px) {
+  .calendar-page__calendar,
+  .calendar-page__registered {
     padding: 16px;
   }
 
-  .calendar-panel__grid {
+  .calendar-page__grid {
     gap: 2px;
   }
 
-  .calendar-panel__day {
-    min-height: 62px;
+  .calendar-page__day {
+    min-height: 56px;
     padding: 3px;
   }
 
-  .calendar-panel__event {
+  .calendar-page__event {
     font-size: 9px;
   }
 
-  .registered__event {
+  .calendar-page__row {
     flex-wrap: wrap;
-  }
-
-  .registered__link,
-  .registered__badge {
-    margin-left: 21px;
   }
 }

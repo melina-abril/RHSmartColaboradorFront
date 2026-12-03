@@ -1,13 +1,12 @@
-<section class="communications" aria-label="Lectura de comunicados">
-  <div class="communications__intro">
-    <p class="communications__eyebrow">COMUNICADOS Y NOTIFICACIONES</p>
-    <h2>Lectura de comunicados</h2>
+<div class="communications">
+  <header class="communications__heading">
+    <span class="communications__eyebrow">COMUNICADOS Y NOTIFICACIONES</span>
+    <h1>Lectura de comunicados</h1>
     <p>Consulta las novedades publicadas por Recursos Humanos.</p>
-  </div>
+  </header>
 
-  @let listState = communicationsState();
-  @let detailState = selectedState();
-  @switch (listState.status) {
+  @let state = communicationsState();
+  @switch (state.status) {
     @case ('loading') {
       <app-loading-state message="Cargando comunicados…" />
     }
@@ -18,66 +17,60 @@
       <app-empty-state message="No hay comunicados publicados" />
     }
     @case ('ready') {
-      @if (id() && detailState.status === 'error') {
-        <app-error-alert [message]="detailState.message === 'El comunicado no está disponible' ? detailState.message : 'No pudimos cargar los comunicados. Intenta nuevamente más tarde'" retryLabel="Reintentar" (retry)="retry()" />
-        <a class="communications__back" routerLink="/communications">Volver a comunicados</a>
-      } @else {
-        @if (id() && detailState.status === 'loading') {
-          <app-loading-state message="Cargando comunicado…" />
-        } @else {
-          @let items = publications();
-          @if (items[0]; as recent) {
-            <article class="card communications__recent" aria-labelledby="recent-title">
-              <div class="communications__recent-top">
-                <span class="badge communications__recent-badge"><span class="communications__dot" aria-hidden="true"></span>Más reciente</span>
-                <time [attr.datetime]="recent.publishedAt">Publicado el {{ recent.publishedAt | date: 'd MMMM y' }}</time>
-              </div>
-              <div class="communications__recent-heading">
-                <span class="communications__icon communications__icon--large" aria-hidden="true">
-                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 0 0 2 2h2l1 4h3l-1-4h2l7 3V5l-7 3H6a2 2 0 0 0-2 2zM20 9a3 3 0 0 1 0 6"/></svg>
-                </span>
-                <div>
-                  <h3 id="recent-title">{{ recent.title }}</h3>
-                  <p>{{ recent.sender }} · Para {{ recent.recipients }}</p>
-                </div>
-              </div>
-              <div class="communications__body">{{ recent.text }}</div>
-            </article>
+      @let requested = requestedState();
+      @if (id()) {
+        @switch (requested.status) {
+          @case ('loading') { <app-loading-state message="Abriendo comunicado…" /> }
+          @case ('error') {
+            <app-error-alert [message]="requested.message" retryLabel="Reintentar" (retry)="retry()" />
           }
-
-          <section class="communications__previous" aria-labelledby="previous-title">
-            <div class="communications__section-heading">
-              <h3 id="previous-title">Publicaciones anteriores</h3>
-              <span>{{ items.length - 1 }} comunicados</span>
-            </div>
-            @if (items.length > 1) {
-              <div class="card communications__list">
-                @for (item of items.slice(1); track item.id) {
-                  <article class="communications__item">
-                    <button type="button" class="communications__row" [attr.aria-expanded]="id() === item.id" [attr.aria-controls]="'communication-' + item.id" (click)="toggle(item.id)">
-                      <span class="communications__icon" aria-hidden="true">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h8"/></svg>
-                      </span>
-                      <span class="communications__row-info"><strong>{{ item.title }}</strong><small>{{ item.sender }} · {{ item.publishedAt | date: 'd MMMM y' }}</small></span>
-                      <span class="communications__read">{{ id() === item.id ? 'Ocultar comunicado' : 'Leer comunicado' }}</span>
-                      <svg class="communications__chevron" [class.communications__chevron--open]="id() === item.id" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                    </button>
-                    @if (id() === item.id && detailState.status === 'ready') {
-                      <div [id]="'communication-' + item.id" class="communications__item-body">{{ detailState.data.text }}</div>
-                    }
-                  </article>
-                }
-              </div>
-            }
-            @if (moreError(); as message) {
-              <app-error-alert [message]="message" retryLabel="Reintentar" (retry)="loadMore()" />
-            }
-            @if (remainingCursor()) {
-              <button type="button" class="button button--secondary communications__more" [disabled]="loadingMore()" (click)="loadMore()">{{ loadingMore() ? 'Cargando…' : 'Ver más comunicados' }}</button>
-            }
-          </section>
         }
       }
+
+      @if (state.data[0]; as recent) {
+        <article class="communications__recent card" aria-labelledby="recent-title">
+          <div class="communications__recent-top">
+            <span class="communications__badge"><span class="communications__dot" aria-hidden="true"></span>Más reciente</span>
+            <span class="communications__date">Publicado el {{ recent.publishedAt | date: longDate }}</span>
+          </div>
+          <div class="communications__recent-title">
+            <span class="communications__icon" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4a2 2 0 0 0 2 2h2l1 4h3l-1-4h2l7 3V5l-7 3H6a2 2 0 0 0-2 2zM20 9a3 3 0 0 1 0 6" /></svg>
+            </span>
+            <div>
+              <h2 id="recent-title">{{ recent.title }}</h2>
+              <span class="communications__meta">{{ recent.sender }} · {{ recent.recipients }}</span>
+            </div>
+          </div>
+          <div class="communications__text">{{ recent.text }}</div>
+        </article>
+      }
+
+      <section class="communications__older" aria-labelledby="previous-title">
+        <div class="communications__older-heading">
+          <h2 id="previous-title">Publicaciones anteriores</h2>
+          <span>{{ state.data.length - 1 }} {{ state.data.length - 1 === 1 ? 'comunicado' : 'comunicados' }}</span>
+        </div>
+        @if (state.data.length > 1) {
+          <div class="communications__list card">
+            @for (publication of state.data.slice(1); track publication.id) {
+              <article class="communications__publication">
+                <button type="button" class="communications__row" [attr.aria-expanded]="openId() === publication.id" [attr.aria-controls]="'publication-' + publication.id" (click)="toggle(publication.id)">
+                  <span class="communications__file-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h8" /></svg>
+                  </span>
+                  <span class="communications__row-info"><strong>{{ publication.title }}</strong><span>{{ publication.sender }} · {{ publication.publishedAt | date: longDate }}</span></span>
+                  <span class="communications__read">{{ openId() === publication.id ? 'Ocultar comunicado' : 'Leer comunicado' }}</span>
+                  <svg class="communications__chevron" [class.communications__chevron--open]="openId() === publication.id" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                @if (openId() === publication.id) {
+                  <div class="communications__publication-text" [id]="'publication-' + publication.id">{{ publication.text }}</div>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
     }
   }
-</section>
+</div>

@@ -1,18 +1,19 @@
-:host {
-  display: block;
-}
-
 .overtime-page {
   display: grid;
   gap: 24px;
 }
 
-.overtime-page__heading {
+.overtime-page__header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+.overtime-page__header h1 {
+  margin: 0;
+  font-size: 26px;
 }
 
 .overtime-page__eyebrow {
@@ -23,20 +24,16 @@
   letter-spacing: .06em;
 }
 
-.overtime-page__heading h1 {
-  margin: 0;
-  font-size: 26px;
-}
-
 .overtime-page__description {
   margin: 5px 0 0;
   color: var(--text-secondary);
   font-size: 13px;
 }
 
-.overtime-page__register {
-  flex-shrink: 0;
-  min-height: 42px;
+.overtime-page__add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   white-space: nowrap;
 }
 
@@ -46,16 +43,26 @@
   border-bottom: 1px solid var(--border);
 }
 
-.overtime-page__tab {
-  display: inline-block;
+.overtime-page__tabs a,
+.overtime-page__tab-active {
   padding: 10px 4px;
-  color: var(--text-secondary);
+  font-size: 14px;
   text-decoration: none;
 }
 
-.overtime-page__tab--active {
+.overtime-page__tabs a {
+  color: var(--text-secondary);
+}
+
+.overtime-page__tab-active {
   border-bottom: 2px solid var(--accent);
   color: var(--primary);
+  font-weight: 600;
+}
+
+.overtime-page__notice {
+  margin: 0;
+  color: var(--success);
   font-weight: 600;
 }
 
@@ -67,88 +74,90 @@
 
 .overtime-page__total {
   display: grid;
-  gap: 7px;
+  gap: 4px;
   padding: 16px;
-  box-shadow: var(--shadow-card);
+  border-top: 3px solid var(--border);
 }
 
-.overtime-page__total span,
-.overtime-page__total small {
+.overtime-page__total--available {
+  border-top-color: var(--primary);
+}
+
+.overtime-page__total--pending {
+  border-top-color: var(--warning);
+}
+
+.overtime-page__total p {
+  margin: 0;
   color: var(--text-secondary);
   font-size: 12px;
 }
 
 .overtime-page__total strong {
-  text-align: right;
+  color: var(--text-primary);
   font-size: 26px;
   font-weight: 650;
-}
-
-.overtime-page__total--available {
-  border-top: 3px solid var(--primary);
+  text-align: right;
 }
 
 .overtime-page__total--available strong {
   color: var(--primary);
 }
 
-.overtime-page__total--available small {
-  color: var(--success);
+.overtime-page__total small {
+  color: var(--text-secondary);
+  font-size: 12px;
 }
 
-.overtime-page__total--pending {
-  border-top: 3px solid var(--warning);
+.overtime-page__total--available small {
+  color: var(--success);
 }
 
 .overtime-page__total--pending small {
   color: var(--warning);
 }
 
-.overtime-page__total--planned {
-  border-top: 3px solid var(--border);
-}
-
 .overtime-page__form {
   display: grid;
   gap: 16px;
   padding: 20px;
-  box-shadow: var(--shadow-card);
 }
 
-.overtime-page__form-heading {
+.overtime-page__form-header {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
 
-.overtime-page__form-heading h2,
-.overtime-page__history-heading h2 {
+.overtime-page__form-header h2,
+.overtime-page__history-header h2 {
   margin: 0;
   font-size: 20px;
 }
 
-.overtime-page__form-heading p,
-.overtime-page__history-heading p {
-  margin: 3px 0 0;
+.overtime-page__form-header h2 span {
+  color: var(--error);
+}
+
+.overtime-page__form-header p,
+.overtime-page__history-header p {
+  margin: 4px 0 0;
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.overtime-page__required {
-  color: var(--error);
-}
-
-.overtime-page__form-badge {
-  flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+.overtime-page__open {
+  align-self: start;
   background: var(--soft-background);
   color: var(--primary);
-  font-size: 12px;
-  font-weight: 600;
+}
+
+.overtime-page__context {
+  margin: 0;
+  color: var(--text-secondary);
 }
 
 .overtime-page__form form {
@@ -157,7 +166,6 @@
 }
 
 .overtime-page__choices {
-  min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -165,18 +173,18 @@
 
 .overtime-page__choices legend {
   margin-bottom: 8px;
-  font-size: 13px;
   font-weight: 600;
 }
 
 .overtime-page__choice-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .overtime-page__choice {
   display: flex;
-  flex: 1;
+  flex: 1 1 180px;
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
@@ -195,90 +203,79 @@
   accent-color: var(--primary);
 }
 
-.overtime-page__time-fields {
+.overtime-page__time-grid,
+.overtime-page__detail-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: 1.3fr 1fr 1fr;
   gap: 16px;
 }
 
-.overtime-page__text-fields {
-  display: grid;
+.overtime-page__detail-grid {
   grid-template-columns: 1.3fr 1fr;
-  gap: 16px;
 }
 
-.overtime-page__form .form-field {
-  font-size: 13px;
-}
-
-.overtime-page__form .form-field input {
+.overtime-page__time-grid input,
+.overtime-page__detail-grid input {
   width: 100%;
   min-height: 42px;
 }
 
-.overtime-page__record-date {
-  margin: 0;
-  font-weight: 600;
-}
-
-.overtime-page__form-actions {
+.overtime-page__form-footer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
-.overtime-page__form-actions p {
-  flex: 1 1 300px;
-  margin: 0;
+.overtime-page__form-footer > span {
+  flex: 1 1 280px;
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.overtime-page__buttons {
+.overtime-page__form-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.overtime-page__buttons .btn-primary {
+.overtime-page__form-actions button {
   min-height: 42px;
+  padding: 10px 16px;
+  cursor: pointer;
 }
 
 .overtime-page__history {
   overflow: hidden;
   padding: 0;
-  box-shadow: var(--shadow-card);
 }
 
-.overtime-page__history-heading {
+.overtime-page__history-header {
   padding: 18px 20px;
 }
 
-.overtime-page__table {
-  min-width: 680px;
+.overtime-page__history td {
   font-size: 12px;
 }
 
-.overtime-page__table th,
-.overtime-page__table td {
-  padding: 12px 14px;
-}
-
-.overtime-page__date {
-  white-space: nowrap;
+.overtime-page__history td:first-child {
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.overtime-page__action {
+.overtime-page__history td:last-child {
   text-align: right;
   white-space: nowrap;
 }
 
-.overtime-page__text-button {
+.overtime-page__rejected {
+  background: var(--soft-background);
+}
+
+.overtime-page__text-action {
   padding: 0;
   border: 0;
   background: transparent;
@@ -287,40 +284,31 @@
   cursor: pointer;
 }
 
-.overtime-page__text-button:hover {
+.overtime-page__text-action:hover {
   text-decoration: underline;
 }
 
-.overtime-page__compensable,
-.overtime-page__success {
+.overtime-page__compensable {
   color: var(--success);
   font-weight: 600;
 }
 
-.overtime-page__success {
-  margin: 0;
-}
-
-.overtime-page__rejected {
-  background: var(--background);
-}
-
-.overtime-page__reason {
+.overtime-page__rejection {
   display: flex;
   gap: 12px;
   padding: 16px 20px;
   border-top: 1px solid var(--border);
   border-left: 3px solid var(--error);
-  background: var(--background);
+  background: var(--soft-background);
   font-size: 12px;
 }
 
-.overtime-page__reason > span,
-.overtime-page__reason strong {
+.overtime-page__rejection > span,
+.overtime-page__rejection strong {
   color: var(--error);
 }
 
-.overtime-page__reason p {
+.overtime-page__rejection p {
   margin: 4px 0 0;
   color: var(--text-secondary);
 }
@@ -330,13 +318,8 @@
     grid-template-columns: 1fr;
   }
 
-  .overtime-page__choice-row,
-  .overtime-page__text-fields {
-    display: grid;
+  .overtime-page__time-grid,
+  .overtime-page__detail-grid {
     grid-template-columns: 1fr;
-  }
-
-  .overtime-page__form-heading {
-    flex-wrap: wrap;
   }
 }
