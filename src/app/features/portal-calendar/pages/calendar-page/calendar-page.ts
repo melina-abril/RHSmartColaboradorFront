@@ -3,76 +3,98 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
+import { EmptyState } from '../../../../shared/components/empty-state';
 import { ErrorAlert } from '../../../../shared/components/error-alert';
 import { LoadingState } from '../../../../shared/components/loading-state';
 import { LoadState } from '../../../../shared/models/load-state';
 import { toLoadState } from '../../../../shared/utils/to-load-state';
 import { PortalCalendarService } from '../../data-access/portal-calendar.service';
-import { CalendarDay, CalendarEvent, CalendarPeriod, CalendarResponse } from '../../models/portal-calendar.models';
+import { CalendarDto, CalendarEventDto, CalendarPeriod } from '../../models/portal-calendar.models';
 
-const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'] as const;
-const WEEKDAYS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'] as const;
+interface CalendarDay {
+  date: string;
+  number: number;
+  currentMonth: boolean;
+  events: CalendarEventDto[];
+  hasAbsence: boolean;
+  hasHoliday: boolean;
+}
 
 @Component({
   selector: 'app-calendar-page',
-  imports: [DatePipe, RouterLink, ErrorAlert, LoadingState],
+  imports: [DatePipe, RouterLink, LoadingState, ErrorAlert, EmptyState],
   templateUrl: './calendar-page.html',
   styleUrl: './calendar-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CalendarPage {
-  private readonly service = inject(PortalCalendarService);
+  private readonly calendarService = inject(PortalCalendarService);
   private readonly today = new Date();
-
-  protected readonly weekdays = WEEKDAYS;
+  protected readonly weekdays = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
   protected readonly period = signal<CalendarPeriod>({ year: this.today.getFullYear(), month: this.today.getMonth() + 1 });
   private readonly reloadCount = signal(0);
   private readonly request = computed(() => ({ period: this.period(), reload: this.reloadCount() }));
-  protected readonly monthLabel = computed(() => `${MONTHS[this.period().month - 1]} de ${this.period().year}`);
+
   protected readonly calendarState = toSignal(
     toObservable(this.request).pipe(
-      switchMap(({ period }) => toLoadState(this.service.getMyCalendar(period), () => false)),
+      switchMap(({ period }) => toLoadState(this.calendarService.getMyCalendar(period), () => false)),
     ),
-    { initialValue: { status: 'loading' } as LoadState<CalendarResponse> },
+    { initialValue: { status: 'loading' } as LoadState<CalendarDto> },
   );
-  protected readonly days = computed<CalendarDay[]>(() => {
+
+  protected readonly calendarDays = computed(() => {
     const state = this.calendarState();
-    if (state.status !== 'ready') return [];
-    const { year, month } = this.period();
-    const offset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
-    const lastDay = new Date(year, month, 0).getDate();
-    const total = Math.ceil((offset + lastDay) / 7) * 7;
-    const result: CalendarDay[] = [];
-    for (let index = 0; index < total; index++) {
-      const current = new Date(year, month - 1, index - offset + 1);
-      const dayDate = this.isoDate(current);
-      const inMonth = current.getMonth() === month - 1 && current.getFullYear() === year;
-      result.push({
-        date: dayDate,
-        day: current.getDate(),
-        inMonth,
-        events: inMonth ? state.data.events.filter((event) => event.startDate <= dayDate && event.endDate >= dayDate) : [],
-      });
-    }
-    return result;
+    return state.status === 'ready' ? this.buildDays(state.data) : [];
   });
 
   protected changeMonth(delta: number): void {
-    this.period.update(({ year, month }) => {
-      const next = new Date(year, month - 1 + delta, 1);
-      return { year: next.getFullYear(), month: next.getMonth() + 1 };
-    });
+    const { year, month } = this.period();
+    const next = month + delta;
+    const nextYear = year + (next < 1 ? -1 : next > 12 ? 1 : 0);
+    if (nextYear < 1 || nextYear > 9999) return;
+    this.period.set({ year: nextYear, month: next < 1 ? 12 : next > 12 ? 1 : next });
   }
 
-  protected reload(): void {
+  protected canChangeMonth(delta: number): boolean {
+    const { year, month } = this.period();
+    return !(delta < 0 && year === 1 && month === 1) && !(delta > 0 && year === 9999 && month === 12);
+  }
+
+  protected retry(): void {
     this.reloadCount.update((count) => count + 1);
   }
 
-  protected eventPeriod(event: CalendarEvent): string {
-    return event.startDate === event.endDate ? 'Fecha' : 'Período';
+  protected monthDate(calendar: CalendarDto): Date {
+    return new Date(calendar.year, calendar.month - 1, 1);
   }
 
-  private isoDate(date: Date): string {
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  protected eventDate(event: CalendarEventDto): string {
+    return event.kind === 'HOLIDAY' ? event.date : event.startDate;
+  }
+
+  private buildDays(calendar: CalendarDto): CalendarDay[] {
+    const first = new Date(Date.UTC(calendar.year, calendar.month - 1, 1));
+    const offset = (first.getUTCDay() + 6) % 7;
+    const daysInMonth = new Date(Date.UTC(calendar.year, calendar.month, 0)).getUTCDate();
+    const cellCount = Math.ceil((offset + daysInMonth) / 7) * 7;
+    const days: CalendarDay[] = [];
+
+    for (let index = 0; index < cellCount; index += 1) {
+      const date = new Date(Date.UTC(calendar.year, calendar.month - 1, 1 - offset + index));
+      const iso = `${String(date.getUTCFullYear()).padStart(4, '0')}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
+      const currentMonth = date.getUTCMonth() + 1 === calendar.month && date.getUTCFullYear() === calendar.year;
+      const events = currentMonth ? calendar.events.filter((event) =>
+        event.kind === 'HOLIDAY' ? event.date === iso : event.startDate <= iso && event.endDate >= iso,
+      ) : [];
+      days.push({
+        date: iso,
+        number: date.getUTCDate(),
+        currentMonth,
+        events,
+        hasAbsence: events.some((event) => event.kind === 'ABSENCE'),
+        hasHoliday: events.some((event) => event.kind === 'HOLIDAY'),
+      });
+    }
+    return days;
   }
 }

@@ -1,45 +1,46 @@
 import { BadgeTone } from '../../../shared/components/status-badge';
 
-export type OvertimeType = 'PLANNED' | 'WORKED';
-export type OvertimeStatus = 'PLANNED' | 'PENDING' | 'APPROVED' | 'REJECTED';
+export type PortalOvertimeStatus = 'PLANNED' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED';
+export type PortalOvertimeEntryType = 'PLANNED' | 'WORKED';
 
-export interface OvertimeRecord {
+export interface PortalOvertimeItemDto {
   id: string;
-  date: string;
-  startTime: string;
-  endTime: string;
-  type: OvertimeType;
+  workDate: string;
+  startTime: string | null;
+  endTime: string | null;
+  entryType: PortalOvertimeEntryType;
   durationHours: number;
-  status: OvertimeStatus;
-  reason: string;
-  requestedBy: string;
-  rejectionReason: string | null;
+  status: PortalOvertimeStatus;
+  availableHours: number;
+  decisionReason: string | null;
 }
 
-export interface OvertimeList {
-  items: OvertimeRecord[];
+export interface PortalOvertimeListDto {
+  items: PortalOvertimeItemDto[];
+  nextCursor: string | null;
+  count: number;
   availableHours: number;
-  pendingHours: number;
+  pendingReviewHours: number;
   plannedHours: number;
 }
 
-export interface CreateOvertimeRequest {
-  type: OvertimeType;
-  date: string;
+export interface PortalOvertimeRequest {
+  entryType: PortalOvertimeEntryType;
+  workDate: string;
   startTime: string;
   endTime: string;
   reason: string;
   requestedBy: string;
 }
 
-export interface CompleteOvertimeRequest {
+export interface PortalRealHoursRequest {
   startTime: string;
   endTime: string;
 }
 
-export const OVERTIME_STATUS: Record<OvertimeStatus, { label: string; tone: BadgeTone }> = {
+export const OVERTIME_STATUS: Record<PortalOvertimeStatus, { label: string; tone: BadgeTone }> = {
   PLANNED: { label: 'Previstas', tone: 'info' },
-  PENDING: { label: 'Pendiente de revisión', tone: 'warning' },
+  PENDING_REVIEW: { label: 'Pendiente de revisión', tone: 'warning' },
   APPROVED: { label: 'Aprobadas', tone: 'success' },
   REJECTED: { label: 'Rechazadas', tone: 'danger' },
 };

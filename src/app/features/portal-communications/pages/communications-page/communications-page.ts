@@ -1,16 +1,16 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { Observable, of, switchMap } from 'rxjs';
-import { ApiProblemError } from '../../../../core/http/api-error';
+import { Router, RouterLink } from '@angular/router';
+import { of, switchMap } from 'rxjs';
+import { errorMessage } from '../../../../core/http/api-error';
 import { EmptyState } from '../../../../shared/components/empty-state';
 import { ErrorAlert } from '../../../../shared/components/error-alert';
 import { LoadingState } from '../../../../shared/components/loading-state';
 import { LoadState } from '../../../../shared/models/load-state';
 import { toLoadState } from '../../../../shared/utils/to-load-state';
 import { PortalCommunicationsService } from '../../data-access/portal-communications.service';
-import { Communication } from '../../models/portal-communications.models';
+import { PortalCommunicationDto, PortalCommunicationsPage } from '../../models/portal-communications.models';
 
 @Component({
   selector: 'app-communications-page',
@@ -20,43 +20,70 @@ import { Communication } from '../../models/portal-communications.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommunicationsPage {
-  /** La ruta con :id permite abrir directamente un comunicado desde Inicio. */
   readonly id = input<string>();
 
   private readonly service = inject(PortalCommunicationsService);
+  private readonly router = inject(Router);
   private readonly reloadCount = signal(0);
-  private readonly request = computed(() => ({ reload: this.reloadCount() }));
-  private readonly selectedRequest = computed(() => ({ id: this.id(), reload: this.reloadCount() }));
-
-  protected readonly expandedId = signal<string | null>(null);
+  private readonly request = computed(() => this.reloadCount());
   protected readonly communicationsState = toSignal(
-    toObservable(this.request).pipe(switchMap(() => toLoadState(this.service.listMyCommunications()))),
-    { initialValue: { status: 'loading' } as LoadState<Communication[]> },
+    toObservable(this.request).pipe(
+      switchMap(() => toLoadState(this.service.listMyCommunications(), (page) => page.items.length === 0)),
+    ),
+    { initialValue: { status: 'loading' } as LoadState<PortalCommunicationsPage> },
   );
+
+  private readonly selectedRequest = computed(() => ({ id: this.id(), reload: this.reloadCount() }));
   protected readonly selectedState = toSignal(
     toObservable(this.selectedRequest).pipe(
-      switchMap(({ id }): Observable<LoadState<Communication | null>> => {
-        if (!id) return of<LoadState<Communication | null>>({ status: 'ready', data: null });
-        return toLoadState<Communication | null>(this.service.getMyCommunication(id));
-      }),
+      switchMap(({ id }) => id
+        ? toLoadState(this.service.getMyCommunication(id))
+        : of<LoadState<PortalCommunicationDto>>({ status: 'empty' })),
     ),
-    { initialValue: { status: 'loading' } as LoadState<Communication | null> },
+    { initialValue: { status: 'empty' } as LoadState<PortalCommunicationDto> },
   );
 
-  protected selectedError(message: string): string {
-    return message === 'El comunicado no está disponible' ? message : 'No pudimos cargar el comunicado. Intenta nuevamente más tarde.';
-  }
-
-  protected readonly unavailable = computed(() => {
-    const state = this.selectedState();
-    return state.status === 'error' && state.message === 'El comunicado no está disponible';
+  protected readonly additionalItems = signal<PortalCommunicationDto[]>([]);
+  protected readonly nextCursor = signal<string | null | undefined>(undefined);
+  protected readonly loadingMore = signal(false);
+  protected readonly moreError = signal<string | null>(null);
+  protected readonly publications = computed(() => {
+    const state = this.communicationsState();
+    return state.status === 'ready' ? [...state.data.items, ...this.additionalItems()] : [];
+  });
+  protected readonly remainingCursor = computed(() => {
+    const state = this.communicationsState();
+    return this.nextCursor() === undefined && state.status === 'ready'
+      ? state.data.nextCursor
+      : this.nextCursor() ?? null;
   });
 
   protected retry(): void {
+    this.additionalItems.set([]);
+    this.nextCursor.set(undefined);
+    this.moreError.set(null);
     this.reloadCount.update((count) => count + 1);
   }
 
+  protected loadMore(): void {
+    const cursor = this.remainingCursor();
+    if (!cursor || this.loadingMore()) return;
+    this.loadingMore.set(true);
+    this.moreError.set(null);
+    this.service.listMyCommunications(cursor).subscribe({
+      next: (page) => {
+        this.additionalItems.update((items) => [...items, ...page.items]);
+        this.nextCursor.set(page.nextCursor);
+        this.loadingMore.set(false);
+      },
+      error: (error: unknown) => {
+        this.moreError.set(errorMessage(error));
+        this.loadingMore.set(false);
+      },
+    });
+  }
+
   protected toggle(id: string): void {
-    this.expandedId.update((current) => current === id ? null : id);
+    void this.router.navigate(this.id() === id ? ['/communications'] : ['/communications', id]);
   }
 }
