@@ -1,30 +1,32 @@
 import { BadgeTone } from '../../../shared/components/status-badge';
 
-export type RequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+export type LeaveStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
-export interface PortalRequest {
+export interface PortalRequestDto {
   id: string;
-  number: string;
   type: string;
   submittedAt: string;
   startDate: string;
   endDate: string;
-  status: RequestStatus;
-  resolvedAt: string | null;
-  resolution: string | null;
-  rejectionReason: string | null;
+  days: number;
+  status: LeaveStatus;
+  reviewedAt: string | null;
+  decisionReason: string | null;
 }
 
-export interface RequestsResponse {
-  items: PortalRequest[];
-  nextCursor: string | null;
-}
-
-export interface RequestFormAccess {
+export interface RequestFormAccessDto {
+  id: string;
+  status: string;
+  expiresAt: string;
   url: string;
 }
 
-export const REQUEST_STATUS: Record<RequestStatus, { label: string; tone: BadgeTone }> = {
+export interface RequestCursorPage {
+  items: PortalRequestDto[];
+  nextCursor: string | null;
+}
+
+export const REQUEST_STATUS: Record<LeaveStatus, { label: string; tone: BadgeTone }> = {
   PENDING: { label: 'Pendiente', tone: 'warning' },
   APPROVED: { label: 'Aprobada', tone: 'success' },
   REJECTED: { label: 'Rechazada', tone: 'danger' },

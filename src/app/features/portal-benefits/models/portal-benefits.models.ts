@@ -1,15 +1,42 @@
-/** Beneficio asignado al colaborador autenticado. */
-export interface Benefit {
+/** Respuestas de GET /api/portal/benefits. Los importes monetarios llegan como strings. */
+export interface PortalDayBenefitDto {
+  id: string;
   name: string;
-  unit: 'DAYS' | 'MONEY';
+  unit: 'DAYS';
+  bagCode: string | null;
   assigned: number;
   used: number;
   available: number;
-  expiresAt: string | null;
+  expiresOn: string | null;
 }
 
-/** Respuesta de GET /api/portal/benefits. */
-export interface BenefitsResponse {
-  referenceDate: string;
-  benefits: Benefit[];
+export interface PortalMoneyBenefitDto {
+  id: string;
+  name: string;
+  unit: 'MONEY';
+  bagCode: null;
+  assigned: string;
+  used: string;
+  available: string;
+  currency: string;
+  originMonth: string;
+  expiresOn: null;
+}
+
+export type PortalBenefitDto = PortalDayBenefitDto | PortalMoneyBenefitDto;
+
+export interface PortalBenefitSummaryDto {
+  category: 'VACATION' | 'STUDY' | 'MOVING';
+  name: string;
+  assigned: number;
+  used: number;
+  available: number;
+  usedPercentage: number;
+  expiresOn: string | null;
+}
+
+export interface PortalBenefitsDto {
+  asOf: string;
+  summary: PortalBenefitSummaryDto[];
+  items: PortalBenefitDto[];
 }

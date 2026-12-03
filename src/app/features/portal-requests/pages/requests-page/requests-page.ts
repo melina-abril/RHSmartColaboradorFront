@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { EMPTY, expand, reduce, switchMap } from 'rxjs';
+import { EMPTY, expand, map, reduce, switchMap, tap, throwError } from 'rxjs';
 import { ApiProblemError } from '../../../../core/http/api-error';
 import { CurrentUser } from '../../../../core/session/current-user';
 import { EmptyState } from '../../../../shared/components/empty-state';
@@ -12,7 +12,7 @@ import { StatusBadge } from '../../../../shared/components/status-badge';
 import { LoadState } from '../../../../shared/models/load-state';
 import { toLoadState } from '../../../../shared/utils/to-load-state';
 import { PortalRequestsService } from '../../data-access/portal-requests.service';
-import { PortalRequest, REQUEST_STATUS } from '../../models/portal-requests.models';
+import { PortalRequestDto, REQUEST_STATUS } from '../../models/portal-requests.models';
 
 @Component({
   selector: 'app-requests-page',
@@ -20,57 +20,51 @@ import { PortalRequest, REQUEST_STATUS } from '../../models/portal-requests.mode
   templateUrl: './requests-page.html',
   styleUrl: './requests-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    '(window:focus)': 'reload()',
-    '(document:visibilitychange)': 'onVisibilityChange()',
-  },
+  host: { '(window:focus)': 'reload()' },
 })
 export class RequestsPage {
   private readonly service = inject(PortalRequestsService);
-  private readonly router = inject(Router);
   private readonly currentUser = inject(CurrentUser);
+  private readonly router = inject(Router);
   private readonly reloadCount = signal(0);
-  private readonly request = computed(() => ({ reload: this.reloadCount() }));
+  private readonly request = computed(() => this.reloadCount());
 
   protected readonly statusInfo = REQUEST_STATUS;
-  protected readonly openingId = signal<string | null>(null);
   protected readonly openingForm = signal(false);
-  protected readonly detailError = signal('');
-  protected readonly formError = signal('');
+  protected readonly formError = signal(false);
+  protected readonly openingId = signal<string | null>(null);
+  protected readonly detailError = signal<string | null>(null);
 
+  // Se recorren todas las páginas antes de presentar las cantidades de cada sección.
   protected readonly requestsState = toSignal(
     toObservable(this.request).pipe(
       switchMap(() => toLoadState(
-        this.service.listMyRequests().pipe(
-          expand((page) => page.nextCursor === null ? EMPTY : this.service.listMyRequests(page.nextCursor)),
-          reduce((all: PortalRequest[], page) => [...all, ...page.items], []),
+        this.service.listMyRequests(20).pipe(
+          expand((page) => page.nextCursor === null ? EMPTY : this.service.listMyRequests(20, page.nextCursor)),
+          map((page) => page.items),
+          reduce((all, items) => [...all, ...items], [] as PortalRequestDto[]),
+          tap({ error: (error: unknown) => this.handleAccessError(error) }),
         ),
-        () => false,
       )),
     ),
-    { initialValue: { status: 'loading' } as LoadState<PortalRequest[]> },
+    { initialValue: { status: 'loading' } as LoadState<PortalRequestDto[]> },
   );
-
-  protected pending(items: readonly PortalRequest[]): PortalRequest[] {
-    return items.filter((item) => item.status === 'PENDING');
-  }
-
-  protected resolved(items: readonly PortalRequest[]): PortalRequest[] {
-    return items.filter((item) => item.status !== 'PENDING');
-  }
+  protected readonly pending = computed(() => {
+    const state = this.requestsState();
+    return state.status === 'ready' ? state.data.filter((item) => item.status === 'PENDING') : [];
+  });
+  protected readonly history = computed(() => {
+    const state = this.requestsState();
+    return state.status === 'ready' ? state.data.filter((item) => item.status !== 'PENDING') : [];
+  });
 
   protected reload(): void {
-    this.detailError.set('');
     this.reloadCount.update((count) => count + 1);
   }
 
-  protected onVisibilityChange(): void {
-    if (document.visibilityState === 'visible') this.reload();
-  }
-
-  protected openRequest(id: string): void {
-    if (this.openingId()) return;
-    this.detailError.set('');
+  protected openDetail(id: string): void {
+    if (this.openingId() !== null) return;
+    this.detailError.set(null);
     this.openingId.set(id);
     this.service.getMyRequest(id).subscribe({
       next: () => {
@@ -79,50 +73,50 @@ export class RequestsPage {
       },
       error: (error: unknown) => {
         this.openingId.set(null);
-        if (this.handleAccessError(error)) return;
+        this.handleAccessError(error);
         this.detailError.set(error instanceof ApiProblemError && error.status === 404
           ? 'La solicitud no está disponible'
-          : 'No pudimos abrir la solicitud. Intenta nuevamente más tarde.');
+          : 'No pudimos abrir la solicitud. Intenta nuevamente más tarde');
       },
     });
   }
 
-  protected openForm(): void {
+  protected createRequest(): void {
     if (this.openingForm()) return;
-    this.formError.set('');
-    // Abrir la pestaña durante el clic evita que el navegador bloquee el destino asíncrono.
-    const destination = window.open('', '_blank');
-    if (!destination) {
-      this.formError.set('No pudimos abrir el formulario de RH. Intenta nuevamente más tarde.');
+    this.formError.set(false);
+    // Abrir la pestaña en el gesto del usuario evita que el navegador bloquee el formulario autorizado.
+    const tab = window.open('', '_blank');
+    if (!tab) {
+      this.formError.set(true);
       return;
     }
-    destination.opener = null;
+    tab.opener = null;
     this.openingForm.set(true);
     this.service.createRequestFormAccess().subscribe({
       next: (access) => {
         this.openingForm.set(false);
         try {
-          const url = new URL(access.url, window.location.origin);
-          if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('Destino no permitido');
-          destination.location.href = url.href;
+          const destination = new URL(access.url);
+          if (!['https:', 'http:'].includes(destination.protocol)) throw new Error('Destino no permitido');
+          tab.location.replace(destination.href);
         } catch {
-          destination.close();
-          this.formError.set('No pudimos abrir el formulario de RH. Intenta nuevamente más tarde.');
+          tab.close();
+          this.formError.set(true);
         }
       },
       error: (error: unknown) => {
-        destination.close();
+        tab.close();
         this.openingForm.set(false);
-        if (this.handleAccessError(error)) return;
-        this.formError.set('No pudimos abrir el formulario de RH. Intenta nuevamente más tarde.');
+        this.handleAccessError(error);
+        this.formError.set(true);
       },
     });
   }
 
-  private handleAccessError(error: unknown): boolean {
-    if (!(error instanceof ApiProblemError) || (error.status !== 401 && error.status !== 403)) return false;
-    this.currentUser.clear();
-    void this.router.navigateByUrl('/login');
-    return true;
+  private handleAccessError(error: unknown): void {
+    if (error instanceof ApiProblemError && error.status === 403) {
+      this.currentUser.clear();
+      void this.router.navigateByUrl('/login');
+    }
   }
 }

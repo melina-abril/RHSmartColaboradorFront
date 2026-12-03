@@ -1,36 +1,30 @@
-/** Datos de solo consulta del legajo vinculado a la sesión. */
-export interface PersonalData {
-  fullName: string | null;
+/** Misma forma que PortalContractDto del backend. */
+export interface PortalContractDto {
+  id: string;
+  fileName: string;
+  contentType: string | null;
+  size: number | null;
+  createdAt: string | null;
+}
+
+/** Misma forma que PortalProfileDto del backend. */
+export interface PortalProfileDto {
+  firstName: string;
+  lastName: string;
+  employeeNumber: string;
+  position: string | null;
+  status: string;
   documentType: string | null;
   documentNumber: string | null;
   birthDate: string | null;
   email: string | null;
   phone: string | null;
   address: string | null;
-}
-
-export interface EmploymentData {
   company: string;
-  employeeNumber: string;
-  position: string | null;
   department: string | null;
-  startDate: string | null;
+  hireDate: string | null;
   modality: string | null;
   client: string | null;
   project: string | null;
-  status: string | null;
-}
-
-export interface ContractDocument {
-  documentId: string;
-  fileName: string;
-  mimeType: string | null;
-  sizeBytes: number | null;
-  uploadedAt: string | null;
-}
-
-export interface PortalProfile {
-  personal: PersonalData;
-  employment: EmploymentData;
-  contract: ContractDocument | null;
+  contract: PortalContractDto | null;
 }

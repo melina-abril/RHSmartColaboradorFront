@@ -1,32 +1,30 @@
 export type TrainingType = 'COURSE' | 'CERTIFICATION' | 'DEGREE';
 
-export interface TrainingDocument {
-  name: string;
-}
-
-export interface Training {
+export interface TrainingDocumentDto {
   id: string;
-  type: TrainingType;
   name: string;
-  institution: string;
-  obtainedAt: string;
-  document: TrainingDocument | null;
 }
 
-export interface TrainingPage {
-  items: Training[];
-  page: number;
-  size: number;
-  totalItems: number;
-  totalPages: number;
+export interface TrainingDto {
+  id: string;
+  name: string;
+  issuer: string;
+  type: TrainingType | null;
+  obtainedAt: string;
+  document: TrainingDocumentDto | null;
 }
 
-export interface TrainingRequest {
+export interface TrainingInput {
   type: TrainingType;
   name: string;
-  institution: string;
+  issuer: string;
   obtainedAt: string;
-  document: File;
+}
+
+/** Respuesta paginada del listado del portal. */
+export interface TrainingListResponse {
+  items: TrainingDto[];
+  nextCursor: string | null;
 }
 
 export const TRAINING_TYPES: readonly { value: TrainingType; label: string }[] = [

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "layer": "frontend",
   "kind": "features",
-  "generatedAt": "2026-12-02T21:58:17.748Z",
+  "generatedAt": "2026-12-03T13:16:21.519Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -21,115 +21,38 @@
   "environment": [],
   "modules": [
     {
-      "moduleName": "portal-home",
-      "title": "Inicio del colaborador",
-      "featureKeys": [
-        "0f280802-a8b3-45a1-bc21-59e1a6d10054"
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/home",
-          "name": "getHomeSummary",
-          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-requests",
-      "title": "Creación y seguimiento de solicitudes",
-      "featureKeys": [
-        "ae913019-2e79-4721-8ffc-daabaa87d506"
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/requests",
-          "name": "listMyRequests",
-          "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/requests/:id",
-          "name": "getMyRequest",
-          "description": "Devuelve el detalle y la resolución de una solicitud propia, o 404 si no está disponible."
-        },
-        {
-          "method": "POST",
-          "path": "/api/portal/requests/form-access",
-          "name": "createRequestFormAccess",
-          "description": "Obtiene, sin enviar un body ni crear una solicitud, un enlace autorizado al formulario existente de RH."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-overtime",
-      "title": "Carga y seguimiento de horas extras",
-      "featureKeys": [
-        "1c75c359-d50d-408b-b2a6-1e9d37f53d43"
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/overtime",
-          "name": "listMyOvertime",
-          "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
-        },
-        {
-          "method": "POST",
-          "path": "/api/portal/overtime",
-          "name": "createMyOvertime",
-          "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
-        },
-        {
-          "method": "PATCH",
-          "path": "/api/portal/overtime/:id/real-hours",
-          "name": "completeMyPlannedOvertime",
-          "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-calendar",
-      "title": "Calendario personal de ausencias y feriados",
-      "featureKeys": [
-        "ee6838c8-1031-4403-9128-02f8cc901791"
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/calendar",
-          "name": "getMyCalendar",
-          "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-communications",
-      "title": "Lectura de comunicados",
-      "featureKeys": [
-        "8ba384a5-2c23-4813-9837-54c122b9d93a"
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/communications",
-          "name": "listMyCommunications",
-          "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/communications/:id",
-          "name": "getMyCommunication",
-          "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
-        }
-      ]
-    },
-    {
       "moduleName": "portal-profile",
       "title": "Datos y contrato",
-      "featureKeys": [
-        "0acb4ea7-733d-4594-94aa-21876cfb6bb4"
+      "folder": "src/app/features/portal-profile",
+      "files": [
+        {
+          "path": "src/app/features/portal-profile/models/portal-profile.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-profile/portal-profile.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-profile/data-access/portal-profile.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/data-access/portal-profile.mock.ts",
+          "role": "other"
+        }
       ],
       "services": [
         {
@@ -155,8 +78,36 @@
     {
       "moduleName": "portal-technical-profile",
       "title": "Perfil técnico",
-      "featureKeys": [
-        "a47a7644-9b7a-4b06-89ca-f5d2d3731f9c"
+      "folder": "src/app/features/portal-technical-profile",
+      "files": [
+        {
+          "path": "src/app/features/portal-technical-profile/models/portal-technical-profile.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/portal-technical-profile.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.mock.ts",
+          "role": "other"
+        }
       ],
       "services": [
         {
@@ -188,8 +139,36 @@
     {
       "moduleName": "portal-benefits",
       "title": "Beneficios y saldos",
-      "featureKeys": [
-        "d8bd4092-721e-4a34-be18-91b08d9224eb"
+      "folder": "src/app/features/portal-benefits",
+      "files": [
+        {
+          "path": "src/app/features/portal-benefits/models/portal-benefits.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-benefits/portal-benefits.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-benefits/data-access/portal-benefits.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/data-access/portal-benefits.mock.ts",
+          "role": "other"
+        }
       ],
       "services": [
         {
@@ -197,6 +176,263 @@
           "path": "/api/portal/benefits",
           "name": "getMyBenefits",
           "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-requests",
+      "title": "Creación y seguimiento de solicitudes",
+      "folder": "src/app/features/portal-requests",
+      "files": [
+        {
+          "path": "src/app/features/portal-requests/data-access/portal-requests.mock.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/data-access/portal-requests.service.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/models/portal-requests.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/portal-requests.routes.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.ts",
+          "role": "view"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/requests",
+          "name": "listMyRequests",
+          "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor, sin información interna de RH."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/requests/:id",
+          "name": "getMyRequest",
+          "description": "Devuelve el detalle y la resolución de una solicitud del legajo autenticado; responde 404 si no existe o pertenece a otro legajo."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/requests/form-access",
+          "name": "createRequestFormAccess",
+          "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-home",
+      "title": "Inicio del colaborador",
+      "folder": "src/app/features/portal-home",
+      "files": [
+        {
+          "path": "src/app/features/portal-home/models/portal-home.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-home/portal-home.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-home/data-access/portal-home.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/data-access/portal-home.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/home",
+          "name": "getHomeSummary",
+          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-overtime",
+      "title": "Carga y seguimiento de horas extras",
+      "folder": "src/app/features/portal-overtime",
+      "files": [
+        {
+          "path": "src/app/features/portal-overtime/models/portal-overtime.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-overtime/portal-overtime.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-overtime/data-access/portal-overtime.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-overtime/pages/overtime-page/overtime-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-overtime/pages/overtime-page/overtime-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-overtime/pages/overtime-page/overtime-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-overtime/data-access/portal-overtime.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/overtime",
+          "name": "listMyOvertime",
+          "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/overtime",
+          "name": "createMyOvertime",
+          "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/portal/overtime/:id/real-hours",
+          "name": "completeMyPlannedOvertime",
+          "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-calendar",
+      "title": "Calendario personal de ausencias y feriados",
+      "folder": "src/app/features/portal-calendar",
+      "files": [
+        {
+          "path": "src/app/features/portal-calendar/models/portal-calendar.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-calendar/portal-calendar.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-calendar/data-access/portal-calendar.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-calendar/pages/calendar-page/calendar-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-calendar/pages/calendar-page/calendar-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-calendar/pages/calendar-page/calendar-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-calendar/data-access/portal-calendar.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/calendar",
+          "name": "getMyCalendar",
+          "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-communications",
+      "title": "Lectura de comunicados",
+      "folder": "src/app/features/portal-communications",
+      "files": [
+        {
+          "path": "src/app/features/portal-communications/models/portal-communications.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-communications/portal-communications.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-communications/data-access/portal-communications.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-communications/pages/communications-page/communications-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-communications/pages/communications-page/communications-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-communications/pages/communications-page/communications-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-communications/data-access/portal-communications.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/communications",
+          "name": "listMyCommunications",
+          "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/communications/:id",
+          "name": "getMyCommunication",
+          "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
         }
       ]
     }
@@ -222,76 +458,6 @@
     ],
     "useMock": true,
     "consumedEndpoints": [
-      {
-        "moduleName": "portal-home",
-        "method": "GET",
-        "path": "/api/portal/home",
-        "name": "getHomeSummary",
-        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "GET",
-        "path": "/api/portal/requests",
-        "name": "listMyRequests",
-        "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "GET",
-        "path": "/api/portal/requests/:id",
-        "name": "getMyRequest",
-        "description": "Devuelve el detalle y la resolución de una solicitud propia, o 404 si no está disponible."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "POST",
-        "path": "/api/portal/requests/form-access",
-        "name": "createRequestFormAccess",
-        "description": "Obtiene, sin enviar un body ni crear una solicitud, un enlace autorizado al formulario existente de RH."
-      },
-      {
-        "moduleName": "portal-overtime",
-        "method": "GET",
-        "path": "/api/portal/overtime",
-        "name": "listMyOvertime",
-        "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
-      },
-      {
-        "moduleName": "portal-overtime",
-        "method": "POST",
-        "path": "/api/portal/overtime",
-        "name": "createMyOvertime",
-        "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
-      },
-      {
-        "moduleName": "portal-overtime",
-        "method": "PATCH",
-        "path": "/api/portal/overtime/:id/real-hours",
-        "name": "completeMyPlannedOvertime",
-        "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
-      },
-      {
-        "moduleName": "portal-calendar",
-        "method": "GET",
-        "path": "/api/portal/calendar",
-        "name": "getMyCalendar",
-        "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
-      },
-      {
-        "moduleName": "portal-communications",
-        "method": "GET",
-        "path": "/api/portal/communications",
-        "name": "listMyCommunications",
-        "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
-      },
-      {
-        "moduleName": "portal-communications",
-        "method": "GET",
-        "path": "/api/portal/communications/:id",
-        "name": "getMyCommunication",
-        "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
-      },
       {
         "moduleName": "portal-profile",
         "method": "GET",
@@ -349,6 +515,76 @@
         "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
       },
       {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests",
+        "name": "listMyRequests",
+        "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor, sin información interna de RH."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests/:id",
+        "name": "getMyRequest",
+        "description": "Devuelve el detalle y la resolución de una solicitud del legajo autenticado; responde 404 si no existe o pertenece a otro legajo."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "POST",
+        "path": "/api/portal/requests/form-access",
+        "name": "createRequestFormAccess",
+        "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
+      },
+      {
+        "moduleName": "portal-home",
+        "method": "GET",
+        "path": "/api/portal/home",
+        "name": "getHomeSummary",
+        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "GET",
+        "path": "/api/portal/overtime",
+        "name": "listMyOvertime",
+        "description": "Devuelve los registros propios, sus estados y motivos de rechazo, y los tres totales calculados."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "POST",
+        "path": "/api/portal/overtime",
+        "name": "createMyOvertime",
+        "description": "Valida y registra horas previstas o ya trabajadas para el legajo autenticado."
+      },
+      {
+        "moduleName": "portal-overtime",
+        "method": "PATCH",
+        "path": "/api/portal/overtime/:id/real-hours",
+        "name": "completeMyPlannedOvertime",
+        "description": "Registra los horarios reales en la misma previsión propia y la envía a revisión."
+      },
+      {
+        "moduleName": "portal-calendar",
+        "method": "GET",
+        "path": "/api/portal/calendar",
+        "name": "getMyCalendar",
+        "description": "Devuelve para el año y mes consultados el nombre del colaborador, sus ausencias aprobadas y los feriados aplicables."
+      },
+      {
+        "moduleName": "portal-communications",
+        "method": "GET",
+        "path": "/api/portal/communications",
+        "name": "listMyCommunications",
+        "description": "Devuelve los comunicados publicados destinados al colaborador autenticado, del más reciente al más antiguo."
+      },
+      {
+        "moduleName": "portal-communications",
+        "method": "GET",
+        "path": "/api/portal/communications/:id",
+        "name": "getMyCommunication",
+        "description": "Devuelve una publicación destinada al colaborador autenticado, o 404 si no está disponible."
+      },
+      {
         "moduleName": "",
         "method": "GET",
         "path": "/api/auth/me",
@@ -362,7 +598,8 @@
     "Backend: en desarrollo el front redirige /api → http://127.0.0.1:5002: el backend tiene que levantar ahí.",
     "Backend: el front levanta en el puerto 4200: ese origen va en la configuración de CORS del backend.",
     "Backend: el front consume 19 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
-    "useMock está en true: el front todavía responde con datos mock."
+    "useMock está en true: el front todavía responde con datos mock.",
+    "Módulos: cada uno de modules[] dice en qué carpeta está (folder) y sus archivos con su rol; los de role \"view\" son sus pantallas y los de role \"service\" las llamadas al backend."
   ],
-  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Inicio\n\n```sh\nnpm install\nnpm start\n```\n\nAbre la URL que indica Angular. En modo demostración, ingresa cualquier correo electrónico y la contraseña `Demo1234!`. Los servicios de datos usan mocks.\n\n## Conexión con el backend\n\nEn el repositorio del backend, inicia los emuladores con `npm start` y carga sus datos de prueba con `npm run seed:emulator`. Después, en este repositorio, ejecuta `npm run start:backend`. La configuración fija usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante el proxy al emulador de Functions en `127.0.0.1:5002`. El portal consume los servicios `/api/portal/*` con el ID token de Firebase Auth; el acceso a la sesión utiliza `/api/auth/me`.\n\nPara conectar un proyecto Firebase real, completa `environment.firebase` con la configuración web obtenida en la consola de Firebase y configura la URL base de la API para ese entorno. La configuración web no debe sustituirse por credenciales administrativas. Ejecuta `npm run build` para compilar.\n\n## Secciones\n\n- Inicio del colaborador (`/home`).\n- Creación y seguimiento de solicitudes (`/requests`).\n- Carga y seguimiento de horas extras (`/overtime`).\n- Calendario personal de ausencias y feriados (`/calendar`).\n- Lectura de comunicados (`/communications`).\n- Datos y contrato (`/profile`).\n- Perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n\nLa pantalla de inicio de sesión está disponible en `/login` y la gestiona la sesión común de la aplicación.\n"
+  "readme": "# Colaborador\n\nPortal Angular de RH smart para consultar información laboral, beneficios, solicitudes, horas extras, calendario y comunicados.\n\n## Desarrollo\n\nRequiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El entorno predeterminado usa mocks: puedes ingresar con cualquier correo y la contraseña `Demo1234!`; no necesita Firebase ni backend.\n\nPara conectarlo con el backend, inicia sus emuladores en el repositorio `rrhh-system-back` con `npm start` y, cuando corresponda, `npm run seed:emulator`. Después ejecuta aquí `npm run start:backend`. La configuración fija usa Firebase Auth en `127.0.0.1:9099` y un proxy de `/api` a Firebase Functions en `127.0.0.1:5002`; el backend expone los servicios del portal bajo `/api/portal`. El frontend envía el ID token de Firebase Auth como Bearer. La carga de datos de ejemplo del repositorio de la base tiene una integración de Auth pendiente documentada allí; hasta resolverla, el inicio de sesión contra los emuladores podría no funcionar. Verifica también que el backend permita el origen del frontend si no utilizas el proxy.\n\nPara un proyecto Firebase real, completa la configuración web en `environment.firebase` con los valores de la consola de Firebase, establece `authEmulatorUrl` en `null` y configura `apiBaseUrl` para la API desplegada. No almacenes credenciales de servicio en el frontend. Ejecuta `npm run build` para compilar.\n\n## Módulos\n\n- Inicio del colaborador (`home`).\n- Datos y contrato (`profile`).\n- Perfil técnico (`technical-profile`).\n- Beneficios y saldos (`benefits`).\n- Solicitudes (`requests`).\n- Horas extras (`overtime`).\n- Calendario (`calendar`).\n- Comunicados (`communications`).\n\nLa pantalla `/login` usa la sesión compartida y no figura en el menú.\n"
 }
