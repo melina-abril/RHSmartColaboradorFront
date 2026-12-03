@@ -1,6 +1,6 @@
 <div class="benefits-page">
   <header class="benefits-page__heading">
-    <span class="benefits-page__eyebrow">MI PERFIL / BENEFICIOS</span>
+    <p class="benefits-page__eyebrow">MI PERFIL / BENEFICIOS</p>
     <h1>Beneficios y saldos</h1>
     <p>Consulta los beneficios asignados por tu empresa y tus saldos disponibles.</p>
   </header>
@@ -11,66 +11,57 @@
       <app-loading-state message="Cargando tus beneficios…" />
     }
     @case ('error') {
-      <app-error-alert
-        message="No pudimos cargar tus beneficios. Intenta nuevamente más tarde"
-        retryLabel="Reintentar"
-        (retry)="reload()"
-      />
+      <app-error-alert [message]="state.message" retryLabel="Reintentar" (retry)="reload()" />
     }
     @case ('empty') {
-      <app-empty-state message="No tienes beneficios asignados" />
+      <app-empty-state message="No tenés beneficios asignados" />
     }
     @case ('ready') {
-      <section class="benefits-page__summary" aria-label="Resumen de días disponibles">
-        @for (summary of state.data.summary; track summary.category) {
-          <article class="card benefits-page__summary-card">
-            <div class="benefits-page__summary-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                @switch (summary.category) {
+      @let benefits = state.data;
+      @if (benefits.summary.length) {
+        <section class="benefits-page__summary" aria-label="Resumen de días disponibles">
+          @for (item of benefits.summary; track item.category) {
+            <article class="card benefits-page__summary-card">
+              <div class="benefits-page__summary-title">
+                @switch (item.category) {
                   @case ('VACATION') {
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M7 3v4M17 3v4M3 10h18" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4M17 3v4M3 10h18" /></svg>
                   }
                   @case ('STUDY') {
-                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21M8 7h8M8 11h6" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5V21M8 7h8M8 11h6" /></svg>
                   }
                   @case ('MOVING') {
-                    <path d="m3 11 9-7 9 7v9H3zM9 20v-6h6v6" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7v9H3zM9 20v-6h6v6" /></svg>
                   }
                 }
-              </svg>
-              <span>{{ summary.name }}</span>
-            </div>
-            <div class="benefits-page__available">
-              <strong>{{ summary.available }}</strong>
-              <span>{{ summary.available === 1 ? 'día disponible' : 'días disponibles' }}</span>
-            </div>
-            <div class="benefits-page__muted">{{ summary.used }} utilizados de {{ summary.assigned }} asignados</div>
-            <div class="benefits-page__progress" role="progressbar" [attr.aria-label]="'Proporción utilizada de ' + summary.name" [attr.aria-valuenow]="progressWidth(summary.usedPercentage)" aria-valuemin="0" aria-valuemax="100">
-              <div class="benefits-page__progress-fill" [style.width.%]="progressWidth(summary.usedPercentage)"></div>
-            </div>
-            @if (summary.expiresOn; as expiration) {
-              <div class="benefits-page__expiry" [class.benefits-page__expiry--warning]="summary.category === 'VACATION'">
-                Vencen el {{ expiration | date: 'dd MMM yyyy' }}
+                <span>{{ item.name }}</span>
               </div>
-            } @else {
-              <div class="benefits-page__expiry">Sin vencimiento establecido</div>
-            }
-          </article>
-        }
-      </section>
+              <div class="benefits-page__available"><strong>{{ item.available }}</strong><span>{{ item.available === 1 ? 'día disponible' : 'días disponibles' }}</span></div>
+              <p class="benefits-page__used">{{ item.used }} {{ item.used === 1 ? 'utilizado' : 'utilizados' }} de {{ item.assigned }} {{ item.assigned === 1 ? 'asignado' : 'asignados' }}</p>
+              <div class="benefits-page__progress" role="progressbar" [attr.aria-label]="'Proporción utilizada de ' + item.name" [attr.aria-valuenow]="progress(item.usedPercentage)" aria-valuemin="0" aria-valuemax="100">
+                <span [style.width.%]="progress(item.usedPercentage)"></span>
+              </div>
+              @if (item.expiresOn) {
+                <p class="benefits-page__expiry" [class.benefits-page__expiry--warning]="item.category === 'VACATION'">Vencen el {{ item.expiresOn | date: 'dd/MM/yyyy':'UTC' }}</p>
+              } @else {
+                <p class="benefits-page__expiry">Sin vencimiento establecido</p>
+              }
+            </article>
+          }
+        </section>
+      }
 
-      <section class="card benefits-page__detail" aria-labelledby="benefits-detail-title">
+      <section class="benefits-page__detail card" aria-labelledby="benefits-detail-title">
         <div class="benefits-page__detail-heading">
           <div>
             <h2 id="benefits-detail-title">Detalle de beneficios</h2>
-            <span>Saldos al {{ state.data.asOf | date: 'dd \'de\' MMMM \'de\' yyyy' }}</span>
+            <p>Saldos al {{ benefits.asOf | date: "d 'de' MMMM 'de' y":'UTC' }}</p>
           </div>
           <span class="badge benefits-page__read-only">Solo consulta</span>
         </div>
         <div class="table-wrapper">
           <table class="data-table benefits-page__table">
-            <caption class="visually-hidden">Beneficios asignados y saldos a la fecha de referencia</caption>
+            <caption class="visually-hidden">Beneficios asignados y sus saldos al {{ benefits.asOf | date: 'dd/MM/yyyy':'UTC' }}</caption>
             <thead>
               <tr>
                 <th scope="col">Beneficio</th>
@@ -81,25 +72,19 @@
               </tr>
             </thead>
             <tbody>
-              @for (benefit of state.data.items; track benefit.id) {
+              @for (benefit of benefits.items; track benefit.id) {
                 <tr>
-                  <td class="benefits-page__name">{{ benefit.name }}</td>
+                  <th scope="row">{{ benefit.name }}</th>
                   @if (benefit.unit === 'DAYS') {
-                    <td class="data-table__number">{{ benefit.assigned }} {{ benefit.assigned === 1 ? 'día' : 'días' }}</td>
-                    <td class="data-table__number">{{ benefit.used }} {{ benefit.used === 1 ? 'día' : 'días' }}</td>
-                    <td class="data-table__number benefits-page__balance">{{ benefit.available }} {{ benefit.available === 1 ? 'día' : 'días' }}</td>
+                    <td class="data-table__number">{{ days(benefit.assigned) }}</td>
+                    <td class="data-table__number">{{ days(benefit.used) }}</td>
+                    <td class="data-table__number benefits-page__balance">{{ days(benefit.available) }}</td>
                   } @else {
                     <td class="data-table__number">{{ moneyAmount(benefit.assigned) | money: benefit.currency }}</td>
                     <td class="data-table__number">{{ moneyAmount(benefit.used) | money: benefit.currency }}</td>
                     <td class="data-table__number benefits-page__balance">{{ moneyAmount(benefit.available) | money: benefit.currency }}</td>
                   }
-                  <td class="benefits-page__expiration">
-                    @if (benefit.expiresOn; as expiration) {
-                      {{ expiration | date: 'dd MMM yyyy' }}
-                    } @else {
-                      No aplica
-                    }
-                  </td>
+                  <td>{{ benefit.expiresOn ? (benefit.expiresOn | date: 'dd/MM/yyyy':'UTC') : 'No aplica' }}</td>
                 </tr>
               }
             </tbody>
@@ -107,11 +92,8 @@
         </div>
       </section>
 
-      <aside class="benefits-page__notice" aria-label="Cómo se actualizan tus saldos">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 11v5M12 8h.01" />
-        </svg>
+      <aside class="benefits-page__note" aria-label="Cómo se actualizan tus saldos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
         <div>
           <strong>Cómo se actualizan tus saldos</strong>
           <p>Los días se descuentan cuando se aprueba tu solicitud. Las solicitudes pendientes o rechazadas no descuentan días. Los bonos reflejan las cargas y aprobaciones registradas por Recursos Humanos según la política de tu empresa.</p>

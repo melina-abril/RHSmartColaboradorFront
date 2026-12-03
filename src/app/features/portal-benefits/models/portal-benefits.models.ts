@@ -1,4 +1,3 @@
-/** Respuestas de GET /api/portal/benefits. Los importes monetarios llegan como strings. */
 export interface PortalDayBenefitDto {
   id: string;
   name: string;

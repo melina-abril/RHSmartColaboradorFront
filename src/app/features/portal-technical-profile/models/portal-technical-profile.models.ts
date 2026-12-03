@@ -21,19 +21,13 @@ export interface TrainingInput {
   obtainedAt: string;
 }
 
-/** Respuesta paginada del listado del portal. */
-export interface TrainingListResponse {
+/** Respuesta paginada de GET /api/portal/technical-profile. */
+export interface TrainingPage {
   items: TrainingDto[];
   nextCursor: string | null;
 }
 
-export const TRAINING_TYPES: readonly { value: TrainingType; label: string }[] = [
-  { value: 'COURSE', label: 'Curso' },
-  { value: 'CERTIFICATION', label: 'Certificación' },
-  { value: 'DEGREE', label: 'Título' },
-];
-
-export const TRAINING_TYPE_LABELS: Record<TrainingType, string> = {
+export const TRAINING_TYPES: Record<TrainingType, string> = {
   COURSE: 'Curso',
   CERTIFICATION: 'Certificación',
   DEGREE: 'Título',

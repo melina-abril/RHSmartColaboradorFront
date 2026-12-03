@@ -2,23 +2,21 @@
 
 Portal del colaborador de RH smart, desarrollado con Angular 22.
 
-## Desarrollo
+## Inicio
 
-Requiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado usa datos de demostración: inicia sesión con cualquier correo electrónico y la contraseña `Demo1234!`.
+Requiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. Este modo usa datos de demostración y no necesita backend ni Firebase: ingresa con cualquier correo electrónico y la contraseña `Demo1234!`.
 
-Para conectarte a los emuladores del repositorio del backend (`https://github.com/techforb/rrhh-system-back`), levántalos allí con `npm start` y carga sus datos con `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend expone los servicios del portal bajo `/api/portal`; el proxy conserva ese prefijo. La carga de usuarios de demostración en Firebase Auth debe estar operativa para iniciar sesión contra los emuladores; si todavía no lo está, usa `npm start` con mocks.
+Para usar la API, inicia los emuladores en el repositorio del backend (`npm start` y `npm run seed:emulator` allí) y luego ejecuta `npm run start:backend` en este repositorio. El login utiliza Firebase Auth; el proxy envía `/api` a la función `api` del emulador en `127.0.0.1:5002`. Las pantallas consumen los endpoints del portal bajo `/api/portal`. El emulador de Firestore del otro repositorio escucha en `127.0.0.1:8085` con el proyecto `demo-rrhh`; el frontend no se conecta directamente a Firestore. Antes de usar un usuario real del emulador, comprueba que la carga de prueba de Firebase Auth esté operativa en el repositorio del backend.
 
-Para un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase y configura la URL de la API y el modo sin mocks en los entornos correspondientes. No incluyas credenciales de servicio en el frontend. El backend consulta Firestore; el navegador no accede directamente a esa base. La base de desarrollo del otro repositorio usa el proyecto `demo-rrhh` y el emulador de Firestore en `127.0.0.1:8085`.
+`npm run build` compila para producción **sin mocks**. Antes de publicar, completa `firebase` en `src/environments/environment.prod.ts` con la configuración web de tu proyecto Firebase y configura el servidor para dirigir `/api` al backend. No agregues credenciales de servicio al frontend.
 
-## Pantallas
+## Secciones
 
-- Inicio del colaborador (`/home`).
-- Horas extras (`/overtime`).
-- Calendario (`/calendar`).
-- Comunicados (`/communications`).
-- Datos y contrato (`/profile`).
-- Perfil técnico (`/technical-profile`).
-- Beneficios y saldos (`/benefits`).
-- Solicitudes (`/requests`).
-
-La sesión y la ruta `/login` son compartidas por todas las pantallas. Para compilar, ejecuta `npm run build`.
+- Inicio del colaborador (`/home`)
+- Consulta de datos y contrato (`/profile`)
+- Actualización del perfil técnico (`/technical-profile`)
+- Consulta de beneficios y saldos (`/benefits`)
+- Creación y seguimiento de solicitudes (`/requests`)
+- Carga y seguimiento de horas extras (`/overtime`)
+- Calendario personal de ausencias y feriados (`/calendar`)
+- Lectura de comunicados (`/communications`)

@@ -16,13 +16,15 @@ export interface HomeVacationExpiryDto {
   month: string;
 }
 
+export type HomeRequestStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
+
 export interface HomeRequestDto {
   id: string;
   type: string;
   startDate: string;
   endDate: string;
   submittedAt: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: HomeRequestStatus;
 }
 
 export interface HomeCalendarEventDto {
@@ -48,7 +50,7 @@ export interface HomeSummaryDto {
   latestCommunication: HomeCommunicationDto | null;
 }
 
-export const HOME_REQUEST_STATUS: Record<HomeRequestDto['status'], { label: string; tone: BadgeTone }> = {
+export const HOME_REQUEST_STATUS: Record<HomeRequestStatus, { label: string; tone: BadgeTone }> = {
   PENDING: { label: 'Pendiente', tone: 'warning' },
   APPROVED: { label: 'Aprobada', tone: 'success' },
   REJECTED: { label: 'Rechazada', tone: 'danger' },

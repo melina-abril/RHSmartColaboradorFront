@@ -1,43 +1,39 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { apiUrl } from '../../../core/http/api-url';
-import { TrainingDto, TrainingInput, TrainingListResponse } from '../models/portal-technical-profile.models';
-import { createTrainingMock, getTrainingDocumentMock, listTrainingMock } from './portal-technical-profile.mock';
+import { TrainingDto, TrainingInput, TrainingPage } from '../models/portal-technical-profile.models';
+import { createMyTrainingMock, getMyTrainingDocumentMock, listMyTrainingMock } from './portal-technical-profile.mock';
 
 @Injectable({ providedIn: 'root' })
 export class PortalTechnicalProfileService {
   private readonly http = inject(HttpClient);
 
-  /** GET /api/portal/technical-profile */
-  listMyTraining(cursor: string | null = null): Observable<TrainingListResponse> {
-    if (environment.useMock) return listTrainingMock(cursor);
-    const params = cursor ? new HttpParams().set('cursor', cursor) : new HttpParams();
-    return this.http.get<TrainingListResponse>(apiUrl('/portal/technical-profile'), { params });
+  listMyTraining(cursor: string | null = null): Observable<TrainingPage> {
+    if (environment.useMock) return listMyTrainingMock(cursor);
+    const params = cursor === null ? new HttpParams() : new HttpParams().set('cursor', cursor);
+    return this.http.get<TrainingPage>(apiUrl('/portal/technical-profile'), { params });
   }
 
-  /** POST multipart /api/portal/technical-profile; el legajo se obtiene de la sesión en el backend. */
   createMyTraining(input: TrainingInput, file: File): Observable<TrainingDto> {
-    if (environment.useMock) return createTrainingMock(input, file);
+    if (environment.useMock) return createMyTrainingMock(input, file);
     const body = new FormData();
-    body.set('type', input.type);
-    body.set('name', input.name);
-    body.set('issuer', input.issuer);
-    body.set('obtainedAt', input.obtainedAt);
-    body.set('file', file);
+    body.append('type', input.type);
+    body.append('name', input.name);
+    body.append('issuer', input.issuer);
+    body.append('obtainedAt', input.obtainedAt);
+    body.append('file', file);
     return this.http.post<TrainingDto>(apiUrl('/portal/technical-profile'), body);
   }
 
-  /** GET /api/portal/technical-profile/:id/document */
   openMyTrainingDocument(id: string): Observable<Blob> {
-    if (environment.useMock) return getTrainingDocumentMock(id);
+    if (environment.useMock) return getMyTrainingDocumentMock(id);
     return this.http.get(apiUrl(`/portal/technical-profile/${encodeURIComponent(id)}/document`), { responseType: 'blob' });
   }
 
-  /** GET /api/portal/technical-profile/:id/document/download */
   downloadMyTrainingDocument(id: string): Observable<Blob> {
-    if (environment.useMock) return getTrainingDocumentMock(id);
+    if (environment.useMock) return getMyTrainingDocumentMock(id);
     return this.http.get(apiUrl(`/portal/technical-profile/${encodeURIComponent(id)}/document/download`), { responseType: 'blob' });
   }
 }

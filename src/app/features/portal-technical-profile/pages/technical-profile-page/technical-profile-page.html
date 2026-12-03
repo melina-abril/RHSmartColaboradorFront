@@ -1,7 +1,7 @@
 <div class="technical-profile">
   <header class="technical-profile__heading">
     <span class="technical-profile__eyebrow">MI PERFIL</span>
-    <h2>Perfil técnico</h2>
+    <h1>Perfil técnico</h1>
     <p>Registra tu formación y adjunta los documentos que RH podrá consultar en tu legajo.</p>
   </header>
 
@@ -9,32 +9,25 @@
     <div class="technical-profile__records-heading">
       <div>
         <h2 id="training-title">Formación registrada</h2>
-        @let state = trainingState();
-        @switch (state.status) {
-          @case ('ready') {
-            <p>{{ state.data.items.length }} {{ state.data.nextCursor ? 'registros en esta página' : 'registros en tu legajo' }}</p>
-          }
-          @case ('empty') { <p>0 registros en tu legajo</p> }
-          @default { <p>Consulta tu formación en el legajo.</p> }
-        }
+        <span>{{ training().length }} {{ training().length === 1 ? 'registro' : 'registros' }} en tu legajo</span>
       </div>
     </div>
 
-    @let records = trainingState();
-    @switch (records.status) {
-      @case ('loading') { <app-loading-state message="Cargando tu formación…" /> }
+    @let state = trainingState();
+    @switch (state.status) {
+      @case ('loading') {
+        <app-loading-state message="Cargando tu formación…" />
+      }
       @case ('error') {
-        <div class="technical-profile__state">
-          <app-error-alert message="No pudimos cargar tu formación. Intenta nuevamente más tarde" retryLabel="Reintentar" (retry)="retry()" />
-        </div>
+        <app-error-alert [message]="state.message" retryLabel="Reintentar" (retry)="retry()" />
       }
       @case ('empty') {
         <app-empty-state message="Todavía no registraste formación" />
-        @if (cursor()) {
-          <div class="technical-profile__pagination"><button type="button" class="btn-secondary" (click)="firstPage()">Volver al inicio</button></div>
-        }
       }
       @case ('ready') {
+        @if (documentError()) {
+          <app-error-alert [message]="documentError()" />
+        }
         <div class="table-wrapper">
           <table class="data-table technical-profile__table">
             <caption class="visually-hidden">Formación registrada en tu legajo</caption>
@@ -47,87 +40,94 @@
               </tr>
             </thead>
             <tbody>
-              @for (item of records.data.items; track item.id) {
+              @for (item of training(); track item.id) {
                 <tr>
                   <td><strong>{{ item.name }}</strong><span class="technical-profile__issuer">{{ item.issuer }}</span></td>
                   <td>{{ item.type ? typeLabels[item.type] : 'Sin tipo' }}</td>
-                  <td class="technical-profile__date">{{ item.obtainedAt | date: 'MMM yyyy':'':'es-AR' }}</td>
+                  <td class="technical-profile__date">{{ item.obtainedAt | date: 'MMM y' }}</td>
                   <td>
-                    @if (item.document; as file) {
+                    @if (item.document; as document) {
                       <div class="technical-profile__document">
-                        <button type="button" class="technical-profile__file-link" [disabled]="openingDocument() === item.id" (click)="openDocument(item.id)" [attr.aria-label]="'Abrir ' + file.name">
+                        <button type="button" class="technical-profile__file-link" [disabled]="openingDocument() !== null" (click)="openDocument(item, false)" [attr.aria-label]="'Abrir ' + document.name">
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h7l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3zM15 3v6h5M8 14h8M8 17h6" /></svg>
-                          {{ file.name }}
+                          {{ document.name }}
                         </button>
-                        <button type="button" class="technical-profile__download" [disabled]="openingDocument() === item.id" (click)="downloadDocument(item.id, file.name)" [attr.aria-label]="'Descargar ' + file.name">Descargar</button>
+                        <button type="button" class="technical-profile__download" [disabled]="openingDocument() !== null" (click)="openDocument(item, true)" [attr.aria-label]="'Descargar ' + document.name">Descargar</button>
                       </div>
-                    } @else { <span class="technical-profile__muted">Sin documento</span> }
+                    } @else {
+                      <span class="technical-profile__missing">Sin documento</span>
+                    }
                   </td>
                 </tr>
               }
             </tbody>
           </table>
         </div>
-        @if (cursor() || records.data.nextCursor) {
-          <nav class="technical-profile__pagination" aria-label="Páginas de formación">
-            @if (cursor()) { <button type="button" class="btn-secondary" (click)="firstPage()">Volver al inicio</button> }
-            @if (records.data.nextCursor; as nextCursor) { <button type="button" class="btn-secondary" (click)="nextPage(nextCursor)">Ver más formación</button> }
-          </nav>
+        @if (listError()) {
+          <app-error-alert [message]="listError()" retryLabel="Reintentar" (retry)="loadMore()" />
+        }
+        @if (nextCursor()) {
+          <div class="technical-profile__more">
+            <button type="button" class="button button--secondary" [disabled]="loadingMore()" (click)="loadMore()">{{ loadingMore() ? 'Cargando…' : 'Ver más formación' }}</button>
+          </div>
         }
       }
     }
-    @if (documentError()) {
-      <div class="technical-profile__state"><app-error-alert [message]="documentError()" /></div>
-    }
   </section>
 
-  <section class="card technical-profile__form-card" aria-labelledby="new-training-title">
+  <section class="card technical-profile__add" aria-labelledby="add-training-title">
     <div>
-      <h2 id="new-training-title">Agregar formación</h2>
+      <h2 id="add-training-title">Agregar formación</h2>
       <p>Completa los datos de tu curso, certificación o título y adjunta su documento.</p>
     </div>
-    @if (success()) { <p class="technical-profile__success" role="status">Formación guardada</p> }
-    @if (saveError()) { <app-error-alert [message]="saveError()" /> }
+    @if (saved()) {
+      <p class="technical-profile__success" role="status">Formación guardada</p>
+    }
+    @if (saveError()) {
+      <app-error-alert [message]="saveError()" />
+    }
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <div class="technical-profile__grid">
+      <div class="technical-profile__fields form-grid">
         <div class="form-field">
           <label for="training-type">Tipo de formación</label>
           @let typeError = errorFor('type');
           <select id="training-type" formControlName="type" [attr.aria-invalid]="typeError ? 'true' : null" [attr.aria-describedby]="typeError ? 'training-type-error' : null">
             <option value="">Selecciona una opción</option>
-            @for (option of typeOptions; track option.value) { <option [value]="option.value">{{ option.label }}</option> }
+            <option value="COURSE">Curso</option>
+            <option value="CERTIFICATION">Certificación</option>
+            <option value="DEGREE">Título</option>
           </select>
           @if (typeError) { <span id="training-type-error" class="form-field__error">{{ typeError }}</span> }
         </div>
         <div class="form-field">
           <label for="training-name">Nombre de la formación</label>
           @let nameError = errorFor('name');
-          <input id="training-name" type="text" formControlName="name" maxlength="200" placeholder="Ej.: Especialización en ciberseguridad" [attr.aria-invalid]="nameError ? 'true' : null" [attr.aria-describedby]="nameError ? 'training-name-error' : null" />
+          <input id="training-name" type="text" formControlName="name" placeholder="Ej.: Especialización en ciberseguridad" [attr.aria-invalid]="nameError ? 'true' : null" [attr.aria-describedby]="nameError ? 'training-name-error' : null" />
           @if (nameError) { <span id="training-name-error" class="form-field__error">{{ nameError }}</span> }
         </div>
         <div class="form-field">
           <label for="training-issuer">Institución</label>
           @let issuerError = errorFor('issuer');
-          <input id="training-issuer" type="text" formControlName="issuer" maxlength="200" placeholder="Nombre de la institución" [attr.aria-invalid]="issuerError ? 'true' : null" [attr.aria-describedby]="issuerError ? 'training-issuer-error' : null" />
+          <input id="training-issuer" type="text" formControlName="issuer" placeholder="Nombre de la institución" [attr.aria-invalid]="issuerError ? 'true' : null" [attr.aria-describedby]="issuerError ? 'training-issuer-error' : null" />
           @if (issuerError) { <span id="training-issuer-error" class="form-field__error">{{ issuerError }}</span> }
         </div>
         <div class="form-field">
           <label for="training-date">Fecha de obtención</label>
           @let dateError = errorFor('obtainedAt');
-          <input id="training-date" type="date" formControlName="obtainedAt" [max]="today" [attr.aria-invalid]="dateError ? 'true' : null" [attr.aria-describedby]="dateError ? 'training-date-error' : null" />
+          <input id="training-date" type="date" formControlName="obtainedAt" [attr.aria-invalid]="dateError ? 'true' : null" [attr.aria-describedby]="dateError ? 'training-date-error' : null" />
           @if (dateError) { <span id="training-date-error" class="form-field__error">{{ dateError }}</span> }
         </div>
-      </div>
-      <div class="form-field technical-profile__upload-field">
-        <label for="training-file">Documento de respaldo</label>
-        @let fileError = errorFor('file');
-        <input #fileInput id="training-file" type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onFileChange($event)" [attr.aria-invalid]="fileError ? 'true' : null" [attr.aria-describedby]="fileError ? 'training-file-error training-file-hint' : 'training-file-hint'" />
-        @if (fileError) { <span id="training-file-error" class="form-field__error">{{ fileError }}</span> }
-        <span id="training-file-hint" class="technical-profile__hint">Adjunta un certificado, constancia o título en PDF, JPG o PNG.</span>
+        <div class="form-field form-field--full">
+          <label for="training-file">Documento de respaldo</label>
+          @let fileError = errorFor('file');
+          <input id="training-file" class="technical-profile__upload" type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="onFileChange($event)" [attr.aria-invalid]="fileError ? 'true' : null" [attr.aria-describedby]="fileError ? 'training-file-error' : 'training-file-hint'" />
+          <span id="training-file-hint" class="technical-profile__hint">Adjunta un certificado, constancia o título en PDF, JPG o PNG.</span>
+          @if (fileError) { <span id="training-file-error" class="form-field__error">{{ fileError }}</span> }
+        </div>
       </div>
       <div class="technical-profile__actions">
         <span>Al guardar, los datos y el archivo estarán disponibles en tu legajo para RH.</span>
-        <button class="btn-primary" type="submit" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar cambios' }}</button>
+        <button type="submit" class="button btn-primary" [disabled]="saving()">{{ saving() ? 'Guardando…' : 'Guardar cambios' }}</button>
       </div>
     </form>
   </section>

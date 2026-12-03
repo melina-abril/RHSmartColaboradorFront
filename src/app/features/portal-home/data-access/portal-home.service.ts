@@ -10,7 +10,6 @@ import { getHomeSummaryMock } from './portal-home.mock';
 export class PortalHomeService {
   private readonly http = inject(HttpClient);
 
-  /** GET /api/portal/home; la identidad proviene exclusivamente de la sesión. */
   getHomeSummary(): Observable<HomeSummaryDto> {
     if (environment.useMock) return getHomeSummaryMock();
     return this.http.get<HomeSummaryDto>(apiUrl('/portal/home'));

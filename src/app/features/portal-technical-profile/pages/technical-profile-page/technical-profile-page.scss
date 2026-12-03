@@ -1,6 +1,5 @@
 .technical-profile {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 24px;
   min-width: 0;
 }
@@ -16,10 +15,9 @@
   font-weight: 600;
 }
 
-.technical-profile__heading h2 {
+.technical-profile__heading h1 {
   margin: 0;
   font-size: 26px;
-  font-weight: 650;
 }
 
 .technical-profile__heading p {
@@ -41,20 +39,20 @@
   justify-content: space-between;
   gap: 16px;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
   background: var(--soft-background);
+  border-bottom: 1px solid var(--border);
 }
 
 .technical-profile__records-heading h2,
-.technical-profile__form-card h2 {
+.technical-profile__add h2 {
   margin: 0;
   font-size: 20px;
-  font-weight: 650;
 }
 
-.technical-profile__records-heading p,
-.technical-profile__form-card > div > p {
-  margin: 4px 0 0;
+.technical-profile__records-heading span,
+.technical-profile__add p,
+.technical-profile__hint,
+.technical-profile__actions span {
   color: var(--text-secondary);
   font-size: 12px;
 }
@@ -63,18 +61,11 @@
   font-size: 13px;
 }
 
-.technical-profile__table th,
-.technical-profile__table td {
-  padding: 12px 16px;
-}
-
 .technical-profile__table th {
-  color: var(--text-secondary);
   font-size: 12px;
-  font-weight: 600;
 }
 
-.technical-profile__table strong {
+.technical-profile__table td strong {
   display: block;
   font-weight: 600;
 }
@@ -93,15 +84,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 12px;
 }
 
 .technical-profile__file-link,
 .technical-profile__download {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
   border: 0;
   background: transparent;
   color: var(--accent);
@@ -110,75 +97,73 @@
   cursor: pointer;
 }
 
-.technical-profile__file-link:disabled,
-.technical-profile__download:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.technical-profile__file-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
 }
 
-.technical-profile__file-link:hover,
-.technical-profile__download:hover {
+.technical-profile__download {
+  padding: 3px;
   text-decoration: underline;
 }
 
-.technical-profile__muted,
-.technical-profile__hint {
+.technical-profile__file-link:disabled,
+.technical-profile__download:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.technical-profile__missing {
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.technical-profile__state,
-.technical-profile__pagination {
-  padding: 16px 20px;
-}
-
-.technical-profile__pagination {
+.technical-profile__more {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
+  justify-content: center;
+  padding: 16px;
 }
 
-.technical-profile__pagination button {
-  padding: 9px 16px;
-  cursor: pointer;
-}
-
-.technical-profile__form-card {
-  display: flex;
-  flex-direction: column;
+.technical-profile__add {
+  display: grid;
   gap: 16px;
   padding: 20px;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
-.technical-profile__form-card form {
-  display: flex;
-  flex-direction: column;
+.technical-profile__add p {
+  margin: 4px 0 0;
+}
+
+.technical-profile__add form {
+  display: grid;
   gap: 16px;
 }
 
-.technical-profile__grid {
-  display: grid;
+.technical-profile__fields {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.technical-profile__grid input,
-.technical-profile__grid select {
-  min-height: 42px;
+.technical-profile__fields input,
+.technical-profile__fields select {
   width: 100%;
+  min-height: 42px;
 }
 
-.technical-profile__upload-field input {
-  width: 100%;
+.technical-profile__upload {
   padding: 12px;
   border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
   background: var(--background);
   color: var(--text-secondary);
-  font-size: 13px;
+  cursor: pointer;
+}
+
+.technical-profile__hint {
+  font-weight: 400;
 }
 
 .technical-profile__actions {
@@ -191,24 +176,21 @@
   border-top: 1px solid var(--border);
 }
 
-.technical-profile__actions span {
-  color: var(--text-secondary);
-  font-size: 12px;
-}
-
 .technical-profile__actions button {
   min-height: 42px;
   white-space: nowrap;
 }
 
 .technical-profile__success {
-  margin: 0;
-  color: var(--success);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--soft-background);
+  color: var(--success) !important;
   font-weight: 600;
 }
 
 @media (max-width: 650px) {
-  .technical-profile__grid {
+  .technical-profile__fields {
     grid-template-columns: 1fr;
   }
 }

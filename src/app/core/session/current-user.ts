@@ -4,11 +4,15 @@ import { FirebaseError } from 'firebase/app';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { Observable, catchError, firstValueFrom, from, of, switchMap, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { APP_ROLES } from '../../app.navigation';
+import { APP_ROLES as SYSTEM_ROLES } from '../../app.navigation';
+import { AppRole } from '../layout/navigation.model';
 import { ApiProblemError } from '../http/api-error';
 import { apiUrl } from '../http/api-url';
 import { mockError, mockResponse } from '../http/mock-response';
 import { firebaseAuth } from './firebase-auth';
+
+/** Tipo explícito: si el sistema no define roles (APP_ROLES = []), TypeScript infiere never[] y el build falla. */
+const APP_ROLES: readonly AppRole[] = SYSTEM_ROLES;
 
 /** Usuario de la sesión: misma forma que SessionUser del backend (GET /api/auth/me). */
 export interface SessionUser {
