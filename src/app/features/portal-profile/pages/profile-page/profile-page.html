@@ -1,7 +1,7 @@
 <div class="profile-page">
   <header class="profile-page__intro">
     <span class="profile-page__eyebrow">MI PERFIL</span>
-    <h2>Datos y contrato</h2>
+    <h1>Datos y contrato</h1>
     <p>Consulta la información de tu legajo y el contrato incorporado por RH.</p>
   </header>
 
@@ -14,72 +14,78 @@
       <app-error-alert message="No pudimos cargar tus datos. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="reload()" />
     }
     @case ('empty') {
-      <app-empty-state message="No hay datos disponibles para tu legajo." />
+      <app-error-alert message="No pudimos cargar tus datos. Intenta nuevamente más tarde." retryLabel="Reintentar" (retry)="reload()" />
     }
     @case ('ready') {
       @let profile = state.data;
-      <section class="card profile-page__identity" aria-label="Identificación del colaborador">
+      <section class="profile-page__identity card" aria-label="Identificación del colaborador">
         <span class="profile-page__avatar" aria-hidden="true">{{ initials(profile) }}</span>
-        <div class="profile-page__identity-text">
+        <div class="profile-page__identity-details">
           <strong>{{ profile.firstName }} {{ profile.lastName }}</strong>
-          <span>Legajo {{ profile.employeeNumber }} · {{ profile.position || 'No informado' }}</span>
+          <span>Legajo {{ profile.employeeNumber }} · {{ display(profile.position) }}</span>
         </div>
-        <app-status-badge class="profile-page__status" [label]="statusLabel(profile.status)" [tone]="statusTone(profile.status)" />
+        <span class="badge profile-page__status">{{ employmentStatus[profile.status] ?? 'No informado' }}</span>
       </section>
 
       <div class="profile-page__columns">
-        <section class="card profile-page__panel" aria-labelledby="personal-title">
-          <header class="profile-page__panel-header"><h3 id="personal-title">Datos personales</h3></header>
+        <section class="profile-page__panel card" aria-labelledby="personal-details-title">
+          <div class="profile-page__panel-heading"><h2 id="personal-details-title">Datos personales</h2></div>
           <dl class="profile-page__fields">
             <div><dt>Nombre y apellido</dt><dd>{{ profile.firstName }} {{ profile.lastName }}</dd></div>
-            <div><dt>Documento</dt><dd>{{ profile.documentType || 'No informado' }} {{ profile.documentNumber || 'No informado' }}</dd></div>
-            <div><dt>Fecha de nacimiento</dt><dd>{{ profile.birthDate ? (profile.birthDate | date: 'dd/MM/yyyy') : 'No informado' }}</dd></div>
-            <div><dt>Correo electrónico</dt><dd>{{ profile.email || 'No informado' }}</dd></div>
-            <div><dt>Teléfono</dt><dd>{{ profile.phone || 'No informado' }}</dd></div>
-            <div><dt>Domicilio</dt><dd>{{ profile.address || 'No informado' }}</dd></div>
+            <div><dt>Documento</dt><dd>{{ documentLabel(profile.documentType, profile.documentNumber) }}</dd></div>
+            <div><dt>Fecha de nacimiento</dt><dd class="profile-page__date">{{ profile.birthDate ? (profile.birthDate | date: longDate : undefined : 'es-AR') : 'No informado' }}</dd></div>
+            <div><dt>Correo electrónico</dt><dd>{{ display(profile.email) }}</dd></div>
+            <div><dt>Teléfono</dt><dd>{{ display(profile.phone) }}</dd></div>
+            <div><dt>Domicilio</dt><dd>{{ display(profile.address) }}</dd></div>
           </dl>
         </section>
 
-        <section class="card profile-page__panel" aria-labelledby="employment-title">
-          <header class="profile-page__panel-header"><h3 id="employment-title">Datos laborales</h3></header>
+        <section class="profile-page__panel card" aria-labelledby="employment-details-title">
+          <div class="profile-page__panel-heading"><h2 id="employment-details-title">Datos laborales</h2></div>
           <dl class="profile-page__fields">
             <div><dt>Empresa</dt><dd>{{ profile.company }}</dd></div>
             <div><dt>Legajo</dt><dd>{{ profile.employeeNumber }}</dd></div>
-            <div><dt>Puesto</dt><dd>{{ profile.position || 'No informado' }}</dd></div>
-            <div><dt>Área</dt><dd>{{ profile.department || 'No informado' }}</dd></div>
-            <div><dt>Fecha de ingreso</dt><dd>{{ profile.hireDate ? (profile.hireDate | date: 'dd/MM/yyyy') : 'No informado' }}</dd></div>
-            <div><dt>Modalidad</dt><dd>{{ profile.modality || 'No informado' }}</dd></div>
-            <div><dt>Cliente asignado</dt><dd>{{ profile.client || 'Sin cliente asignado' }}</dd></div>
-            <div><dt>Proyecto asignado</dt><dd>{{ profile.project || 'Sin proyecto asignado' }}</dd></div>
+            <div><dt>Puesto</dt><dd>{{ display(profile.position) }}</dd></div>
+            <div><dt>Área</dt><dd>{{ display(profile.department) }}</dd></div>
+            <div><dt>Fecha de ingreso</dt><dd class="profile-page__date">{{ profile.hireDate ? (profile.hireDate | date: longDate : undefined : 'es-AR') : 'No informado' }}</dd></div>
+            <div><dt>Modalidad</dt><dd>{{ profile.modality ? (workModality[profile.modality] ?? 'No informado') : 'No informado' }}</dd></div>
+            <div><dt>Cliente asignado</dt><dd>{{ profile.client?.trim() || 'Sin cliente asignado' }}</dd></div>
+            <div><dt>Proyecto asignado</dt><dd>{{ profile.project?.trim() || 'Sin proyecto asignado' }}</dd></div>
           </dl>
         </section>
       </div>
 
-      <section class="card profile-page__panel" aria-labelledby="contract-title">
-        <header class="profile-page__panel-header"><h3 id="contract-title">Contrato laboral</h3></header>
+      <section class="profile-page__panel card" aria-labelledby="employment-contract-title">
+        <div class="profile-page__panel-heading"><h2 id="employment-contract-title">Contrato laboral</h2></div>
         @if (profile.contract; as contract) {
           <div class="profile-page__contract">
-            <span class="profile-page__document-icon" aria-hidden="true">
+            <span class="profile-page__file-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6" /></svg>
             </span>
-            <div class="profile-page__document-details">
+            <div class="profile-page__file-details">
               <strong>{{ contract.fileName }}</strong>
               <span>
-                @if (contract.contentType) { {{ contract.contentType }} } @else { Tipo no informado }
-                · @if (contract.size !== null) { {{ contract.size / 1024 | number: '1.0-0' }} KB } @else { Tamaño no informado }
-                · @if (contract.createdAt) { Incorporado por RH el {{ contract.createdAt | date: 'dd/MM/yyyy' }} } @else { Fecha no informada }
+                @if (contract.contentType) { {{ contract.contentType === 'application/pdf' ? 'PDF' : contract.contentType }} }
+                @if (contract.size !== null) { · {{ contract.size / 1024 | number: '1.0-0' }} KB }
+                @if (contract.createdAt) { · Incorporado por RH el <span class="profile-page__date">{{ contract.createdAt | date: longDate : undefined : 'es-AR' }}</span> }
               </span>
             </div>
             <div class="profile-page__actions">
-              <button type="button" class="button button--secondary" [disabled]="fileBusy()" (click)="openContract(contract.id)" aria-label="Abrir contrato laboral">Abrir</button>
-              <button type="button" class="button" [disabled]="fileBusy()" (click)="downloadContract(contract.id, contract.fileName)" aria-label="Descargar contrato laboral">Descargar</button>
+              <button class="button button--secondary" type="button" aria-label="Abrir contrato laboral" [disabled]="documentBusy()" (click)="openContract(contract)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" /><circle cx="12" cy="12" r="2.5" /></svg>
+                Abrir
+              </button>
+              <button class="button" type="button" aria-label="Descargar contrato laboral" [disabled]="documentBusy()" (click)="downloadContract(contract)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" /></svg>
+                Descargar
+              </button>
             </div>
           </div>
-          @if (fileError()) {
-            <div class="profile-page__file-error"><app-error-alert [message]="fileError()" /></div>
+          @if (documentError(); as message) {
+            <app-error-alert [message]="message" />
           }
         } @else {
-          <div class="profile-page__missing"><app-empty-state message="No hay un contrato disponible en tu legajo" /></div>
+          <p class="profile-page__no-contract">No hay un contrato disponible en tu legajo</p>
         }
       </section>
     }

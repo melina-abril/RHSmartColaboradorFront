@@ -10,7 +10,7 @@ import { getMyBenefitsMock } from './portal-benefits.mock';
 export class PortalBenefitsService {
   private readonly http = inject(HttpClient);
 
-  /** GET /api/portal/benefits. La identidad se obtiene de la sesión, nunca de parámetros del cliente. */
+  /** GET /api/portal/benefits; la identidad procede únicamente de la sesión. */
   getMyBenefits(): Observable<PortalBenefitsDto> {
     if (environment.useMock) return getMyBenefitsMock();
     return this.http.get<PortalBenefitsDto>(apiUrl('/portal/benefits'));

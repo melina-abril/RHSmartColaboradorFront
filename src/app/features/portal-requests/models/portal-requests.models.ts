@@ -1,5 +1,6 @@
 import { BadgeTone } from '../../../shared/components/status-badge';
 
+/** Estados que expone el servicio de solicitudes para el colaborador. */
 export type LeaveStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
 export interface PortalRequestDto {
@@ -21,7 +22,8 @@ export interface RequestFormAccessDto {
   url: string;
 }
 
-export interface RequestCursorPage {
+/** Respuesta de la paginación por cursor del backend. */
+export interface PortalRequestPage {
   items: PortalRequestDto[];
   nextCursor: string | null;
 }

@@ -1,4 +1,3 @@
-/** Misma forma que PortalContractDto del backend. */
 export interface PortalContractDto {
   id: string;
   fileName: string;
@@ -7,7 +6,6 @@ export interface PortalContractDto {
   createdAt: string | null;
 }
 
-/** Misma forma que PortalProfileDto del backend. */
 export interface PortalProfileDto {
   firstName: string;
   lastName: string;
@@ -28,3 +26,20 @@ export interface PortalProfileDto {
   project: string | null;
   contract: PortalContractDto | null;
 }
+
+/** Los códigos no definidos por el contrato se muestran como datos no informados. */
+export const EMPLOYMENT_STATUS: Readonly<Record<string, string>> = {
+  ACTIVE: 'Activo',
+  INACTIVE: 'Inactivo',
+  ON_LEAVE: 'De licencia',
+  TERMINATED: 'Desvinculado',
+};
+
+export const WORK_MODALITY: Readonly<Record<string, string>> = {
+  PRESENCIAL: 'Presencial',
+  REMOTO: 'Remoto',
+  HIBRIDO: 'Híbrido',
+  ONSITE: 'Presencial',
+  REMOTE: 'Remoto',
+  HYBRID: 'Híbrido',
+};

@@ -2,18 +2,13 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 .benefits-page__heading {
   display: flex;
   flex-direction: column;
   gap: 5px;
-}
-
-.benefits-page__eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
 }
 
 .benefits-page__heading h1 {
@@ -29,6 +24,12 @@
   font-size: 13px;
 }
 
+.benefits-page__heading .benefits-page__eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .benefits-page__summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -41,7 +42,6 @@
   gap: 8px;
   min-width: 0;
   padding: 20px;
-  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
@@ -55,13 +55,14 @@
 }
 
 .benefits-page__summary-title svg {
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 
 .benefits-page__available {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -72,10 +73,20 @@
 }
 
 .benefits-page__available span,
-.benefits-page__muted,
+.benefits-page__used,
 .benefits-page__expiry {
   color: var(--text-secondary);
   font-size: 12px;
+}
+
+.benefits-page__used,
+.benefits-page__expiry {
+  margin: 0;
+}
+
+.benefits-page__expiry--warning {
+  color: var(--warning);
+  font-weight: 600;
 }
 
 .benefits-page__progress {
@@ -85,21 +96,17 @@
   background: var(--soft-background);
 }
 
-.benefits-page__progress-fill {
+.benefits-page__progress span {
+  display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: inherit;
   background: var(--accent);
 }
 
-.benefits-page__expiry--warning {
-  color: var(--warning);
-  font-weight: 600;
-}
-
 .benefits-page__detail {
+  min-width: 0;
   overflow: hidden;
   padding: 0;
-  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
 
@@ -118,10 +125,10 @@
   color: var(--primary);
   font-size: 20px;
   font-weight: 650;
-  letter-spacing: -0.025em;
 }
 
-.benefits-page__detail-heading span:not(.benefits-page__read-only) {
+.benefits-page__detail-heading p {
+  margin: 2px 0 0;
   color: var(--text-secondary);
   font-size: 12px;
 }
@@ -130,7 +137,6 @@
   flex: none;
   background: var(--soft-background);
   color: var(--primary);
-  white-space: nowrap;
 }
 
 .benefits-page__table {
@@ -139,19 +145,15 @@
 }
 
 .benefits-page__table thead {
-  background: var(--background);
-}
-
-.benefits-page__table th {
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.benefits-page__table tbody tr:hover {
   background: var(--soft-background);
 }
 
-.benefits-page__name {
+.benefits-page__table th,
+.benefits-page__table td {
+  padding: 13px 16px;
+}
+
+.benefits-page__table tbody th {
   font-weight: 600;
 }
 
@@ -160,11 +162,7 @@
   font-weight: 700;
 }
 
-.benefits-page__expiration {
-  white-space: nowrap;
-}
-
-.benefits-page__notice {
+.benefits-page__note {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -174,23 +172,25 @@
   background: var(--soft-background);
 }
 
-.benefits-page__notice svg {
+.benefits-page__note svg {
+  width: 19px;
+  height: 19px;
   flex: none;
   margin-top: 1px;
   color: var(--accent);
 }
 
-.benefits-page__notice strong {
+.benefits-page__note strong {
   font-size: 13px;
 }
 
-.benefits-page__notice p {
+.benefits-page__note p {
   margin: 3px 0 0;
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 950px) {
   .benefits-page__summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

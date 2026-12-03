@@ -1,15 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { ReactiveFormsModule, NonNullableFormBuilder, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { errorMessage } from '../http/api-error';
 import { CurrentUser, DEMO_PASSWORD } from './current-user';
-
-function safeReturnUrl(value: string | undefined): string {
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\') || /[\r\n]/.test(value)) return '/';
-  if (value === '/login' || value.startsWith('/login?') || value.startsWith('/login/')) return '/';
-  return value;
-}
 
 @Component({
   selector: 'app-login-page',
@@ -17,178 +11,145 @@ function safeReturnUrl(value: string | undefined): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="login-page">
-      <div class="login-layout">
-        <section class="login-introduction" aria-labelledby="portal-title">
-          <span class="login-introduction__mark" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 27 27" fill="none">
-              <path d="M5 5h7v7H5zM15 5h7v7h-7zM5 15h7v7H5z" fill="currentColor" />
-              <path d="M15 15h7v7h-7z" fill="currentColor" opacity=".55" />
-            </svg>
-          </span>
-          <p class="login-introduction__brand">RH smart</p>
-          <h1 id="portal-title">Tu información laboral, en un solo lugar</h1>
-          <p>Consulta tus beneficios, vacaciones y solicitudes cuando lo necesites.</p>
-        </section>
-
-        <section class="login-card" aria-labelledby="login-title">
-          <p class="login-card__eyebrow">PORTAL DEL COLABORADOR</p>
-          <h2 id="login-title">Iniciar sesión</h2>
-          <p class="login-card__description">Ingresa con el correo y la contraseña de tu cuenta.</p>
-
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-brand">
+          <span class="login-brand__mark" aria-hidden="true">RH</span>
+          <p class="login-brand__name">RH smart</p>
+          <h1 id="login-title">Portal del colaborador</h1>
+          <p>Consulta tu información laboral y sigue tus gestiones en un solo lugar.</p>
+        </div>
+        <div class="login-form-panel">
+          <h2>Iniciar sesión</h2>
+          <p>Ingresa con tu correo electrónico y contraseña.</p>
           @if (error()) {
-            <div class="login-card__error" role="alert">{{ error() }}</div>
+            <div class="login-error" role="alert">{{ error() }}</div>
           }
-
           <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-            <div class="login-field">
-              <label for="login-email">Correo electrónico</label>
-              <input id="login-email" type="email" autocomplete="username" formControlName="email"
-                [attr.aria-invalid]="showError('email')" [attr.aria-describedby]="showError('email') ? 'login-email-error' : null" />
+            <div class="form-field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" type="email" formControlName="email" autocomplete="username" [attr.aria-invalid]="showError('email')" [attr.aria-describedby]="showError('email') ? 'email-error' : null" />
               @if (showError('email')) {
-                <span id="login-email-error" class="login-field__error">Ingresa un correo electrónico válido.</span>
+                <span class="form-field__error" id="email-error">Ingresa un correo electrónico válido.</span>
               }
             </div>
-            <div class="login-field">
-              <label for="login-password">Contraseña</label>
-              <input id="login-password" type="password" autocomplete="current-password" formControlName="password"
-                [attr.aria-invalid]="showError('password')" [attr.aria-describedby]="showError('password') ? 'login-password-error' : null" />
+            <div class="form-field">
+              <label for="password">Contraseña</label>
+              <input id="password" type="password" formControlName="password" autocomplete="current-password" [attr.aria-invalid]="showError('password')" [attr.aria-describedby]="showError('password') ? 'password-error' : null" />
               @if (showError('password')) {
-                <span id="login-password-error" class="login-field__error">Ingresa tu contraseña.</span>
+                <span class="form-field__error" id="password-error">Ingresa tu contraseña.</span>
               }
             </div>
-            <button class="btn-primary login-card__submit" type="submit" [disabled]="loading()">
-              {{ loading() ? 'Ingresando…' : 'Ingresar' }}
-            </button>
+            <button class="button login-submit" type="submit" [disabled]="loading()">{{ loading() ? 'Ingresando…' : 'Ingresar' }}</button>
           </form>
-
           @if (useMock) {
-            <p class="login-card__demo">Modo demostración: usa cualquier correo electrónico y la contraseña <strong>{{ demoPassword }}</strong>.</p>
+            <p class="login-demo">Modo demostración: usa cualquier correo electrónico y la contraseña <strong>{{ demoPassword }}</strong>.</p>
           }
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   `,
   styles: `
     :host {
       display: block;
-      flex: 1 1 auto;
+      min-height: 100dvh;
     }
     .login-page {
       display: grid;
       place-items: center;
       min-height: 100dvh;
-      padding: 24px;
+      padding: var(--space-lg);
       background: var(--background);
     }
-    .login-layout {
+    .login-card {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      width: min(960px, 100%);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(860px, 100%);
       overflow: hidden;
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
+      background: var(--surface);
       box-shadow: var(--shadow-card);
     }
-    .login-introduction {
+    .login-brand {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(32px, 6vw, 72px);
+      gap: var(--space-md);
+      padding: 48px;
       background: var(--brand-gradient);
       color: var(--surface);
     }
-    .login-introduction__mark {
-      display: inline-flex;
-      align-self: flex-start;
-    }
-    .login-introduction__brand {
-      margin: 12px 0 44px;
-      font-size: 19px;
+    .login-brand__mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid currentColor;
+      border-radius: var(--radius-md);
       font-weight: 700;
     }
-    .login-introduction h1 {
-      margin: 0 0 18px;
-      color: var(--surface);
-      font-size: clamp(27px, 3vw, 38px);
-      line-height: 1.2;
-    }
-    .login-introduction > p:last-child {
+    .login-brand__name {
       margin: 0;
-      line-height: 1.7;
-    }
-    .login-card {
-      padding: clamp(32px, 6vw, 72px);
-      background: var(--surface);
-    }
-    .login-card__eyebrow {
-      margin: 0 0 12px;
-      color: var(--accent);
-      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .08em;
     }
-    .login-card h2 {
-      margin: 0 0 8px;
-      font-size: 27px;
+    .login-brand h1 {
+      margin: 0;
+      color: inherit;
     }
-    .login-card__description {
-      margin: 0 0 28px;
+    .login-brand p:last-child {
+      margin: 0;
+    }
+    .login-form-panel {
+      padding: 48px;
+    }
+    .login-form-panel h2 {
+      margin: 0;
+    }
+    .login-form-panel > p {
       color: var(--text-secondary);
     }
-    .login-card__error {
-      margin-bottom: 18px;
-      padding: 12px;
-      border: 1px solid var(--error);
-      border-radius: var(--radius-sm);
-      color: var(--error);
-    }
-    .login-field {
+    form {
       display: grid;
-      gap: 7px;
-      margin-bottom: 20px;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
     }
-    .login-field input {
-      width: 100%;
-      min-height: 44px;
+    .login-submit {
+      margin-top: var(--space-sm);
     }
-    .login-field__error {
-      color: var(--error);
-      font-size: 12px;
-    }
-    .login-card__submit {
-      width: 100%;
-      min-height: 44px;
-      margin-top: 6px;
-    }
-    .login-card__demo {
-      margin: 24px 0 0;
-      padding: 14px;
+    .login-error {
+      padding: var(--space-sm);
       border-radius: var(--radius-sm);
       background: var(--soft-background);
-      color: var(--text-secondary);
-      font-size: 13px;
+      color: var(--error);
+    }
+    .login-demo {
+      margin-top: var(--space-lg);
+      font-size: 12px;
     }
     @media (max-width: 700px) {
-      .login-layout {
+      .login-card {
         grid-template-columns: 1fr;
       }
-      .login-introduction__brand {
-        margin-bottom: 16px;
+      .login-brand, .login-form-panel {
+        padding: var(--space-lg);
       }
     }
   `,
 })
 export class LoginPage {
   readonly returnUrl = input<string>();
-  protected readonly form = inject(NonNullableFormBuilder).group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required]],
-  });
-  protected readonly error = signal('');
-  protected readonly loading = signal(false);
   protected readonly useMock = environment.useMock;
   protected readonly demoPassword = DEMO_PASSWORD;
+  protected readonly loading = signal(false);
+  protected readonly error = signal('');
+  private readonly builder = inject(NonNullableFormBuilder);
   private readonly currentUser = inject(CurrentUser);
   private readonly router = inject(Router);
+
+  protected readonly form = this.builder.group({
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required],
+  });
 
   protected showError(field: 'email' | 'password'): boolean {
     const control = this.form.controls[field];
@@ -204,15 +165,19 @@ export class LoginPage {
     this.error.set('');
     this.loading.set(true);
     const { email, password } = this.form.getRawValue();
-    this.currentUser.login(email.trim(), password).subscribe({
+    this.currentUser.login(email, password).subscribe({
       next: () => {
         this.loading.set(false);
-        void this.router.navigateByUrl(safeReturnUrl(this.returnUrl()));
+        void this.router.navigateByUrl(this.safeReturnUrl(this.returnUrl()));
       },
       error: (cause: unknown) => {
         this.loading.set(false);
         this.error.set(errorMessage(cause));
       },
     });
+  }
+
+  private safeReturnUrl(value: string | undefined): string {
+    return value?.startsWith('/') && !value.startsWith('//') && !value.startsWith('/\\') && !value.startsWith('/login') ? value : '/';
   }
 }

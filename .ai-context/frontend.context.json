@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "layer": "frontend",
   "kind": "features",
-  "generatedAt": "2026-12-03T13:25:37.052Z",
+  "generatedAt": "2026-12-03T21:11:16.635Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -59,7 +59,221 @@
           "method": "GET",
           "path": "/api/portal/home",
           "name": "getHomeSummary",
-          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+          "description": "Devuelve el resumen vigente del colaborador autenticado."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-profile",
+      "title": "Consulta de datos y contrato",
+      "folder": "src/app/features/portal-profile",
+      "files": [
+        {
+          "path": "src/app/features/portal-profile/models/portal-profile.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-profile/portal-profile.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-profile/data-access/portal-profile.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-profile/data-access/portal-profile.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/profile",
+          "name": "getMyProfile",
+          "description": "Devuelve los datos personales y laborales y los metadatos del contrato del legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/profile/contract/:documentId",
+          "name": "openMyContract",
+          "description": "Entrega para visualización el contrato activo del legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/profile/contract/:documentId/download",
+          "name": "downloadMyContract",
+          "description": "Entrega una copia descargable del contrato activo del legajo autenticado."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-technical-profile",
+      "title": "Actualización del perfil técnico",
+      "folder": "src/app/features/portal-technical-profile",
+      "files": [
+        {
+          "path": "src/app/features/portal-technical-profile/models/portal-technical-profile.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/portal-technical-profile.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile",
+          "name": "listMyTraining",
+          "description": "Devuelve los registros de formación, sus documentos y la paginación."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/technical-profile",
+          "name": "createMyTraining",
+          "description": "Guarda una formación y su único documento de respaldo en el legajo autenticado."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile/:id/document",
+          "name": "openMyTrainingDocument",
+          "description": "Entrega para visualización el documento de una formación propia."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/technical-profile/:id/document/download",
+          "name": "downloadMyTrainingDocument",
+          "description": "Entrega una copia descargable del documento de una formación propia."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-benefits",
+      "title": "Consulta de beneficios y saldos",
+      "folder": "src/app/features/portal-benefits",
+      "files": [
+        {
+          "path": "src/app/features/portal-benefits/models/portal-benefits.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-benefits/portal-benefits.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-benefits/data-access/portal-benefits.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-benefits/data-access/portal-benefits.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/benefits",
+          "name": "getMyBenefits",
+          "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, saldos y vencimientos."
+        }
+      ]
+    },
+    {
+      "moduleName": "portal-requests",
+      "title": "Creación y seguimiento de solicitudes",
+      "folder": "src/app/features/portal-requests",
+      "files": [
+        {
+          "path": "src/app/features/portal-requests/data-access/portal-requests.mock.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/data-access/portal-requests.service.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/models/portal-requests.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/portal-requests.routes.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.ts",
+          "role": "view"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/requests",
+          "name": "listMyRequests",
+          "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
+        },
+        {
+          "method": "GET",
+          "path": "/api/portal/requests/:id",
+          "name": "getMyRequest",
+          "description": "Devuelve el detalle y la resolución de una solicitud propia."
+        },
+        {
+          "method": "POST",
+          "path": "/api/portal/requests/form-access",
+          "name": "createRequestFormAccess",
+          "description": "Obtiene un enlace autorizado al formulario existente de RH sin crear una solicitud."
         }
       ]
     },
@@ -209,232 +423,6 @@
           "description": "Devuelve una publicación destinada al colaborador autenticado; responde 404 si no existe o ya no le corresponde."
         }
       ]
-    },
-    {
-      "moduleName": "portal-profile",
-      "title": "Datos y contrato",
-      "folder": "src/app/features/portal-profile",
-      "files": [
-        {
-          "path": "src/app/features/portal-profile/models/portal-profile.models.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-profile/portal-profile.routes.ts",
-          "role": "routes"
-        },
-        {
-          "path": "src/app/features/portal-profile/data-access/portal-profile.service.ts",
-          "role": "service"
-        },
-        {
-          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-profile/pages/profile-page/profile-page.ts",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-profile/data-access/portal-profile.mock.ts",
-          "role": "other"
-        }
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/profile",
-          "name": "getMyProfile",
-          "description": "Devuelve los datos personales, laborales y los metadatos disponibles del contrato del legajo autenticado."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/profile/contract/:documentId",
-          "name": "openMyContract",
-          "description": "Entrega para visualización el contrato activo si pertenece al legajo autenticado."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/profile/contract/:documentId/download",
-          "name": "downloadMyContract",
-          "description": "Entrega una copia descargable del contrato activo si pertenece al legajo autenticado."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-technical-profile",
-      "title": "Perfil técnico",
-      "folder": "src/app/features/portal-technical-profile",
-      "files": [
-        {
-          "path": "src/app/features/portal-technical-profile/models/portal-technical-profile.models.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/portal-technical-profile.routes.ts",
-          "role": "routes"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.service.ts",
-          "role": "service"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/pages/technical-profile-page/technical-profile-page.ts",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-technical-profile/data-access/portal-technical-profile.mock.ts",
-          "role": "other"
-        }
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/technical-profile",
-          "name": "listMyTraining",
-          "description": "Devuelve los registros de formación del legajo autenticado, sus documentos y la paginación."
-        },
-        {
-          "method": "POST",
-          "path": "/api/portal/technical-profile",
-          "name": "createMyTraining",
-          "description": "Valida y guarda de forma completa una formación y su único documento de respaldo en el legajo autenticado."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/technical-profile/:id/document",
-          "name": "openMyTrainingDocument",
-          "description": "Entrega para visualización el documento asociado a una formación del legajo autenticado."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/technical-profile/:id/document/download",
-          "name": "downloadMyTrainingDocument",
-          "description": "Entrega una copia descargable del documento asociado a una formación del legajo autenticado."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-benefits",
-      "title": "Beneficios y saldos",
-      "folder": "src/app/features/portal-benefits",
-      "files": [
-        {
-          "path": "src/app/features/portal-benefits/models/portal-benefits.models.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-benefits/portal-benefits.routes.ts",
-          "role": "routes"
-        },
-        {
-          "path": "src/app/features/portal-benefits/data-access/portal-benefits.service.ts",
-          "role": "service"
-        },
-        {
-          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-benefits/pages/benefits-page/benefits-page.ts",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-benefits/data-access/portal-benefits.mock.ts",
-          "role": "other"
-        }
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/benefits",
-          "name": "getMyBenefits",
-          "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
-        }
-      ]
-    },
-    {
-      "moduleName": "portal-requests",
-      "title": "Creación y seguimiento de solicitudes",
-      "folder": "src/app/features/portal-requests",
-      "files": [
-        {
-          "path": "src/app/features/portal-requests/data-access/portal-requests.mock.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-requests/data-access/portal-requests.service.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-requests/models/portal-requests.models.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-requests/portal-requests.routes.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/request-detail-page/request-detail-page.ts",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-requests/pages/requests-page/requests-page.ts",
-          "role": "view"
-        }
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/requests",
-          "name": "listMyRequests",
-          "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor, sin información interna de RH."
-        },
-        {
-          "method": "GET",
-          "path": "/api/portal/requests/:id",
-          "name": "getMyRequest",
-          "description": "Devuelve el detalle y la resolución de una solicitud del legajo autenticado; responde 404 si no existe o pertenece a otro legajo."
-        },
-        {
-          "method": "POST",
-          "path": "/api/portal/requests/form-access",
-          "name": "createRequestFormAccess",
-          "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
-        }
-      ]
     }
   ],
   "shared": [],
@@ -442,6 +430,10 @@
     "apiBaseUrls": [
       {
         "file": "src/environments/environment.backend.ts",
+        "value": "/api"
+      },
+      {
+        "file": "src/environments/environment.prod.ts",
         "value": "/api"
       },
       {
@@ -463,7 +455,84 @@
         "method": "GET",
         "path": "/api/portal/home",
         "name": "getHomeSummary",
-        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+        "description": "Devuelve el resumen vigente del colaborador autenticado."
+      },
+      {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile",
+        "name": "getMyProfile",
+        "description": "Devuelve los datos personales y laborales y los metadatos del contrato del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile/contract/:documentId",
+        "name": "openMyContract",
+        "description": "Entrega para visualización el contrato activo del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-profile",
+        "method": "GET",
+        "path": "/api/portal/profile/contract/:documentId/download",
+        "name": "downloadMyContract",
+        "description": "Entrega una copia descargable del contrato activo del legajo autenticado."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile",
+        "name": "listMyTraining",
+        "description": "Devuelve los registros de formación, sus documentos y la paginación."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "POST",
+        "path": "/api/portal/technical-profile",
+        "name": "createMyTraining",
+        "description": "Guarda una formación y su único documento de respaldo en el legajo autenticado."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile/:id/document",
+        "name": "openMyTrainingDocument",
+        "description": "Entrega para visualización el documento de una formación propia."
+      },
+      {
+        "moduleName": "portal-technical-profile",
+        "method": "GET",
+        "path": "/api/portal/technical-profile/:id/document/download",
+        "name": "downloadMyTrainingDocument",
+        "description": "Entrega una copia descargable del documento de una formación propia."
+      },
+      {
+        "moduleName": "portal-benefits",
+        "method": "GET",
+        "path": "/api/portal/benefits",
+        "name": "getMyBenefits",
+        "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, saldos y vencimientos."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests",
+        "name": "listMyRequests",
+        "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "GET",
+        "path": "/api/portal/requests/:id",
+        "name": "getMyRequest",
+        "description": "Devuelve el detalle y la resolución de una solicitud propia."
+      },
+      {
+        "moduleName": "portal-requests",
+        "method": "POST",
+        "path": "/api/portal/requests/form-access",
+        "name": "createRequestFormAccess",
+        "description": "Obtiene un enlace autorizado al formulario existente de RH sin crear una solicitud."
       },
       {
         "moduleName": "portal-overtime",
@@ -508,83 +577,6 @@
         "description": "Devuelve una publicación destinada al colaborador autenticado; responde 404 si no existe o ya no le corresponde."
       },
       {
-        "moduleName": "portal-profile",
-        "method": "GET",
-        "path": "/api/portal/profile",
-        "name": "getMyProfile",
-        "description": "Devuelve los datos personales, laborales y los metadatos disponibles del contrato del legajo autenticado."
-      },
-      {
-        "moduleName": "portal-profile",
-        "method": "GET",
-        "path": "/api/portal/profile/contract/:documentId",
-        "name": "openMyContract",
-        "description": "Entrega para visualización el contrato activo si pertenece al legajo autenticado."
-      },
-      {
-        "moduleName": "portal-profile",
-        "method": "GET",
-        "path": "/api/portal/profile/contract/:documentId/download",
-        "name": "downloadMyContract",
-        "description": "Entrega una copia descargable del contrato activo si pertenece al legajo autenticado."
-      },
-      {
-        "moduleName": "portal-technical-profile",
-        "method": "GET",
-        "path": "/api/portal/technical-profile",
-        "name": "listMyTraining",
-        "description": "Devuelve los registros de formación del legajo autenticado, sus documentos y la paginación."
-      },
-      {
-        "moduleName": "portal-technical-profile",
-        "method": "POST",
-        "path": "/api/portal/technical-profile",
-        "name": "createMyTraining",
-        "description": "Valida y guarda de forma completa una formación y su único documento de respaldo en el legajo autenticado."
-      },
-      {
-        "moduleName": "portal-technical-profile",
-        "method": "GET",
-        "path": "/api/portal/technical-profile/:id/document",
-        "name": "openMyTrainingDocument",
-        "description": "Entrega para visualización el documento asociado a una formación del legajo autenticado."
-      },
-      {
-        "moduleName": "portal-technical-profile",
-        "method": "GET",
-        "path": "/api/portal/technical-profile/:id/document/download",
-        "name": "downloadMyTrainingDocument",
-        "description": "Entrega una copia descargable del documento asociado a una formación del legajo autenticado."
-      },
-      {
-        "moduleName": "portal-benefits",
-        "method": "GET",
-        "path": "/api/portal/benefits",
-        "name": "getMyBenefits",
-        "description": "Devuelve la fecha de referencia y los beneficios asignados al colaborador autenticado, con sus unidades, cantidades o importes, saldos y vencimientos."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "GET",
-        "path": "/api/portal/requests",
-        "name": "listMyRequests",
-        "description": "Devuelve las solicitudes pendientes y resueltas del legajo autenticado, paginadas con items y nextCursor, sin información interna de RH."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "GET",
-        "path": "/api/portal/requests/:id",
-        "name": "getMyRequest",
-        "description": "Devuelve el detalle y la resolución de una solicitud del legajo autenticado; responde 404 si no existe o pertenece a otro legajo."
-      },
-      {
-        "moduleName": "portal-requests",
-        "method": "POST",
-        "path": "/api/portal/requests/form-access",
-        "name": "createRequestFormAccess",
-        "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
-      },
-      {
         "moduleName": "",
         "method": "GET",
         "path": "/api/auth/me",
@@ -594,12 +586,12 @@
     ]
   },
   "relations": [
-    "Backend: el front arma cada llamada con apiBaseUrl /api (src/environments/environment.backend.ts), /api (src/environments/environment.ts) + el path del servicio.",
+    "Backend: el front arma cada llamada con apiBaseUrl /api (src/environments/environment.backend.ts), /api (src/environments/environment.prod.ts), /api (src/environments/environment.ts) + el path del servicio.",
     "Backend: en desarrollo el front redirige /api → http://127.0.0.1:5002: el backend tiene que levantar ahí.",
     "Backend: el front levanta en el puerto 4200: ese origen va en la configuración de CORS del backend.",
     "Backend: el front consume 19 endpoints (frontend.consumedEndpoints); cualquier cambio de method, path o forma de los DTOs lo rompe.",
     "useMock está en true: el front todavía responde con datos mock.",
     "Módulos: cada uno de modules[] dice en qué carpeta está (folder) y sus archivos con su rol; los de role \"view\" son sus pantallas y los de role \"service\" las llamadas al backend."
   ],
-  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Desarrollo\n\nRequiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado usa datos de demostración: inicia sesión con cualquier correo electrónico y la contraseña `Demo1234!`.\n\nPara conectarte a los emuladores del repositorio del backend (`https://github.com/techforb/rrhh-system-back`), levántalos allí con `npm start` y carga sus datos con `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend expone los servicios del portal bajo `/api/portal`; el proxy conserva ese prefijo. La carga de usuarios de demostración en Firebase Auth debe estar operativa para iniciar sesión contra los emuladores; si todavía no lo está, usa `npm start` con mocks.\n\nPara un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase y configura la URL de la API y el modo sin mocks en los entornos correspondientes. No incluyas credenciales de servicio en el frontend. El backend consulta Firestore; el navegador no accede directamente a esa base. La base de desarrollo del otro repositorio usa el proyecto `demo-rrhh` y el emulador de Firestore en `127.0.0.1:8085`.\n\n## Pantallas\n\n- Inicio del colaborador (`/home`).\n- Horas extras (`/overtime`).\n- Calendario (`/calendar`).\n- Comunicados (`/communications`).\n- Datos y contrato (`/profile`).\n- Perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n- Solicitudes (`/requests`).\n\nLa sesión y la ruta `/login` son compartidas por todas las pantallas. Para compilar, ejecuta `npm run build`.\n"
+  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Inicio\n\nRequiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. Este modo usa datos de demostración y no necesita backend ni Firebase: ingresa con cualquier correo electrónico y la contraseña `Demo1234!`.\n\nPara usar la API, inicia los emuladores en el repositorio del backend (`npm start` y `npm run seed:emulator` allí) y luego ejecuta `npm run start:backend` en este repositorio. El login utiliza Firebase Auth; el proxy envía `/api` a la función `api` del emulador en `127.0.0.1:5002`. Las pantallas consumen los endpoints del portal bajo `/api/portal`. El emulador de Firestore del otro repositorio escucha en `127.0.0.1:8085` con el proyecto `demo-rrhh`; el frontend no se conecta directamente a Firestore. Antes de usar un usuario real del emulador, comprueba que la carga de prueba de Firebase Auth esté operativa en el repositorio del backend.\n\n`npm run build` compila para producción **sin mocks**. Antes de publicar, completa `firebase` en `src/environments/environment.prod.ts` con la configuración web de tu proyecto Firebase y configura el servidor para dirigir `/api` al backend. No agregues credenciales de servicio al frontend.\n\n## Secciones\n\n- Inicio del colaborador (`/home`)\n- Consulta de datos y contrato (`/profile`)\n- Actualización del perfil técnico (`/technical-profile`)\n- Consulta de beneficios y saldos (`/benefits`)\n- Creación y seguimiento de solicitudes (`/requests`)\n- Carga y seguimiento de horas extras (`/overtime`)\n- Calendario personal de ausencias y feriados (`/calendar`)\n- Lectura de comunicados (`/communications`)\n"
 }
