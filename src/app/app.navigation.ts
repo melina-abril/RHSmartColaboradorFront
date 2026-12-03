@@ -17,4 +17,9 @@ export const APP_NAVIGATION: readonly NavigationItem[] = [
 ];
 
 export const APP_FOOTER_PATHS: readonly string[] = [];
-export const APP_NAV_GROUPS: readonly { label: string; paths: readonly string[] }[] = [];
+
+export const APP_NAV_GROUPS: readonly { label: string; paths: readonly string[] }[] = [
+  { label: 'Mi perfil', paths: ['profile', 'technical-profile', 'benefits'] },
+  { label: 'Mis gestiones', paths: ['requests', 'overtime'] },
+  { label: 'Novedades', paths: ['calendar', 'communications'] },
+];

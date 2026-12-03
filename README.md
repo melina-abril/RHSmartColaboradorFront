@@ -2,23 +2,23 @@
 
 Portal del colaborador de RH smart, desarrollado con Angular 22.
 
-## Inicio rápido
+## Desarrollo
 
-Requiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado utiliza datos de demostración y no necesita Firebase ni el backend. Para iniciar sesión, ingresa cualquier correo y la contraseña `Demo1234!`.
+Requiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado usa datos de demostración: inicia sesión con cualquier correo electrónico y la contraseña `Demo1234!`.
 
-Para conectarte con el backend, inicia sus emuladores en el repositorio `rrhh-system-back` (`npm start` y `npm run seed:emulator` según su configuración) y ejecuta aquí `npm run start:backend`. Esta configuración sustituye el entorno de demostración, utiliza Firebase Auth en `127.0.0.1:9099` y envía `/api` a Firebase Functions mediante `proxy.conf.json`. Los servicios del portal consumen rutas bajo `/api/portal`; el inicio de sesión consulta `/api/auth/me`. Comprueba que el backend tenga habilitada una cuenta de prueba antes de usar este modo: la carga de usuarios del emulador puede requerir completar la integración de Firebase Auth.
+Para conectarte a los emuladores del repositorio del backend (`https://github.com/techforb/rrhh-system-back`), levántalos allí con `npm start` y carga sus datos con `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend expone los servicios del portal bajo `/api/portal`; el proxy conserva ese prefijo. La carga de usuarios de demostración en Firebase Auth debe estar operativa para iniciar sesión contra los emuladores; si todavía no lo está, usa `npm start` con mocks.
 
-Para un proyecto Firebase real, sustituye los valores de ejemplo de `environment.firebase` por la configuración web obtenida en la consola de Firebase, desactiva el emulador de Auth y configura `apiBaseUrl` para el despliegue. La configuración web no sustituye las reglas de acceso del backend. Antes de publicar, verifica también el origen permitido por CORS. `npm run build` genera la aplicación de producción.
+Para un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase y configura la URL de la API y el modo sin mocks en los entornos correspondientes. No incluyas credenciales de servicio en el frontend. El backend consulta Firestore; el navegador no accede directamente a esa base. La base de desarrollo del otro repositorio usa el proyecto `demo-rrhh` y el emulador de Firestore en `127.0.0.1:8085`.
 
 ## Pantallas
 
-- Inicio del colaborador (`/home`)
-- Horas extras (`/overtime`)
-- Calendario personal (`/calendar`)
-- Comunicados (`/communications`)
-- Datos y contrato (`/profile`)
-- Perfil técnico (`/technical-profile`)
-- Beneficios y saldos (`/benefits`)
-- Solicitudes (`/requests`)
+- Inicio del colaborador (`/home`).
+- Horas extras (`/overtime`).
+- Calendario (`/calendar`).
+- Comunicados (`/communications`).
+- Datos y contrato (`/profile`).
+- Perfil técnico (`/technical-profile`).
+- Beneficios y saldos (`/benefits`).
+- Solicitudes (`/requests`).
 
-La ruta `/login` la proporciona la sesión compartida; no aparece en la navegación del portal.
+La sesión y la ruta `/login` son compartidas por todas las pantallas. Para compilar, ejecuta `npm run build`.

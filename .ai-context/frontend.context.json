@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "layer": "frontend",
   "kind": "features",
-  "generatedAt": "2026-12-03T13:21:44.376Z",
+  "generatedAt": "2026-12-03T13:25:37.052Z",
   "system": {
     "uid": "bzg7cRXTxYAaBltNBwIC",
     "name": "Colaborador"
@@ -20,6 +20,49 @@
   ],
   "environment": [],
   "modules": [
+    {
+      "moduleName": "portal-home",
+      "title": "Inicio del colaborador",
+      "folder": "src/app/features/portal-home",
+      "files": [
+        {
+          "path": "src/app/features/portal-home/models/portal-home.models.ts",
+          "role": "contract"
+        },
+        {
+          "path": "src/app/features/portal-home/portal-home.routes.ts",
+          "role": "routes"
+        },
+        {
+          "path": "src/app/features/portal-home/data-access/portal-home.service.ts",
+          "role": "service"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.html",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.scss",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/pages/home-page/home-page.ts",
+          "role": "view"
+        },
+        {
+          "path": "src/app/features/portal-home/data-access/portal-home.mock.ts",
+          "role": "other"
+        }
+      ],
+      "services": [
+        {
+          "method": "GET",
+          "path": "/api/portal/home",
+          "name": "getHomeSummary",
+          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+        }
+      ]
+    },
     {
       "moduleName": "portal-overtime",
       "title": "Carga y seguimiento de horas extras",
@@ -392,49 +435,6 @@
           "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
         }
       ]
-    },
-    {
-      "moduleName": "portal-home",
-      "title": "Inicio del colaborador",
-      "folder": "src/app/features/portal-home",
-      "files": [
-        {
-          "path": "src/app/features/portal-home/models/portal-home.models.ts",
-          "role": "contract"
-        },
-        {
-          "path": "src/app/features/portal-home/portal-home.routes.ts",
-          "role": "routes"
-        },
-        {
-          "path": "src/app/features/portal-home/data-access/portal-home.service.ts",
-          "role": "service"
-        },
-        {
-          "path": "src/app/features/portal-home/pages/home-page/home-page.html",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-home/pages/home-page/home-page.scss",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-home/pages/home-page/home-page.ts",
-          "role": "view"
-        },
-        {
-          "path": "src/app/features/portal-home/data-access/portal-home.mock.ts",
-          "role": "other"
-        }
-      ],
-      "services": [
-        {
-          "method": "GET",
-          "path": "/api/portal/home",
-          "name": "getHomeSummary",
-          "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
-        }
-      ]
     }
   ],
   "shared": [],
@@ -458,6 +458,13 @@
     ],
     "useMock": true,
     "consumedEndpoints": [
+      {
+        "moduleName": "portal-home",
+        "method": "GET",
+        "path": "/api/portal/home",
+        "name": "getHomeSummary",
+        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
+      },
       {
         "moduleName": "portal-overtime",
         "method": "GET",
@@ -578,13 +585,6 @@
         "description": "Sin body, solicita al servicio existente de formularios externos un enlace autorizado para crear una solicitud de ausencia con el legajo de la sesión; abrir el enlace no crea una solicitud."
       },
       {
-        "moduleName": "portal-home",
-        "method": "GET",
-        "path": "/api/portal/home",
-        "name": "getHomeSummary",
-        "description": "Devuelve el resumen vigente del colaborador autenticado, sin aceptar identificadores de empresa o legajo del cliente."
-      },
-      {
         "moduleName": "",
         "method": "GET",
         "path": "/api/auth/me",
@@ -601,5 +601,5 @@
     "useMock está en true: el front todavía responde con datos mock.",
     "Módulos: cada uno de modules[] dice en qué carpeta está (folder) y sus archivos con su rol; los de role \"view\" son sus pantallas y los de role \"service\" las llamadas al backend."
   ],
-  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Inicio rápido\n\nRequiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado utiliza datos de demostración y no necesita Firebase ni el backend. Para iniciar sesión, ingresa cualquier correo y la contraseña `Demo1234!`.\n\nPara conectarte con el backend, inicia sus emuladores en el repositorio `rrhh-system-back` (`npm start` y `npm run seed:emulator` según su configuración) y ejecuta aquí `npm run start:backend`. Esta configuración sustituye el entorno de demostración, utiliza Firebase Auth en `127.0.0.1:9099` y envía `/api` a Firebase Functions mediante `proxy.conf.json`. Los servicios del portal consumen rutas bajo `/api/portal`; el inicio de sesión consulta `/api/auth/me`. Comprueba que el backend tenga habilitada una cuenta de prueba antes de usar este modo: la carga de usuarios del emulador puede requerir completar la integración de Firebase Auth.\n\nPara un proyecto Firebase real, sustituye los valores de ejemplo de `environment.firebase` por la configuración web obtenida en la consola de Firebase, desactiva el emulador de Auth y configura `apiBaseUrl` para el despliegue. La configuración web no sustituye las reglas de acceso del backend. Antes de publicar, verifica también el origen permitido por CORS. `npm run build` genera la aplicación de producción.\n\n## Pantallas\n\n- Inicio del colaborador (`/home`)\n- Horas extras (`/overtime`)\n- Calendario personal (`/calendar`)\n- Comunicados (`/communications`)\n- Datos y contrato (`/profile`)\n- Perfil técnico (`/technical-profile`)\n- Beneficios y saldos (`/benefits`)\n- Solicitudes (`/requests`)\n\nLa ruta `/login` la proporciona la sesión compartida; no aparece en la navegación del portal.\n"
+  "readme": "# Colaborador\n\nPortal del colaborador de RH smart, desarrollado con Angular 22.\n\n## Desarrollo\n\nRequiere Node.js compatible con Angular 22. Ejecuta `npm install` y `npm start`. El modo predeterminado usa datos de demostración: inicia sesión con cualquier correo electrónico y la contraseña `Demo1234!`.\n\nPara conectarte a los emuladores del repositorio del backend (`https://github.com/techforb/rrhh-system-back`), levántalos allí con `npm start` y carga sus datos con `npm run seed:emulator`; después ejecuta aquí `npm run start:backend`. Esta configuración usa el emulador de Firebase Auth en `127.0.0.1:9099` y envía `/api` mediante `proxy.conf.json` al emulador de Functions en `127.0.0.1:5002`. El backend expone los servicios del portal bajo `/api/portal`; el proxy conserva ese prefijo. La carga de usuarios de demostración en Firebase Auth debe estar operativa para iniciar sesión contra los emuladores; si todavía no lo está, usa `npm start` con mocks.\n\nPara un proyecto Firebase real, completa `environment.firebase` con la configuración web de la consola de Firebase y configura la URL de la API y el modo sin mocks en los entornos correspondientes. No incluyas credenciales de servicio en el frontend. El backend consulta Firestore; el navegador no accede directamente a esa base. La base de desarrollo del otro repositorio usa el proyecto `demo-rrhh` y el emulador de Firestore en `127.0.0.1:8085`.\n\n## Pantallas\n\n- Inicio del colaborador (`/home`).\n- Horas extras (`/overtime`).\n- Calendario (`/calendar`).\n- Comunicados (`/communications`).\n- Datos y contrato (`/profile`).\n- Perfil técnico (`/technical-profile`).\n- Beneficios y saldos (`/benefits`).\n- Solicitudes (`/requests`).\n\nLa sesión y la ruta `/login` son compartidas por todas las pantallas. Para compilar, ejecuta `npm run build`.\n"
 }
