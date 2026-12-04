@@ -7,6 +7,11 @@ import { AppEnvironment } from './environment.model';
 export const environment: AppEnvironment = {
   apiBaseUrl: '/api',
   useMock: false,
-  firebase: { apiKey: 'COMPLETAR', authDomain: 'COMPLETAR.firebaseapp.com', projectId: 'COMPLETAR' },
+  firebase: {
+    apiKey: 'AIzaSyB76Z8eLWIND2j_F088TqKk6tHq_OxWdYA',
+    authDomain: 'rh-smart-portal-cola-dev.firebaseapp.com',
+    projectId: 'rh-smart-portal-cola-dev',
+    appId: '1:25215777387:web:475c835922bc2468174f2e',
+  },
   authEmulatorUrl: null,
 };
