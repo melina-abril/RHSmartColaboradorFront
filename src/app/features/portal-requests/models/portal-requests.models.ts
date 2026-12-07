@@ -16,9 +16,7 @@ export interface PortalRequestDto {
 }
 
 export interface RequestFormAccessDto {
-  id: string;
-  status: string;
-  expiresAt: string;
+  /** URL absoluta del formulario de RH. */
   url: string;
 }
 

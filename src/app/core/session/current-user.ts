@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { FirebaseError } from 'firebase/app';
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { signInWithEmailAndPassword, signOut, updatePassword } from 'firebase/auth';
 import { Observable, catchError, firstValueFrom, from, of, switchMap, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { APP_ROLES as SYSTEM_ROLES } from '../../app.navigation';
@@ -21,6 +21,8 @@ export interface SessionUser {
   email: string;
   /** Código del rol (AppRole.value); null si el sistema no define roles. */
   role: string | null;
+  /** Contraseña temporal sin cambiar: la app solo muestra la pantalla de cambio. */
+  mustChangePassword?: boolean;
 }
 
 /** Contraseña de los usuarios de ejemplo: la misma que cargan los scripts de la base. En modo mock vale para cualquier correo. */
@@ -52,6 +54,7 @@ export class CurrentUser {
 
   readonly user = this.state.asReadonly();
   readonly isAuthenticated = computed(() => this.state() !== null);
+  readonly mustChangePassword = computed(() => this.state()?.mustChangePassword === true);
   readonly roleLabel = computed(() => APP_ROLES.find((role) => role.value === this.state()?.role)?.label ?? '');
 
   /** true si el usuario tiene alguno de los roles (o si la lista está vacía). */
@@ -87,6 +90,19 @@ export class CurrentUser {
         ),
       ),
       tap((user) => this.state.set(user)),
+    );
+  }
+
+  /** Cambia la contraseña temporal en Firebase Auth y avisa al back, que verifica el cambio y libera el portal. */
+  changePassword(password: string): Observable<void> {
+    const user = firebaseAuth().currentUser;
+    const email = user?.email;
+    if (!user || !email) return throwError(() => new Error('Sin sesión'));
+    // Cambiar la clave revoca la sesión anterior: se vuelve a ingresar para llamar al back con un token vigente.
+    return from(updatePassword(user, password)).pipe(
+      switchMap(() => from(signInWithEmailAndPassword(firebaseAuth(), email, password))),
+      switchMap(() => this.http.post<void>(apiUrl('/auth/password-changed'), null)),
+      tap(() => this.state.update((current) => (current ? { ...current, mustChangePassword: false } : current))),
     );
   }
 

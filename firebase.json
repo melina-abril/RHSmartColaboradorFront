@@ -1,0 +1,12 @@
+{
+  "hosting": {
+    "site": "rrhh-tech-dev-colaborador",
+    "public": "dist/app/browser",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "predeploy": ["npm run build"],
+    "rewrites": [
+      { "source": "/api/**", "function": { "functionId": "api", "region": "us-central1" } },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  }
+}
