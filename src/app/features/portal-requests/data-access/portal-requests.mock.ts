@@ -28,9 +28,6 @@ export function getMyRequestMock(id: string): Observable<PortalRequestDto> {
 
 export function createRequestFormAccessMock(): Observable<RequestFormAccessDto> {
   return mockResponse({
-    id: 'demo-form-access',
-    status: 'ACTIVE',
-    expiresAt: '2027-01-01T00:00:00Z',
     url: '/forms/leave-request',
   });
 }

@@ -7,10 +7,11 @@ import { APP_NAVIGATION, APP_TITLE } from './app.navigation';
 import { AppHeader } from './core/layout/app-header';
 import { SideNav } from './core/layout/side-nav';
 import { CurrentUser } from './core/session/current-user';
+import { PasswordChangePage } from './core/session/password-change-page';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, AppHeader, SideNav],
+  imports: [RouterOutlet, AppHeader, SideNav, PasswordChangePage],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

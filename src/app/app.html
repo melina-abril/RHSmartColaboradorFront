@@ -1,4 +1,6 @@
-@if (currentUser.isAuthenticated()) {
+@if (currentUser.mustChangePassword()) {
+  <app-password-change-page />
+} @else if (currentUser.isAuthenticated()) {
   <button type="button" class="skip-link" [attr.aria-current]="activeSection() === 'contenido' ? 'location' : null" (click)="scrollTo('contenido')">Ir al contenido</button>
   <app-header />
   <div class="app-shell">
