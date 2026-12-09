@@ -51,7 +51,8 @@ export class OvertimePage {
   protected readonly cursor = signal<string | null>(null);
   private readonly request = computed(() => ({ cursor: this.cursor(), reload: this.reloadCount() }));
   protected readonly listState = toSignal(
-    toObservable(this.request).pipe(switchMap(({ cursor }) => toLoadState(this.service.listMyOvertime(cursor)))),
+    // Sin registros también es "ready": la pantalla muestra los totales en cero y el mensaje de lista vacía.
+    toObservable(this.request).pipe(switchMap(({ cursor }) => toLoadState(this.service.listMyOvertime(cursor), () => false))),
     { initialValue: { status: 'loading' } as LoadState<PortalOvertimeListDto> },
   );
 
